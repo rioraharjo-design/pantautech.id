@@ -267,7 +267,7 @@ const PRODUCTS = [
 // Tipe prosesor yang gak ditulis penjual diisi tipe yang paling umum di model itu
 // =====================================================================
 
-  // Tier A: Prosesor sekelas ThinkPad T480s (4,18jt, A+) yang 285 ribu lebih murah, dan ThinkPad T495 (4,46jt, S) harganya hampir sama dengan Ryzen 5 3500U dan iGPU Vega 8 yang jauh lebih kenceng. Tipe prosesor diasumsikan i5-8265U (listing cuma nulis i5 Gen 8). Laptop laris nomor 5 di laporan pesanan Okt-Nov
+  // Tier A: Per 4 Des link termurah (Redstar) varian i7-8th, 4,28jt. Masih Gen 8, sementara ThinkPad L14 Gen 1 Intel (4,10jt, S) lebih murah dengan Gen 10. Tipe prosesor diasumsikan i5-8265U (listing cuma nulis i5 Gen 8). Laptop laris nomor 5 di laporan pesanan Okt-Nov
   {
     id: 2026112301,
     name: "ThinkPad T490",
@@ -284,9 +284,82 @@ const PRODUCTS = [
     shopUrl:  "https://s.shopee.co.id/1gKOvJndiv",
     toko:     "GudangLaptopBTM JKT",
     linkLain: [
+      { url: "https://s.shopee.co.id/2BGwACIfvf", harga: 4280000, varian: "T490 i7-8th", toko: "Redstar Electronic" },
       { url: "https://s.shopee.co.id/5LDhI6lSiL", harga: 4613000, toko: "LockStore" }
     ],
     image:    "./LAPTOP 4 JUTA/ThinkPad T490 4 Juta.webp"
+  },
+  // Tier S: Gen 10 + RAM 16GB + 14 inci paling murah di 4 jutaan, 2 slot SODIMM. 134 ribu lebih murah dari Dell Latitude 5400 (4,23jt, S) yang masih Gen 8. Listing cuma nulis i5 Gen 10, diisi i5-10210U (paling umum di L14 Gen 1 Intel)
+  {
+    id: 2026120401,
+    name: "ThinkPad L14 Gen 1 Intel",
+    category: "bekas",
+    tier: "S",
+    price: 4099000,
+    specs: [
+      "Intel Core i5-10210U",
+      "Intel UHD Graphics",
+      "RAM 16GB",
+      "SSD 256GB"
+    ],
+    videoUrl: "https://www.tiktok.com/@pantautech.id/",
+    shopUrl:  "https://s.shopee.co.id/20xVxtJJGc",
+    toko:     "Letopgars",
+    image:    "./LAPTOP 4 JUTA/ThinkPad L14 Gen 1 Intel 4 Juta.webp"
+  },
+  // Tier A+: Intel Gen 11 + RAM 16GB + layar 13,3 inci Full HD di 4,38jt. Lebih murah 189 ribu dari ThinkPad X13 Gen 1 (4,56jt, S) tapi prosesornya kalah (sekitar 9.300 vs 11.900 PassMark). Listing cuma nulis i5 Gen 11, diisi i5-1135G7 (paling umum di G83). RAM onboard atau slot belum pasti
+  {
+    id: 2026120402,
+    name: "Toshiba Dynabook G83",
+    category: "bekas",
+    tier: "A+",
+    price: 4375000,
+    specs: [
+      "Intel Core i5-1135G7",
+      "Intel Iris Xe",
+      "RAM 16GB",
+      "SSD 256GB"
+    ],
+    videoUrl: "https://www.tiktok.com/@pantautech.id/",
+    shopUrl:  "https://s.shopee.co.id/2BGw9xhZRv",
+    toko:     "Kings Computer",
+    image:    "./LAPTOP 4 JUTA/Toshiba Dynabook G83 4 Juta.webp"
+  },
+  // Tier A+: Ryzen 5 4500U 6 core, RAM 16GB, 2 slot SODIMM sampai 64GB, 14 inci. Cuma 93 ribu di atas ThinkPad X13 Gen 1 (4,56jt, S) yang prosesornya lebih kencang tapi RAM onboard. Bodi tebal sekitar 1,7 kg dan layar redup
+  {
+    id: 2026120403,
+    name: "ThinkPad L14 Gen 1 Ryzen 5",
+    category: "bekas",
+    tier: "A+",
+    price: 4657000,
+    specs: [
+      "AMD Ryzen 5 4500U",
+      "AMD Radeon Vega 6",
+      "RAM 16GB",
+      "SSD 256GB"
+    ],
+    videoUrl: "https://www.tiktok.com/@pantautech.id/",
+    shopUrl:  "https://s.shopee.co.id/20xVxeiCms",
+    toko:     "Laptopin.id",
+    image:    "./LAPTOP 4 JUTA/ThinkPad L14 Gen 1 Ryzen 5 4 Juta.webp"
+  },
+  // Tier A+: Intel Gen 11 + RAM 16GB + 14 inci, 2 slot SODIMM. Harga hampir sama dengan ThinkPad T14 Gen 1 Ryzen 5 (4,85jt, S) yang prosesornya lebih kencang. Listing cuma nulis i5 Gen 11, diisi i5-1145G7 (paling umum di 5420)
+  {
+    id: 2026120404,
+    name: "Dell Latitude 5420",
+    category: "bekas",
+    tier: "A+",
+    price: 4841000,
+    specs: [
+      "Intel Core i5-1145G7",
+      "Intel Iris Xe",
+      "RAM 16GB",
+      "SSD 256GB"
+    ],
+    videoUrl: "https://www.tiktok.com/@pantautech.id/",
+    shopUrl:  "https://s.shopee.co.id/LpHyaoYAa",
+    toko:     "GudangLaptopBTM",
+    image:    "./LAPTOP 4 JUTA/Dell Latitude 5420 4 Juta.webp"
   },
   // Tier B+: MX250 kelas paling bawah, dan ThinkPad T495 (4,46jt, S) 385 ribu lebih murah
   {
@@ -1402,7 +1475,8 @@ const PRODUCTS = [
   },
 
 
-    {
+  // Tier S: Ryzen 5 Pro 4650U 6 core, RAM 16GB, 1 slot SODIMM. Per 4 Des link RevoComp 4,85jt, jadi T14 paling laku udah masuk 4 jutaan; lebih kencang dari ThinkPad X13 Gen 1 (4,56jt, S) dan Dell Latitude 5420 (4,84jt, A+)
+  {
     id: 4,
     name: "ThinkPad T14 Gen 1 Ryzen 5 (PILIHAN MIMIN)",
     category: "bekas",
@@ -1417,9 +1491,12 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7690951547634699528",
     shopUrl:  "https://s.shopee.co.id/W7pa7lMsl",
     toko:     "MBM Tech Store",
+    varianUtama: "T14",
     linkLain: [
-      { url: "https://s.shopee.co.id/1qdnXmGsXD", harga: 5420000, toko: "Gugel Laptop" },
-      { url: "https://s.shopee.co.id/1gKNLTHVsA", harga: 5230000, toko: "M6 Store" }
+      { url: "https://s.shopee.co.id/2LaMMGgw6u", harga: 4850000, varian: "T14", toko: "RevoComp" },
+      { url: "https://s.shopee.co.id/2VtmYZgIlx", harga: 4750000, varian: "T14s (RAM Gak Bisa Ditambah)", toko: "Laptopin.id", bawah: true },
+      { url: "https://s.shopee.co.id/1qdnXmGsXD", harga: 5420000, varian: "T14", toko: "Gugel Laptop" },
+      { url: "https://s.shopee.co.id/1gKNLTHVsA", harga: 5230000, varian: "T14", toko: "M6 Store" }
     ],
     image:    "./LAPTOP 4 JUTA/ThinkPad T14 G1.webp"
   },
