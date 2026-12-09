@@ -39,8 +39,7 @@ const PRODUCTS = [
     shopUrl:  "https://s.shopee.co.id/AKc8Wy3Nzv",
     toko: "WDComputer.id",
     linkLain: [
-      { url: "https://s.shopee.co.id/2LZTc9A5JS", harga: 4993000, toko: "LockStore" },
-      { url: "https://s.shopee.co.id/4B1iK92bk4", harga: 4564000, toko: "MBM Tech Store" }
+      { url: "https://s.shopee.co.id/2LZTc9A5JS", harga: 4993000, toko: "LockStore" }
     ],
     image:    "./LAPTOP 4 JUTA/thinkpad x13.webp"
   },
@@ -50,7 +49,7 @@ const PRODUCTS = [
     name: "ThinkPad T14 Gen 2 Ryzen 5 (PILIHAN MIMIN)",
     category: "bekas",
     tier: "S",
-    price: 5959000,
+    price: 6085000,
     specs: [
       "AMD Ryzen 5 Pro 5650U",
       "Radeon Vega 7",
@@ -58,11 +57,8 @@ const PRODUCTS = [
       "SSD 256GB"
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7689440374204501255",
-    shopUrl:  "https://s.shopee.co.id/W7pa7lMsl",
-    toko:     "MBM Tech Store",
-    linkLain: [
-      { url: "https://s.shopee.co.id/1qdnXmGsXD", harga: 6085000, toko: "Gugel Laptop" }
-    ],
+    shopUrl:  "https://s.shopee.co.id/1qdnXmGsXD",
+    toko:     "Gugel Laptop",
     image:    "./LAPTOP 5 JUTA/thinkpad t.webp"
   },
 
@@ -81,9 +77,6 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7690951547634699528",
     shopUrl:  "https://s.shopee.co.id/9KjE5sCWPJ",
     toko:     "Gugel Laptop",
-    linkLain: [
-      { url: "https://s.shopee.co.id/60TMVUrUkO", harga: 5981000, toko: "GudangLaptopBTM" }
-    ],
     image:    "./LAPTOP 5 JUTA/HP Elitebook 845 G8.webp"
   },
 
@@ -92,6 +85,9 @@ const PRODUCTS = [
     name: "ThinkPad T14 Gen 2 MX450",
     category: "bekas",
     tier: "S",
+    sold_out: true,
+    alternatif: 2026112003,
+    alternatif_alasan: "Gen 1 dengan dGPU MX330, lebih murah",
     sold_out: false,
     price: 6145000,
     specs: [
@@ -131,12 +127,12 @@ const PRODUCTS = [
     name: "ThinkPad X13 Gen 3 Ryzen 7",
     category: "bekas",
     tier: "S",
-    price: 8121000,
+    price: 8881000,
     specs: [
       "AMD Ryzen 7 Pro 6850U",
       "AMD Radeon 680M",
       "RAM 16GB",
-      "SSD 256GB"
+      "SSD 512GB"
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/9AQB8yTlVj",
@@ -150,6 +146,9 @@ const PRODUCTS = [
     name: "Dell Latitude 7340",
     category: "bekas",
     tier: "A+",
+    sold_out: true,
+    alternatif: 2026102302,
+    alternatif_alasan: "i5 gen 12 dan layar 14 inci, lebih murah",
     price: 6564000,
     specs: [
       "Intel Core i5-1345U",
@@ -295,6 +294,9 @@ const PRODUCTS = [
     name: "ThinkPad L14 Gen 1 Intel",
     category: "bekas",
     tier: "S",
+    sold_out: true,
+    alternatif: 2026102305,
+    alternatif_alasan: "i5 gen 10 RAM 16GB, +233rb",
     price: 4099000,
     specs: [
       "Intel Core i5-10210U",
@@ -331,6 +333,9 @@ const PRODUCTS = [
     name: "ThinkPad L14 Gen 1 Ryzen 5",
     category: "bekas",
     tier: "S",
+    sold_out: true,
+    alternatif: 10123232,
+    alternatif_alasan: "Ryzen 5 Pro 4650U lebih kencang, +33rb",
     price: 4657000,
     specs: [
       "AMD Ryzen 5 4500U",
@@ -348,13 +353,13 @@ const PRODUCTS = [
     id: 2026120404,
     name: "Dell Latitude 5420",
     category: "bekas",
-    tier: "A+",
-    price: 4841000,
+    tier: "A",
+    price: 5411000,
     specs: [
       "Intel Core i5-1145G7",
       "Intel Iris Xe",
       "RAM 16GB",
-      "SSD 256GB"
+      "SSD 512GB"
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/LpHyaoYAa",
@@ -367,6 +372,9 @@ const PRODUCTS = [
     name: "ThinkPad T490 MX250",
     category: "bekas",
     tier: "B+",
+    sold_out: true,
+    alternatif: 2026112301,
+    alternatif_alasan: "Tanpa MX250, lebih murah",
     price: 4843000,
     specs: [
       "Intel Core i5-8265U",
@@ -406,7 +414,7 @@ const PRODUCTS = [
     name: "ThinkPad T14 Gen 1 MX330",
     category: "bekas",
     tier: "A",
-    price: 5610000,
+    price: 5705000,
     specs: [
       "Intel Core i5-10210U",
       "Nvidia MX330 2GB",
@@ -447,6 +455,9 @@ const PRODUCTS = [
     name: "ThinkPad P53s (TEKNIK)",
     category: "bekas",
     tier: "A",
+    sold_out: true,
+    alternatif: 2026102313,
+    alternatif_alasan: "Workstation 15 inci, lebih murah",
     price: 6099000,
     specs: [
       "Intel Core i7-8665U",
@@ -485,6 +496,9 @@ const PRODUCTS = [
     name: "ThinkPad P52 P1000 (TEKNIK)",
     category: "bekas",
     tier: "A+",
+    sold_out: true,
+    alternatif: 2026112011,
+    alternatif_alasan: "GPU Quadro P3200 jauh lebih kuat",
     price: 7862400,
     specs: [
       "Intel Core i7-8850H",
@@ -542,6 +556,9 @@ const PRODUCTS = [
     name: "ThinkPad P53 T1000 (TEKNIK)",
     category: "bekas",
     tier: "A+",
+    sold_out: true,
+    alternatif: 2026112011,
+    alternatif_alasan: "GPU lebih kuat dan lebih murah",
     price: 8406000,
     specs: [
       "Intel Core i7-9750H",
@@ -827,6 +844,9 @@ const PRODUCTS = [
     name: "ThinkPad X240",
     category: "bekas",
     tier: "B+",
+    sold_out: true,
+    alternatif: 2026112302,
+    alternatif_alasan: "Intel gen 6 lebih baru",
     price: 2065000,
     specs: [
       "Intel Core i5-4300U",
@@ -903,6 +923,9 @@ const PRODUCTS = [
     name: "Dell Latitude 5290",
     category: "bekas",
     tier: "S",
+    sold_out: true,
+    alternatif: 2026112302,
+    alternatif_alasan: "Masih ada stok, layar 12,5 inci",
     price: 2499375,
     specs: [
       "Intel Core i5-8350U",
@@ -1011,6 +1034,9 @@ const PRODUCTS = [
     name: "Dell Latitude 3400",
     category: "bekas",
     tier: "S",
+    sold_out: true,
+    alternatif: 2026112302,
+    alternatif_alasan: "Masih ada stok, layar 12,5 inci",
     price: 2680000,
     specs: [
       "Intel Core i5-8265U",
@@ -1214,6 +1240,9 @@ const PRODUCTS = [
     name: "Dell Latitude 5330 (PILIHAN MIMIN)",
     category: "bekas",
     tier: "S",
+    sold_out: true,
+    alternatif: 2026102302,
+    alternatif_alasan: "i5 gen 12 dan layar 14 inci, +350rb",
     price: 5886000,
     specs: [
       "Intel Core i5-1245U",
@@ -1262,9 +1291,6 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/2LZr0N8wk9",
     toko: "Laptopin.id",
-    linkLain: [
-      { url: "https://s.shopee.co.id/9fLtVye0DH", harga: 7836000, toko: "GudangLaptopBTM" }
-    ],
     image:    "./LAPTOP 7 JUTA/ThinkPad T14 Gen 3 (INTEL) 7 Juta.webp"
   },
 
@@ -1292,6 +1318,9 @@ const PRODUCTS = [
     name: "Dell Latitude 7330 i7 SSD 512GB (PILIHAN MIMIN)",
     category: "bekas",
     tier: "S",
+    sold_out: true,
+    alternatif: 2026102315,
+    alternatif_alasan: "Model sama, SSD 256GB, lebih murah",
     price: 7646000,
     specs: [
       "Intel Core i7-1265U",
@@ -1331,7 +1360,7 @@ const PRODUCTS = [
     name: "HP Victus 15",
     category: "global",
     tier: "A",
-    price: 16107000,
+    price: 15770000,
     specs: [
       "Intel Core i5-13420H",
       "Nvidia GeForce RTX 3050 6GB",
@@ -1366,7 +1395,7 @@ const PRODUCTS = [
     name: "Acer Nitro V15 ANV15-42",
     category: "global",
     tier: "S",
-    price: 17675000,
+    price: 18098000,
     specs: [
       "AMD Ryzen 7 7445HS",
       "Nvidia GeForce RTX 4050 6GB",
@@ -1383,6 +1412,9 @@ const PRODUCTS = [
     name: "Acer Nitro V15 52-50FX (PILIHAN MIMIN)",
     category: "global",
     tier: "S",
+    sold_out: true,
+    alternatif: 2026102008,
+    alternatif_alasan: "Nitro V15 RTX 4050 yang masih ada stok",
     price: 18725000, // PERKIRAAN (Windows Rp19.999.000 - selisih + 200rb). Cek harga varian RTX 5050 "Normal" di HP lalu +200rb
     specs: [
       "Intel Core 5-210H",
@@ -1400,6 +1432,9 @@ const PRODUCTS = [
   name: "Asus Baby ROG X550VXK",
   category: "bekas",
   tier: "A",
+    sold_out: true,
+    alternatif: 23253536,
+    alternatif_alasan: "Laptop gaming yang masih ada stok",
   price: 4945000,
   specs: [
     "Intel Core i7-6700HQ",
@@ -1419,7 +1454,7 @@ const PRODUCTS = [
     name: "Advan Workmate",
     category: "odm",
     tier: "A",
-    price: 6179000,
+    price: 6090000,
     specs: [
       "AMD Ryzen 5 3500U",
       "Radeon Vega 8",
@@ -1437,7 +1472,7 @@ const PRODUCTS = [
     name: "HP Elitebook 845 G7 (PILIHAN MIMIN)",
     category: "bekas",
     tier: "A+",
-    price: 6145000,
+    price: 5325000,
     specs: [
       "AMD Ryzen 5 Pro 4650U",
       "Radeon Vega 6",
@@ -1445,13 +1480,9 @@ const PRODUCTS = [
       "SSD 256GB"
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7690951547634699528",
-    shopUrl:  "https://s.shopee.co.id/5Atf8mENp0",
-    toko:     "MBM Tech Store",
+    shopUrl:  "https://s.shopee.co.id/6AmmhnqrPR",
+    toko:     "Gugel Laptop",
     varianUtama: "SSD 512GB",
-    linkLain: [
-      { url: "https://s.shopee.co.id/6AmmhnqrPR", harga: 5325000, toko: "Gugel Laptop" },
-      { url: "https://s.shopee.co.id/6L6Cu6qE4U", harga: 5506000, toko: "GudangLaptopBTM" }
-    ],
     image:    "./LAPTOP 5 JUTA/HP Elitebook 845 G8.webp"
   },
 
@@ -1481,7 +1512,7 @@ const PRODUCTS = [
     name: "ThinkPad T14 Gen 1 Ryzen 5 (PILIHAN MIMIN)",
     category: "bekas",
     tier: "S",
-    price: 5215000,
+    price: 5230000,
     specs: [
       "AMD Ryzen 5 Pro 4650U",
       "Radeon Vega 6",
@@ -1489,14 +1520,11 @@ const PRODUCTS = [
       "SSD 256GB"
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7690951547634699528",
-    shopUrl:  "https://s.shopee.co.id/W7pa7lMsl",
-    toko:     "MBM Tech Store",
+    shopUrl:  "https://s.shopee.co.id/1gKNLTHVsA",
+    toko:     "M6 Store",
     varianUtama: "T14",
     linkLain: [
-      { url: "https://s.shopee.co.id/2LaMMGgw6u", harga: 4850000, varian: "T14", toko: "RevoComp" },
-      { url: "https://s.shopee.co.id/2VtmYZgIlx", harga: 4750000, varian: "T14s (RAM Gak Bisa Ditambah)", toko: "Laptopin.id", bawah: true },
-      { url: "https://s.shopee.co.id/1qdnXmGsXD", harga: 5420000, varian: "T14", toko: "Gugel Laptop" },
-      { url: "https://s.shopee.co.id/1gKNLTHVsA", harga: 5230000, varian: "T14", toko: "M6 Store" }
+      { url: "https://s.shopee.co.id/1qdnXmGsXD", harga: 5420000, varian: "T14", toko: "Gugel Laptop" }
     ],
     image:    "./LAPTOP 4 JUTA/ThinkPad T14 G1.webp"
   },
@@ -1555,10 +1583,6 @@ const PRODUCTS = [
     shopUrl:  "https://s.shopee.co.id/3VhpKL328P",
     toko:     "Gugel Laptop",
     varianUtama: "T14",
-    linkLain: [
-      { url: "https://s.shopee.co.id/70LgZX1wAD", harga: 6655000, varian: "T14s (RAM Gak Bisa Ditambah)", toko: "Redstar Electronic", bawah: true },
-      { url: "https://s.shopee.co.id/2BGdwOFbrJ", harga: 6750000, varian: "T14", toko: "M6 Store" }
-    ],
     image:    "./LAPTOP 6 JUTA/ThinkPad T14 G2 AMD.webp"
   },
 
@@ -1577,9 +1601,6 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7688678696181419282",
     shopUrl:  "https://s.shopee.co.id/3VhpKL328P",
     toko:     "Gugel Laptop",
-    linkLain: [
-      { url: "https://s.shopee.co.id/2BGdwOFbrJ", harga: 7465000, toko: "M6 Store" }
-    ],
     image:    "./LAPTOP 6 JUTA/ThinkPad T14 G2 AMD.webp"
   },
 
@@ -1594,7 +1615,7 @@ const PRODUCTS = [
     name: "Asus Zenbook 14 OLED UM3406KA (PILIHAN MIMIN)",
     category: "global",
     tier: "A+",
-    price: 19674000,
+    price: 19449000,
     specs: [
       "AMD Ryzen AI 7 350",
       "Radeon 860M",
@@ -1631,7 +1652,7 @@ const PRODUCTS = [
     name: "Asus Gaming V16 V3607VM",
     category: "global",
     tier: "A+",
-    price: 23594000,
+    price: 23589000,
     specs: [
       "Intel Core 7-240H",
       "Nvidia GeForce RTX 5060 8GB",
@@ -1666,6 +1687,9 @@ const PRODUCTS = [
     name: "Acer Nitro V16S ANV16S-41 (PILIHAN MIMIN)",
     category: "global",
     tier: "S",
+    sold_out: true,
+    alternatif: 2026102107,
+    alternatif_alasan: "Laptop gaming 16 inci yang masih ada stok",
     price: 24198000,
     specs: [
       "AMD Ryzen 7 260",
@@ -1684,7 +1708,7 @@ const PRODUCTS = [
     name: "Acer Swift Go 14 AI OLED (PILIHAN MIMIN)",
     category: "global",
     tier: "A+",
-    price: 25674000,
+    price: 25199000,
     specs: [
       "Intel Ultra X7 358H",
       "Intel Arc B390",
@@ -1702,7 +1726,7 @@ const PRODUCTS = [
     name: "Lenovo Legion 5A OLED (PILIHAN MIMIN)",
     category: "global",
     tier: "S",
-    price: 27794000,
+    price: 27999000,
     specs: [
       "AMD Ryzen AI 7 250",
       "Nvidia GeForce RTX 5050 8GB",
@@ -1720,6 +1744,9 @@ const PRODUCTS = [
     name: "Asus Zenbook 14 OLED UX3405CA Ultra 9 (PILIHAN MIMIN)",
     category: "global",
     tier: "S",
+    sold_out: true,
+    alternatif: 2026102101,
+    alternatif_alasan: "Zenbook 14 OLED yang masih ada stok",
     price: 29074000,
     specs: [
       "Intel Ultra 9 285H",
@@ -1787,7 +1814,7 @@ const PRODUCTS = [
     name: "Acer Aspire Lite 14",
     category: "global",
     tier: "B+",
-    price: 7980000,
+    price: 7890000,
     specs: [
       "AMD Ryzen 3 5400U",
       "Radeon Vega 6",
@@ -1804,7 +1831,7 @@ const PRODUCTS = [
     name: "Acer Aspire Lite 14-36P",
     category: "global",
     tier: "C",
-    price: 7370000,
+    price: 7264000,
     specs: [
       "Intel Celeron N4500",
       "Intel UHD 16Eu",
@@ -1860,6 +1887,9 @@ const PRODUCTS = [
   name: "Acer Aspire 7 Pro 3050 4GB",
   category: "global",
   tier: "A",
+    sold_out: true,
+    alternatif: 2026102006,
+    alternatif_alasan: "RTX 3050 yang masih ada stok",
   sold_out: false,
   price: 14800000,
   specs: [
@@ -1954,6 +1984,7 @@ const PRODUCTS = [
     name: "Advan Pixwar T (PILIHAN MIMIN)",
     category: "odm",
     tier: "S",
+    sold_out: true,
     price: 12071000,
     specs: [
       "AMD Ryzen 7 8745HS",
@@ -2008,7 +2039,7 @@ const PRODUCTS = [
   name: "Axioo Hype 5 AMD X6-11 (PILIHAN MIMIN)",
   category: "odm",
   tier: "S",
-  price: 8700000,
+  price: 8673000,
   specs: [
     "AMD Ryzen 5 6600H",
     "Radeon 660M",
@@ -2064,8 +2095,8 @@ const PRODUCTS = [
     category: "bekas",
     tier: "S",
     sold_out: true,
-    alternatif: 2026102312,
-    alternatif_alasan: "Prosesor sama (i5-1245U), lebih murah 100rb",
+    alternatif: 2026102302,
+    alternatif_alasan: "Prosesor sama (i5-1245U), layar 14 inci",
     price: 5336000,
     specs: [
       "Intel Core i5-1245U",
@@ -2374,6 +2405,9 @@ const PRODUCTS = [
   name: "Acer Nitro V15 52-51TE (PILIHAN MIMIN)",
   category: "global",
   tier: "S",
+    sold_out: true,
+    alternatif: 2026102008,
+    alternatif_alasan: "Nitro V15 RTX 4050 yang masih ada stok",
   price: 16806000,
   specs: [
     "Intel Core 5-210H",
@@ -2392,7 +2426,7 @@ const PRODUCTS = [
   name: "Asus TUF A16 FA607NUG (PILIHAN MIMIN)",
   category: "global",
   tier: "S",
-  price: 19249000,
+  price: 19152000,
   specs: [
     "AMD Ryzen 7 7445HS",
     "Nvidia RTX 4050 6GB",
@@ -2409,7 +2443,7 @@ const PRODUCTS = [
   name: "Asus Expertbook P5405CSA (PILIHAN MIMIN)",
   category: "global",
   tier: "S",
-  price: 16521000,
+  price: 16330000,
   specs: [
     "Intel Ultra 5 226V",
     "Intel Arc 130V",
@@ -2427,8 +2461,8 @@ const PRODUCTS = [
   category: "global",
   tier: "S",
   sold_out: true,
-  alternatif: 2026102009,
-  alternatif_alasan: "Model sama, versi yang masih ada",
+  alternatif: 2026102008,
+  alternatif_alasan: "Nitro V15 RTX 4050 yang masih ada stok",
   price: 18619000,
   specs: [
     "Intel Core 5-210H",
@@ -2446,7 +2480,7 @@ const PRODUCTS = [
   name: "Asus Expertbook P5406CCA (PILIHAN MIMIN)",
   category: "global",
   tier: "S",
-  price: 18343000,
+  price: 18486000,
   specs: [
     "Intel Ultra 7 255H",
     "Intel Arc 140T",
@@ -2560,7 +2594,7 @@ const PRODUCTS = [
     name: "Apple Macbook Neo (PILIHAN MIMIN)",
     category: "global",
     tier: "A+",
-    price: 13460000,
+    price: 13552000,
     specs: [
       "Apple A18 Pro",
       "GPU Apple A18 Pro",
@@ -2595,7 +2629,7 @@ const PRODUCTS = [
     name: "Asus Expertbook P3 G1 (PILIHAN MIMIN)",
     category: "global",
     tier: "S",
-    price: 16730000,
+    price: 16530000,
     specs: [
       "Intel Ultra 7 255H",
       "Intel Arc 140T",
@@ -2755,7 +2789,7 @@ const PRODUCTS = [
     name: "Lenovo ThinkPad T480s",
     category: "bekas",
     tier: "A+",
-    price: 4176000,
+    price: 4470000,
     specs: [
       "Intel Core i5-8250U",
       "Intel UHD Graphics 620",
@@ -2763,11 +2797,8 @@ const PRODUCTS = [
       "SSD 256GB"
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7646777812036160786?is_from_webapp=1&sender_device=pc",
-    shopUrl:  "https://s.shopee.co.id/2Vsiz7WsQC",
-    toko:     "GudangLaptopBTM JKT",
-    linkLain: [
-      { url: "https://s.shopee.co.id/4VeYil1L4A", harga: 4470000, toko: "M6 Store" }
-    ],
+    shopUrl:  "https://s.shopee.co.id/4VeYil1L4A",
+    toko:     "M6 Store",
     image:    "./LAPTOP 3 JUTA/ThinkPad T480s.webp"
   },
   {
@@ -2775,7 +2806,7 @@ const PRODUCTS = [
     name: "ThinkPad T495",
     category: "bekas",
     tier: "S",
-    price: 4458000,
+    price: 4461000,
     specs: [
       "AMD Ryzen 5 3500U",
       "Radeon Vega 8",
@@ -2846,8 +2877,7 @@ const PRODUCTS = [
     shopUrl:  "https://s.shopee.co.id/60QFanNvAP",
     toko:     "Gugel Laptop",
     linkLain: [
-      { url: "https://s.shopee.co.id/20xDk5GFCG", harga: 5587000, toko: "MBM Tech Store" },
-      { url: "https://s.shopee.co.id/2BGdwOFbrJ", harga: 5705000, toko: "M6 Store" }
+      { url: "https://s.shopee.co.id/20xDk5GFCG", harga: 5587000, toko: "MBM Tech Store" }
     ],
     image:    "./LAPTOP 5 JUTA/ThinkPad T14 G2.webp"
   },
@@ -2856,7 +2886,7 @@ const PRODUCTS = [
     name: "Advan 2 in 1 Go Touchscreen",
     category: "odm",
     tier: "B",
-    price: 6227000,
+    price: 6028000,
     specs: [
       "AMD Ryzen 3 3200U",
       "Radeon Vega 3",
@@ -2911,6 +2941,7 @@ const PRODUCTS = [
     name: "Axioo Hype 3 G11",
     category: "odm",
     tier: "B+",
+    sold_out: true,
     price: 6750000,
     specs: [
       "Intel Core i3-1115G4",
@@ -3033,7 +3064,7 @@ const PRODUCTS = [
     name: "Infinix Xbook B14",
     category: "odm",
     tier: "A",
-    price: 8700000,
+    price: 8690000,
     specs: [
       "AMD Ryzen 5 7535HS",
       "Radeon 660M",
@@ -3067,7 +3098,7 @@ const PRODUCTS = [
     name: "Advan Workmate Ultra",
     category: "odm",
     tier: "A",
-    price: 7774000,
+    price: 7902000,
     specs: [
       "Intel Ultra 5 115U",
       "Intel Arc",
@@ -3083,7 +3114,7 @@ const PRODUCTS = [
     name: "Asus Vivobook 14 A1404VA",
     category: "global",
     tier: "A",
-    price: 8942000,
+    price: 8755000,
     specs: [
       "Intel Core i3-1315U",
       "Intel UHD Graphics 13th Gen",
@@ -3207,7 +3238,7 @@ const PRODUCTS = [
     name: "Advan Workplus Ai",
     category: "odm",
     tier: "A+",
-    price: 10410000,
+    price: 9839000,
     specs: [
       "AMD Ryzen 7 255",
       "Radeon 780M",
