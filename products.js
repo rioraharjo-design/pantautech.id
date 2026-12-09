@@ -330,7 +330,7 @@ const PRODUCTS = [
     id: 2026120403,
     name: "ThinkPad L14 Gen 1 Ryzen 5",
     category: "bekas",
-    tier: "A+",
+    tier: "S",
     price: 4657000,
     specs: [
       "AMD Ryzen 5 4500U",
