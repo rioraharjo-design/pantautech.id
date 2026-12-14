@@ -356,6 +356,20 @@ Harga di judul sering bukan harga unit yang ready dan deskripsi kondisinya koson
 Cycle count baterai dan status iCloud belum ditulis di deskripsi, jadi tanyain dulu ke penjual sebelum checkout`
   },
 
+
+  {
+    id: 2026121501,
+    nama: "Kliky Jakarta",
+    logo: "./Toko/Logo Kliky Jakarta.webp",
+    rating: 5.0,
+    ulasan: "2,2rb",
+    pengikut: "7rb",
+    shopUrl: "https://s.shopee.co.id/5VXfjdBjGu",
+    rank: null,
+    catatan: `Pilihannya banyak dan campur, dari ThinkPad dan Dell Latitude bekas sampai laptop baru Asus, Lenovo, dan HP. Bonusnya paling royal, tiap laptop dapet tas, mouse, bubble wrap tebal, dan install aplikasi gratis, adminnya juga cepat balas chat
+
+Tapi harga laptop bekasnya rata-rata 400 ribu sampai 1 juta lebih mahal dari toko lain buat model yang sama. Banyak listing yang judulnya laptop mahal tapi isinya model lain, dan kondisi unit (ex display, ex kantor, baru) dicampur dalam satu listing, jadi baca nama varian pelan pelan sebelum checkout`
+  },
   {
     id: 7432234,
     nama: "REOG KOMPUTER (GAMING)",
