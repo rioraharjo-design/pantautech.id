@@ -88,7 +88,6 @@ const PRODUCTS = [
     sold_out: true,
     alternatif: 2026112003,
     alternatif_alasan: "Gen 1 dengan dGPU MX330, lebih murah",
-    sold_out: false,
     price: 6145000,
     specs: [
       "Intel Core i5-1135G7",
@@ -1534,7 +1533,7 @@ const PRODUCTS = [
     name: "Axioo Hype 5 AMD X5-2 (PILIHAN MIMIN)",
     category: "odm",
     tier: "A+",
-    price: 7360000,
+    price: 7153000,
     specs: [
       "AMD Ryzen 5 7430U",
       "Radeon Vega 7",
@@ -1542,19 +1541,23 @@ const PRODUCTS = [
       "SSD 256GB"
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7690951547634699528",
-    shopUrl:  "https://s.shopee.co.id/2VsSXvZtml",
+    shopUrl:  "https://s.shopee.co.id/6L6m1AV0tf",
+    toko:     "Axioo Authorized Store Bogor",
+    linkLain: [
+      { url: "https://s.shopee.co.id/5VXf1dYBaW", harga: 7351000, toko: "Axioo Slimbook Official Shop" }
+    ],
     image:    "./LAPTOP 6 JUTA/Axioo Hype 5 AMD X5-2.webp"
   },
 
   
 
+  // Tier A: Restok 14 Des (Bogor 16/256). RAM 16GB SODIMM dan baru, tapi ThinkPad T14 Gen 2 Ryzen 7 bekas (7,18jt, S) lebih kencang (5850U) dan 1jt lebih murah
     {
     id: 623523523532,
     name: "Axioo Hype 5 AMD X5-2 RAM 16GB (PILIHAN MIMIN)",
-    sold_out: true,
     category: "odm",
-    tier: "S",
-    price: 7932660,
+    tier: "A",
+    price: 8258000,
     specs: [
       "AMD Ryzen 5 7430U",
       "Radeon Vega 7",
@@ -1562,7 +1565,8 @@ const PRODUCTS = [
       "SSD 256GB"
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7694951056178040082",
-    shopUrl:  "https://s.shopee.co.id/2VsSXvZtml",
+    shopUrl:  "https://s.shopee.co.id/6L6m1AV0tf",
+    toko:     "Axioo Authorized Store Bogor",
     image:    "./LAPTOP 6 JUTA/Axioo Hype 5 AMD X5-2.webp"
   },
 
@@ -1890,7 +1894,6 @@ const PRODUCTS = [
     sold_out: true,
     alternatif: 2026102006,
     alternatif_alasan: "RTX 3050 yang masih ada stok",
-  sold_out: false,
   price: 14800000,
   specs: [
     "Intel Core i5-210H",
@@ -2048,6 +2051,13 @@ const PRODUCTS = [
   ],
   videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7690951547634699528",
   shopUrl:  "https://s.shopee.co.id/7KxLjlM6u5",
+  toko:     "Agres Authorized Store Cilegon",
+  varianUtama: "SSD 256GB",
+  linkLain: [
+    { url: "https://s.shopee.co.id/1Li63x6FTa", harga: 8618000, varian: "SSD 256GB", toko: "Axioo Authorized Store Bogor" },
+    { url: "https://s.shopee.co.id/6VQCDTUNYg", harga: 8738000, varian: "SSD 256GB", toko: "Axioo Slimbook Official Shop" },
+    { url: "https://s.shopee.co.id/1Li63x6FTa", harga: 9539000, varian: "SSD 512GB", toko: "Axioo Authorized Store Bogor" }
+  ],
   image:    "./LAPTOP 8 JUTA/axioo8jt.webp"
 },
 
@@ -2085,6 +2095,12 @@ const PRODUCTS = [
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7690951547634699528",
     shopUrl:  "https://s.shopee.co.id/9pdoOODyne",
+    toko:     "AMD Official Shop",
+    linkLain: [
+      { url: "https://s.shopee.co.id/2BHD3U34mh", harga: 9881000, toko: "Axioo Authorized Store Bogor" },
+      { url: "https://s.shopee.co.id/1gKwSZ4ync", harga: 10020000, toko: "Axioo Slimbook Official Shop" },
+      { url: "https://s.shopee.co.id/5qAVQFWuuc", harga: 10619000, toko: "Axioo Official Store" }
+    ],
     image:    "./LAPTOP 9 JUTA/axioohype7.webp"
   },
 
@@ -2206,7 +2222,7 @@ const PRODUCTS = [
     image:    "./LAPTOP 10 JUTA/Polytron Luxia Pro Ultra 5 10 Juta.webp"
   },
 
-  // Tier A+: Prosesor 8 core dan Radeon 680M, layar 16:10. Tapi Axioo Hype 7 AMD X8-1 (9,92jt, S) performanya hampir sama dan 873 ribu lebih murah
+  // Tier A+: Prosesor 8 core dan Radeon 680M, layar 16:10. Tapi Axioo Hype 7 AMD X8-1 (9,88jt, S) performanya hampir sama dan 909 ribu lebih murah
   {
     id: 2026110422,
     name: "Axioo Hype 7 AMD X8-21",
@@ -3158,15 +3174,13 @@ const PRODUCTS = [
     shopUrl:  "https://s.shopee.co.id/LknbWZiWC",
     image:    "./LAPTOP 8 JUTA/Asus Expertbook.webp"
   },
+  // Tier A: Restok 14 Des. Core Ultra 5 125H kencang dan RAM DDR5 SODIMM bisa ditambah, tapi baru 8GB/256GB. Axioo Hype 7 AMD X8-1 (9,88jt, S) cuma beda dikit udah dapet 16GB/512GB dan prosesor lebih kencang
   {
     id: 8,
     name: "Axioo Hype Ai 5",
     category: "odm",
-    tier: "A+",
-    sold_out: true,
-    alternatif: 2234320,
-    alternatif_alasan: "Sama-sama ODM, RAM 16GB, +300rb",
-    price: 8207000,
+    tier: "A",
+    price: 9503000,
     specs: [
       "Intel Ultra 5 125H",
       "Intel Arc",
@@ -3174,7 +3188,8 @@ const PRODUCTS = [
       "SSD 256GB"
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7648994950436228359?is_from_webapp=1&sender_device=pc",
-    shopUrl:  "https://s.shopee.co.id/4qDCwU20zh",
+    shopUrl:  "https://s.shopee.co.id/5LEEpKYovV",
+    toko:     "Axioo Authorized Store Bogor",
     image:    "./LAPTOP 8 JUTA/Axioo Hype Ai 5.webp"
   },
   {
