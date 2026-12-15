@@ -1551,12 +1551,12 @@ const PRODUCTS = [
 
   
 
-  // Tier A: Restok 14 Des (Bogor 16/256). RAM 16GB SODIMM dan baru, tapi ThinkPad T14 Gen 2 Ryzen 7 bekas (7,18jt, S) lebih kencang (5850U) dan 1jt lebih murah
+  // up 15 des tier saya naikin ke a+, jauh banget nurunin ke a anda Tier A: Restok 14 Des (Bogor 16/256). RAM 16GB SODIMM dan baru, tapi ThinkPad T14 Gen 2 Ryzen 7 bekas (7,18jt, S) lebih kencang (5850U) dan 1jt lebih murah
     {
     id: 623523523532,
     name: "Axioo Hype 5 AMD X5-2 RAM 16GB (PILIHAN MIMIN)",
     category: "odm",
-    tier: "A",
+    tier: "A+",
     price: 8258000,
     specs: [
       "AMD Ryzen 5 7430U",
@@ -2222,12 +2222,12 @@ const PRODUCTS = [
     image:    "./LAPTOP 10 JUTA/Polytron Luxia Pro Ultra 5 10 Juta.webp"
   },
 
-  // Tier A+: Prosesor 8 core dan Radeon 680M, layar 16:10. Tapi Axioo Hype 7 AMD X8-1 (9,88jt, S) performanya hampir sama dan 909 ribu lebih murah
+  //15 des, tetep tier s karena axioo terbaik di 10 juta Tier A+: Prosesor 8 core dan Radeon 680M, layar 16:10. Tapi Axioo Hype 7 AMD X8-1 (9,88jt, S) performanya hampir sama dan 909 ribu lebih murah
   {
     id: 2026110422,
     name: "Axioo Hype 7 AMD X8-21",
     category: "odm",
-    tier: "A+",
+    tier: "S",
     price: 10790000,
     specs: [
       "AMD Ryzen 7 7735HS",
@@ -2767,7 +2767,7 @@ const PRODUCTS = [
     id: 224,
     name: "Dell Latitude 5400",
     category: "bekas",
-    tier: "S",
+    tier: "A+",
     price: 4233000,
     specs: [
       "Intel Core i5-8265U",
@@ -3174,12 +3174,12 @@ const PRODUCTS = [
     shopUrl:  "https://s.shopee.co.id/LknbWZiWC",
     image:    "./LAPTOP 8 JUTA/Asus Expertbook.webp"
   },
-  // Tier A: Restok 14 Des. Core Ultra 5 125H kencang dan RAM DDR5 SODIMM bisa ditambah, tapi baru 8GB/256GB. Axioo Hype 7 AMD X8-1 (9,88jt, S) cuma beda dikit udah dapet 16GB/512GB dan prosesor lebih kencang
+  // 15 des saya ubah ini tier a+ karena mirip sama advan workplus ai Tier A: Restok 14 Des. Core Ultra 5 125H kencang dan RAM DDR5 SODIMM bisa ditambah, tapi baru 8GB/256GB. Axioo Hype 7 AMD X8-1 (9,88jt, S) cuma beda dikit udah dapet 16GB/512GB dan prosesor lebih kencang
   {
     id: 8,
     name: "Axioo Hype Ai 5",
     category: "odm",
-    tier: "A",
+    tier: "A+",
     price: 9503000,
     specs: [
       "Intel Ultra 5 125H",
