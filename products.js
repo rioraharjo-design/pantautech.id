@@ -59,6 +59,9 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7689440374204501255",
     shopUrl:  "https://s.shopee.co.id/1qdnXmGsXD",
     toko:     "Gugel Laptop",
+    linkLain: [
+      { url: "https://s.shopee.co.id/1gL3AnMTkJ", harga: 5959000, toko: "MBM Tech Store" }
+    ],
     image:    "./LAPTOP 5 JUTA/thinkpad t.webp"
   },
 
@@ -161,14 +164,13 @@ const PRODUCTS = [
     image:    "./LAPTOP 6 JUTA/Dell Latitude 7340 6 Juta.webp"
   },
 
-  // Tier S: Seri 2 in 1 paling atas punya Dell dengan layar sentuh 14 inci, 3,3jt lebih murah dari HP Elitebook x360 830 G10. Prosesornya 2 generasi lebih lama
+  // Tier A+: 6,1 juta, 2 in 1 aluminium dengan i5-1145G7. Gak dibandingin ke laptop biasa
   {
     id: 2026111403,
     name: "Dell Latitude 9420 2 in 1",
     category: "bekas",
-    tier: "S",
-    sold_out: true,
-    price: 5510000,
+    tier: "A+",
+    price: 6085000,
     specs: [
       "Intel Core i5-1145G7",
       "Intel Iris Xe 80EU",
@@ -176,8 +178,8 @@ const PRODUCTS = [
       "SSD 256GB"
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
-    shopUrl:  "https://s.shopee.co.id/ql3DzVYfX",
-    toko: "Jaya Computer",
+    shopUrl:  "https://s.shopee.co.id/6fjj816y2B",
+    toko:     "M6 Store",
     image:    "./LAPTOP 5 JUTA/Dell Latitude 9420 2 in 1 5 Juta.webp"
   },
 
@@ -287,16 +289,13 @@ const PRODUCTS = [
     ],
     image:    "./LAPTOP 4 JUTA/ThinkPad T490 4 Juta.webp"
   },
-  // Tier S: Gen 10 + RAM 16GB + 14 inci paling murah di 4 jutaan, 2 slot SODIMM. 134 ribu lebih murah dari Dell Latitude 5400 (4,23jt, S) yang masih Gen 8. Listing cuma nulis i5 Gen 10, diisi i5-10210U (paling umum di L14 Gen 1 Intel)
+  // Tier A: Naik ke 4,7 juta. X13 Gen 1 Ryzen 5 4650U di harga sama jauh lebih kenceng, tapi L14 punya 2 slot RAM
   {
     id: 2026120401,
     name: "ThinkPad L14 Gen 1 Intel",
     category: "bekas",
-    tier: "S",
-    sold_out: true,
-    alternatif: 2026102305,
-    alternatif_alasan: "i5 gen 10 RAM 16GB, +233rb",
-    price: 4099000,
+    tier: "A",
+    price: 4657000,
     specs: [
       "Intel Core i5-10210U",
       "Intel UHD Graphics",
@@ -304,8 +303,13 @@ const PRODUCTS = [
       "SSD 256GB"
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
-    shopUrl:  "https://s.shopee.co.id/20xVxtJJGc",
-    toko:     "Letopgars",
+    shopUrl:  "https://s.shopee.co.id/2gDaMda8K1",
+    toko:     "Electro Com",
+    linkLain: [
+      { url: "https://s.shopee.co.id/2qX0YwZUz2", harga: 4850000, toko: "Gugel Laptop" },
+      { url: "https://s.shopee.co.id/3B9qxYYEJ8", harga: 4969000, toko: "WDComputer.id" },
+      { url: "https://s.shopee.co.id/7fcGJpTKqr", harga: 4850000, toko: "LockStore" }
+    ],
     image:    "./LAPTOP 4 JUTA/ThinkPad L14 Gen 1 Intel 4 Juta.webp"
   },
   // Tier A+: Intel Gen 11 + RAM 16GB + layar 13,3 inci Full HD di 4,38jt. Lebih murah 189 ribu dari ThinkPad X13 Gen 1 (4,56jt, S) tapi prosesornya kalah (sekitar 9.300 vs 11.900 PassMark). Listing cuma nulis i5 Gen 11, diisi i5-1135G7 (paling umum di G83). RAM onboard atau slot belum pasti
@@ -324,18 +328,19 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/2BGw9xhZRv",
     toko:     "Kings Computer",
+    linkLain: [
+      { url: "https://s.shopee.co.id/8AYWujji45", harga: 4965000, toko: "Glory Computer" },
+      { url: "https://s.shopee.co.id/8Krx72j4j8", harga: 4375000, toko: "M6 Store" }
+    ],
     image:    "./LAPTOP 4 JUTA/Toshiba Dynabook G83 4 Juta.webp"
   },
-  // Tier A+: Ryzen 5 4500U 6 core, RAM 16GB, 2 slot SODIMM sampai 64GB, 14 inci. Cuma 93 ribu di atas ThinkPad X13 Gen 1 (4,56jt, S) yang prosesornya lebih kencang tapi RAM onboard. Bodi tebal sekitar 1,7 kg dan layar redup
+  // Tier A: Naik ke 5 juta, lebih mahal dari X13 Gen 1 Ryzen 5 4650U (4,7 juta) yang lebih kenceng
   {
     id: 2026120403,
     name: "ThinkPad L14 Gen 1 Ryzen 5",
     category: "bekas",
-    tier: "S",
-    sold_out: true,
-    alternatif: 10123232,
-    alternatif_alasan: "Ryzen 5 Pro 4650U lebih kencang, +33rb",
-    price: 4657000,
+    tier: "A",
+    price: 5040000,
     specs: [
       "AMD Ryzen 5 4500U",
       "AMD Radeon Vega 6",
@@ -343,8 +348,8 @@ const PRODUCTS = [
       "SSD 256GB"
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
-    shopUrl:  "https://s.shopee.co.id/20xVxeiCms",
-    toko:     "Laptopin.id",
+    shopUrl:  "https://s.shopee.co.id/2gDaMerXCt",
+    toko:     "AJ Komputer",
     image:    "./LAPTOP 4 JUTA/ThinkPad L14 Gen 1 Ryzen 5 4 Juta.webp"
   },
   // Tier A+: Intel Gen 11 + RAM 16GB + 14 inci, 2 slot SODIMM. Harga hampir sama dengan ThinkPad T14 Gen 1 Ryzen 5 (4,85jt, S) yang prosesornya lebih kencang. Listing cuma nulis i5 Gen 11, diisi i5-1145G7 (paling umum di 5420)
@@ -363,6 +368,11 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/LpHyaoYAa",
     toko:     "GudangLaptopBTM",
+    linkLain: [
+      { url: "https://s.shopee.co.id/7VIq7VZ349", harga: 5773000, toko: "Electro Com" },
+      { url: "https://s.shopee.co.id/7fcGJoYPjC", harga: 6750000, toko: "Kings Computer" },
+      { url: "https://s.shopee.co.id/7pvgW7XmOF", harga: 6703000, toko: "LockStore" }
+    ],
     image:    "./LAPTOP 4 JUTA/Dell Latitude 5420 4 Juta.webp"
   },
   // Tier B+: MX250 kelas paling bawah, dan ThinkPad T495 (4,46jt, S) 385 ribu lebih murah
@@ -486,19 +496,19 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/6AmjewmW4i",
     toko: "Electro Com",
+    linkLain: [
+      { url: "https://s.shopee.co.id/1LiCm9p1To", harga: 6845000, toko: "Gugel Laptop" }
+    ],
     image:    "./LAPTOP 6 JUTA/ThinkPad P14s Gen 1 6 Juta.webp"
   },
 
-  // Tier A+: Quadro P1000 4GB (setara GTX 1050) dan prosesor 6 core, SSD 512GB. Masih di bawah ThinkPad P52 P3200 (8,42jt) yang GPU-nya 2 kelas di atas. Per 27 Nov varian 16/256 dan 16/512 habis, sisa 16/1TB
+  // Tier B: 8,6 juta, padahal P52 P3200 (GPU jauh lebih kuat) cuma 8,4 juta
   {
     id: 2026112007,
     name: "ThinkPad P52 P1000 (TEKNIK)",
     category: "bekas",
-    tier: "A+",
-    sold_out: true,
-    alternatif: 2026112011,
-    alternatif_alasan: "GPU Quadro P3200 jauh lebih kuat",
-    price: 7862400,
+    tier: "B",
+    price: 8605000,
     specs: [
       "Intel Core i7-8850H",
       "Nvidia Quadro P1000 4GB",
@@ -506,8 +516,8 @@ const PRODUCTS = [
       "SSD 512GB"
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
-    shopUrl:  "https://s.shopee.co.id/30phtA2IiW",
-    toko: "GudangLaptopBTM",
+    shopUrl:  "https://s.shopee.co.id/4fyekKVU4J",
+    toko:     "Gugel Laptop",
     image:    "./LAPTOP 7 JUTA/ThinkPad P52 P1000 7 Juta.webp"
   },
 
@@ -527,6 +537,9 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/7VI7FTJUUo",
     toko: "Laptop WA Surabaya",
+    linkLain: [
+      { url: "https://s.shopee.co.id/6L6sjJn5aW", harga: 9831000, toko: "GudangLaptopBTM", varian: "SSD 1TB" }
+    ],
     image:    "./LAPTOP 7 JUTA/HP ZBook Firefly 14 G8 7 Juta.webp"
   },
 
@@ -625,6 +638,9 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/2BGatw5QgD",
     toko: "WDComputer.id",
+    linkLain: [
+      { url: "https://s.shopee.co.id/5VXljpgf7p", harga: 9460000, toko: "LockStore" }
+    ],
     image:    "./LAPTOP 8 JUTA/Dell Precision 3560 8 Juta.webp"
   },
 
@@ -837,25 +853,22 @@ const PRODUCTS = [
     image:    "./LAPTOP 1 JUTA/Fujitsu Futro MU937 1 Juta.webp"
   },
 
-  // Tier B+: i5-4300U 2 core 4 thread jauh lebih kenceng dari Celeron di Futro MU937, bodi 12,5 inci ringan. Kekurangannya layar HD dan RAM cuma 1 slot SODIMM (maks 8GB)
+  // Tier B: Naik ke 2,9 juta (SSD 256GB), lebih mahal dari X270 (2,7 juta) yang prosesornya lebih baru
   {
     id: 2026111601,
     name: "ThinkPad X240",
     category: "bekas",
-    tier: "B+",
-    sold_out: true,
-    alternatif: 2026112302,
-    alternatif_alasan: "Intel gen 6 lebih baru",
-    price: 2065000,
+    tier: "B",
+    price: 2855000,
     specs: [
       "Intel Core i5-4300U",
       "Intel HD Graphics 4400",
       "RAM 8GB",
-      "SSD 128GB"
+      "SSD 256GB"
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
-    shopUrl:  "https://s.shopee.co.id/1BzipfWM4",
-    toko: "Ari Speed Comp",
+    shopUrl:  "https://s.shopee.co.id/1gL3ApdCXQ",
+    toko:     "Jakarta Laptop",
     image:    "./LAPTOP 1 JUTA/thinkpad x240 1 juta.webp"
   },
 
@@ -914,18 +927,19 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/1CBMteN6s",
     toko:     "LockStore",
+    linkLain: [
+      { url: "https://s.shopee.co.id/2BHJliKZjQ", harga: 3805000, toko: "Jaya Computer" },
+      { url: "https://s.shopee.co.id/20xtZPLD4P", harga: 2760000, toko: "RevoComp" }
+    ],
     image:    "./LAPTOP 2 JUTA/ThinkPad X270 2 Juta.webp"
   },
-  // Tier S: Prosesor Gen 8 empat core (i5-8350U) di 2,5jt, paling kencang di 2 jutaan. Lebih murah dari HP ProBook 640 G2 (2,89jt) yang masih Gen 6 dua core. Kekurangan: SSD 128GB dan layar 12,5 inci. Per 27 Nov varian 8/128 habis, sisa 8/256
+  // Tier B+: Harga naik dari 2,5 ke 3 juta, RAM 8GB SSD 128GB. Cuma 600 ribuan lebih murah dari X280 (RAM 16GB SSD 256GB)
   {
     id: 2026112303,
     name: "Dell Latitude 5290",
     category: "bekas",
-    tier: "S",
-    sold_out: true,
-    alternatif: 2026112302,
-    alternatif_alasan: "Masih ada stok, layar 12,5 inci",
-    price: 2499375,
+    tier: "B+",
+    price: 3036000,
     specs: [
       "Intel Core i5-8350U",
       "Intel UHD Graphics 620",
@@ -933,8 +947,8 @@ const PRODUCTS = [
       "SSD 128GB"
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
-    shopUrl:  "https://s.shopee.co.id/1gKPLluTO2",
-    toko:     "Ari Speed Comp",
+    shopUrl:  "https://s.shopee.co.id/2VuAAKJJ3W",
+    toko:     "GudangLaptopBTM",
     image:    "./LAPTOP 2 JUTA/Dell Latitude 5290 2 Juta.webp"
   },
   // Tier S: Prosesor Gen 8 empat core, 2 slot SODIMM, baterai dua. 475 ribu lebih murah dari Lenovo ThinkPad T480s (4,18jt, A+) yang RAM-nya sebagian onboard. Listing cuma nulis i5 Gen 8, diisi i5-8250U (paling umum di T480)
@@ -953,6 +967,11 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/W8ZFj4iNp",
     toko:     "GudangLaptopBTM JKT",
+    linkLain: [
+      { url: "https://s.shopee.co.id/1W1cySoO8r", harga: 3820000, toko: "Electro Com" },
+      { url: "https://s.shopee.co.id/1gL3Alnknu", harga: 4090000, toko: "Gugel Laptop" },
+      { url: "https://s.shopee.co.id/1qeTN4n7Sx", harga: 3615000, toko: "Kings Computer" }
+    ],
     image:    "./LAPTOP 3 JUTA/ThinkPad T480 3 Juta.webp"
   },
   // Tier A+: Gen 8 empat core 14 inci termurah di 3 jutaan, 2 slot SODIMM. Cuma 95 ribu di bawah ThinkPad T480 (3,70jt, S) yang bodinya lebih kokoh dan baterainya dua. Listing cuma nulis i5 Gen 8, diisi i5-8265U (paling umum di L490)
@@ -971,6 +990,11 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/1CIeo6cOk",
     toko:     "GudangLaptopBTM",
+    linkLain: [
+      { url: "https://s.shopee.co.id/9V3uV9XByh", harga: 3760000, toko: "WDComputer.id" },
+      { url: "https://s.shopee.co.id/907duEZ5zc", harga: 3758000, toko: "LockStore" },
+      { url: "https://s.shopee.co.id/9AR46XYSef", harga: 3606000, toko: "GudangLaptopBTM JKT" }
+    ],
     image:    "./LAPTOP 3 JUTA/ThinkPad L490 3 Juta.webp"
   },
   // Tier A: Ryzen 5 Pro 3500U lebih kencang dari i5 Gen 8 dan iGPU Vega 8 lebih kuat dari UHD 620, tapi RAM 8GB onboard gak bisa ditambah dan layar 13,3 inci. 104 ribu lebih mahal dari ThinkPad T480 (3,70jt, S) yang RAM-nya bisa diupgrade
@@ -989,6 +1013,11 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/BVir75z3n",
     toko:     "Gugel Laptop",
+    linkLain: [
+      { url: "https://s.shopee.co.id/907duGgXNC", harga: 4265000, toko: "Glory Computer" },
+      { url: "https://s.shopee.co.id/9AR46Zfu2F", harga: 3805000, toko: "Kings Computer" },
+      { url: "https://s.shopee.co.id/80F6iQkLP2", harga: 4090000, toko: "Jaya Computer" }
+    ],
     image:    "./LAPTOP 3 JUTA/ThinkPad X395 Ryzen 5 3 Juta.webp"
   },
   // Tier A: RAM 16GB di 3,62jt, tapi onboard dan layar cuma 12,5 inci. Harganya hampir sama dengan ThinkPad L490 (3,61jt, A+) yang 14 inci dan RAM-nya bisa ditambah. Listing nulis i5-8th, diisi i5-8250U (paling umum di X280)
@@ -1007,6 +1036,11 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/2LaDR5xjfE",
     toko:     "Gugel Laptop",
+    linkLain: [
+      { url: "https://s.shopee.co.id/6L6sjLnWDX", harga: 3667000, toko: "WDComputer.id" },
+      { url: "https://s.shopee.co.id/9V3uVAbSnA", harga: 4375000, toko: "LockStore" },
+      { url: "https://s.shopee.co.id/AUwRh0kr63", harga: 4366000, toko: "Jakarta Laptop" }
+    ],
     image:    "./LAPTOP 3 JUTA/ThinkPad X280 3 Juta.webp"
   },
   // Tier S: i7 Gen 8 plus RAM 16GB siap pakai di 3,80jt, 437 ribu lebih murah dari Dell Latitude 5400 (4,23jt, S) yang masih i5. Bodi 13,3 inci Full HD sekitar 900 gram. Kekurangan: RAM onboard gak bisa ditambah. Listing cuma nulis i7 Gen 8, diisi i7-8665U (paling umum di U939)
@@ -1025,6 +1059,9 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/2VtddOx6KH",
     toko:     "GudangLaptopBTM JKT",
+    linkLain: [
+      { url: "https://s.shopee.co.id/5VXljmqGHL", harga: 3891000, toko: "GudangLaptopBTM", varian: "RAM 8GB", bawah: true }
+    ],
     image:    "./LAPTOP 3 JUTA/Fujitsu Lifebook U939 3 Juta.webp"
   },
   // Tier S: Prosesor Gen 8 empat core (i5-8265U) dengan layar 14 inci di 2,68jt. 181 ribu lebih mahal dari Dell Latitude 5290 (2,5jt, S) yang layarnya 12,5 inci, dan 210 ribu lebih murah dari HP ProBook 640 G2 (2,89jt) yang masih Gen 6
@@ -1091,16 +1128,13 @@ const PRODUCTS = [
     image:    "./LAPTOP 6 JUTA/Dell Latitude 7430 6 Juta.webp"
   },
 
-  // Tier A+: SSD naik ke 512GB karena varian 256GB habis, tapi harganya jadi 5,52jt. Di harga segini ThinkPad L14 Gen 1 Ryzen 7 (5,17jt, S) prosesornya lebih kenceng dan lebih murah
+  // Tier A: 6 juta, sama dengan EliteBook 845 G8 yang Ryzen 5 5650U-nya lebih kenceng
   {
     id: 2026102303,
     name: "ThinkPad X13 Gen 2",
     category: "bekas",
-    tier: "A+",
-    sold_out: true,
-    alternatif: 10123232,
-    alternatif_alasan: "Prosesor 6 core, lebih murah 990rb",
-    price: 5580000,
+    tier: "A",
+    price: 5990000,
     specs: [
       "Intel Core i5-1145G7",
       "Intel Iris Xe 80EU",
@@ -1108,7 +1142,13 @@ const PRODUCTS = [
       "SSD 512GB"
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
-    shopUrl:  "https://s.shopee.co.id/906CjUgj5l",
+    shopUrl:  "https://s.shopee.co.id/8VBNJNmvUG",
+    toko:     "M6 Store",
+    linkLain: [
+      { url: "https://s.shopee.co.id/AAJbIRga6Y", harga: 6365000, toko: "Glory Computer" },
+      { url: "https://s.shopee.co.id/A00B68hDRX", harga: 6145000, toko: "Laptopin.id" },
+      { url: "https://s.shopee.co.id/7KzPvF4QgF", harga: 6456000, toko: "Jakarta Laptop" }
+    ],
     image:    "./LAPTOP 4 JUTA/ThinkPad X13 Gen 2 4 Juta.webp"
   },
 
@@ -1153,16 +1193,13 @@ const PRODUCTS = [
     image:    "./LAPTOP 3 JUTA/Dell Latitude 7410 3 Juta.webp"
   },
 
-  // Tier S: Prosesor sama persis kayak ThinkPad T14 Gen 1 Ryzen 7 (6,14jt, Tier S) tapi 919 ribu lebih murah
+  // Tier A+: 5,9 juta, Ryzen 7 4750U setara Ryzen 5 5650U dan ada 2 slot RAM. Tapi L14 Gen 2 Ryzen 5 lebih murah (5,7 juta) dan lebih baru
   {
     id: 2026102307,
     name: "ThinkPad L14 Gen 1 Ryzen 7",
     category: "bekas",
-    tier: "S",
-    sold_out: true,
-    alternatif: 2026111001,
-    alternatif_alasan: "Ryzen 5 generasi lebih baru, +630rb",
-    price: 5225000,
+    tier: "A+",
+    price: 5895000,
     specs: [
       "AMD Ryzen 7 Pro 4750U",
       "Radeon Vega 7",
@@ -1170,7 +1207,11 @@ const PRODUCTS = [
       "SSD 256GB"
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
-    shopUrl:  "https://s.shopee.co.id/4fxDZHCUAL",
+    shopUrl:  "https://s.shopee.co.id/5qAc8SaJZY",
+    toko:     "Gugel Laptop",
+    linkLain: [
+      { url: "https://s.shopee.co.id/5frBw9awuX", harga: 6275000, toko: "LockStore" }
+    ],
     image:    "./LAPTOP 5 JUTA/ThinkPad L14 Gen 1 Ryzen 7 5 Juta.webp"
   },
 
@@ -1193,16 +1234,13 @@ const PRODUCTS = [
     image:    "./LAPTOP 3 JUTA/Macbook Pro Retina 15 (2015) 3 Juta.webp"
   },
 
-  // Tier A: Nanggung: nambah 94 ribu udah dapet Latitude 5400 (3,58jt, Tier S) yang prosesornya gen 8 quad core
+  // Tier B+: Naik ke 4,1 juta, lebih mahal dari T480 (3,7 juta) yang prosesornya 4 core
   {
     id: 2026102310,
     name: "ThinkPad T470",
     category: "bekas",
-    tier: "A",
-    sold_out: true,
-    alternatif: 210,
-    alternatif_alasan: "Prosesor sama-sama gen 7, RAM 16GB, +190rb",
-    price: 3553000,
+    tier: "B+",
+    price: 4090000,
     specs: [
       "Intel Core i5-7300U",
       "Intel HD Graphics 620",
@@ -1210,7 +1248,12 @@ const PRODUCTS = [
       "SSD 256GB"
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
-    shopUrl:  "https://s.shopee.co.id/30oza0K1ek",
+    shopUrl:  "https://s.shopee.co.id/4B2O9PXO5G",
+    toko:     "M6 Store",
+    linkLain: [
+      { url: "https://s.shopee.co.id/4VfEY1W7PI", harga: 4185000, toko: "Gugel Laptop" },
+      { url: "https://s.shopee.co.id/4LLoLiWkkH", harga: 4375000, toko: "LockStore" }
+    ],
     image:    "./LAPTOP 3 JUTA/ThinkPad T470 3 Juta.webp"
   },
 
@@ -1233,16 +1276,13 @@ const PRODUCTS = [
     image:    "./LAPTOP 3 JUTA/Dell Latitude 5490 i7 3 Juta.webp"
   },
 
-  // Tier S: Prosesor i5-1245U 10 core, bodi 13 inci ringkas, dan SSD udah 512GB di 5,89jt. 352 ribu lebih murah dari Latitude 7430 (6,24jt) yang prosesornya sama tapi SSD-nya 256GB
+  // Tier A+: 6,1 juta dengan SSD 512GB, sedikit di bawah Latitude 7430 (6,2 juta, 256GB)
   {
     id: 2026102312,
     name: "Dell Latitude 5330 (PILIHAN MIMIN)",
     category: "bekas",
-    tier: "S",
-    sold_out: true,
-    alternatif: 2026102302,
-    alternatif_alasan: "i5 gen 12 dan layar 14 inci, +350rb",
-    price: 5886000,
+    tier: "A+",
+    price: 6133000,
     specs: [
       "Intel Core i5-1245U",
       "Intel Iris Xe 80EU",
@@ -1250,8 +1290,8 @@ const PRODUCTS = [
       "SSD 512GB"
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
-    shopUrl:  "https://s.shopee.co.id/gR4nVEhlN",
-    toko:     "GudangLaptopBTM",
+    shopUrl:  "https://s.shopee.co.id/6q39KK6KhC",
+    toko:     "Jaya Computer",
     image:    "./LAPTOP 5 JUTA/Dell Latitude 5330 5 Juta.webp"
   },
 
@@ -1271,6 +1311,10 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/906CimcZPM",
     toko:     "GudangLaptopBTM",
+    linkLain: [
+      { url: "https://s.shopee.co.id/8fUnVcaMfa", harga: 6610000, toko: "Electro Com" },
+      { url: "https://s.shopee.co.id/60U2KjK3eW", harga: 5981000, toko: "GudangLaptopBTM JKT" }
+    ],
     image:    "./LAPTOP 5 JUTA/HP Zbook 15U G6 (TEKNIK) 5 Juta.webp"
   },
 
@@ -1290,6 +1334,10 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/2LZr0N8wk9",
     toko: "Laptopin.id",
+    linkLain: [
+      { url: "https://s.shopee.co.id/6VQIvcmSFZ", harga: 7332000, toko: "Lap-Top" },
+      { url: "https://s.shopee.co.id/9KkUIqXpJe", harga: 7465000, toko: "Gugel Laptop" }
+    ],
     image:    "./LAPTOP 7 JUTA/ThinkPad T14 Gen 3 (INTEL) 7 Juta.webp"
   },
 
@@ -1309,40 +1357,43 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/AAIA6hyXrW",
     toko:     "GudangLaptopBTM",
+    linkLain: [
+      { url: "https://s.shopee.co.id/6AnSX2JQJZ", harga: 7275000, toko: "Kings Computer", varian: "RAM 16GB", bawah: true },
+      { url: "https://s.shopee.co.id/6L6sjLImyc", harga: 7026000, toko: "GudangLaptopBTM JKT", varian: "RAM 16GB", bawah: true },
+      { url: "https://s.shopee.co.id/6VQIveI9df", harga: 7015000, toko: "WDComputer.id", varian: "RAM 16GB", bawah: true }
+    ],
     image:    "./LAPTOP 6 JUTA/Dell Latitude 7330 i7 6 Juta.webp"
   },
 
+  // Tier A: Toko yang ada cuma jual RAM 16GB, jadi spek diganti 16GB. 7,6 juta, T14 Gen 2 Ryzen 7 512GB (7,8 juta) prosesornya lebih kenceng
     {
     id: 2026110401,
     name: "Dell Latitude 7330 i7 SSD 512GB (PILIHAN MIMIN)",
     category: "bekas",
-    tier: "S",
-    sold_out: true,
-    alternatif: 2026102315,
-    alternatif_alasan: "Model sama, SSD 256GB, lebih murah",
-    price: 7646000,
+    tier: "A",
+    price: 7551000,
     specs: [
       "Intel Core i7-1265U",
       "Intel Iris Xe 96EU",
-      "RAM 32GB",
+      "RAM 16GB",
       "SSD 512GB"
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
-    shopUrl:  "https://s.shopee.co.id/AAIA6hyXrW",
-    toko:     "GudangLaptopBTM",
+    shopUrl:  "https://s.shopee.co.id/7VIq7WTyBq",
+    toko:     "GudangLaptopBTM JKT",
+    linkLain: [
+      { url: "https://s.shopee.co.id/7KzPvDUbWp", harga: 7623000, toko: "WDComputer.id" }
+    ],
     image:    "./LAPTOP 6 JUTA/Dell Latitude 7330 i7 6 Juta.webp"
   },
 
-  // Tier B+: Kemahalan: ThinkPad P52 (5,39jt, S) prosesor dan GPU-nya lebih baru dan kencang tapi 1,4 juta lebih murah. Dulu P51 4,73jt aja dapet B+
+  // Tier B: 7 juta, padahal P51 M2200 (GPU lebih kuat) cuma 6,1 juta
   {
     id: 2026102316,
     name: "ThinkPad P51 (TEKNIK)",
     category: "bekas",
-    tier: "B+",
-    sold_out: true,
-    alternatif: 2026112004,
-    alternatif_alasan: "GPU lebih kuat (Quadro M2200), lebih murah 960rb",
-    price: 6935000,
+    tier: "B",
+    price: 7035000,
     specs: [
       "Intel Xeon E3-1505M v5",
       "Nvidia Quadro M1200M 4GB",
@@ -1350,7 +1401,8 @@ const PRODUCTS = [
       "SSD 256GB"
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
-    shopUrl:  "https://s.shopee.co.id/40hWl7JLDq",
+    shopUrl:  "https://s.shopee.co.id/4qI4wdUqjK",
+    toko:     "Gugel Laptop",
     image:    "./LAPTOP 6 JUTA/ThinkPad P51 (TEKNIK) 6 Juta.webp"
   },
 
@@ -1482,6 +1534,9 @@ const PRODUCTS = [
     shopUrl:  "https://s.shopee.co.id/6AmmhnqrPR",
     toko:     "Gugel Laptop",
     varianUtama: "SSD 512GB",
+    linkLain: [
+      { url: "https://s.shopee.co.id/5LELXTqtcI", harga: 6646000, toko: "GudangLaptopBTM", varian: "RAM 32GB" }
+    ],
     image:    "./LAPTOP 5 JUTA/HP Elitebook 845 G8.webp"
   },
 
@@ -1605,6 +1660,9 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7688678696181419282",
     shopUrl:  "https://s.shopee.co.id/3VhpKL328P",
     toko:     "Gugel Laptop",
+    linkLain: [
+      { url: "https://s.shopee.co.id/5qAc8OozbN", harga: 8121000, toko: "GudangLaptopBTM" }
+    ],
     image:    "./LAPTOP 6 JUTA/ThinkPad T14 G2 AMD.webp"
   },
 
@@ -2105,15 +2163,13 @@ const PRODUCTS = [
   },
 
 
+  // Tier B+: Naik ke 6,7 juta. Latitude 7430 prosesor sama (i5-1245U) cuma 6,2 juta
       {
     id: 30324234,
-    name: "Dell Latitude 5430 i5 (JUARA 5 JUTA)",
+    name: "Dell Latitude 5430 i5",
     category: "bekas",
-    tier: "S",
-    sold_out: true,
-    alternatif: 2026102302,
-    alternatif_alasan: "Prosesor sama (i5-1245U), layar 14 inci",
-    price: 5336000,
+    tier: "B+",
+    price: 6703000,
     specs: [
       "Intel Core i5-1245U",
       "Intel Iris Xe 80EU",
@@ -2121,7 +2177,8 @@ const PRODUCTS = [
       "SSD 256GB"
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
-    shopUrl:  "https://s.shopee.co.id/6VOIjl2Lft",
+    shopUrl:  "https://s.shopee.co.id/7Afziw541E",
+    toko:     "LockStore",
     image:    "./LAPTOP 5 JUTA/dell5430.webp"
   },
 
@@ -2182,13 +2239,13 @@ const PRODUCTS = [
   image:    "./LAPTOP 8 JUTA/ThinkPad T14 G3 AMD.webp"
 },
 
+  // Tier B+: 7,7 juta, Latitude 7330 i7 RAM 32GB (i7-1265U) cuma 7 juta
 {
   id: 2234231,
   name: "Dell Latitude 5430 i7",
   category: "bekas",
-  tier: "S",
-  sold_out: true,
-  price: 6590000,
+  tier: "B+",
+  price: 7703000,
   specs: [
     "Intel Core i7-1255U",
     "Intel Iris Xe Graphics 96EU",
@@ -2196,7 +2253,8 @@ const PRODUCTS = [
     "SSD 256GB"
   ],
   videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7690951547634699528",
-  shopUrl:  "https://s.shopee.co.id/8KpzFtiSdr",
+  shopUrl:  "https://s.shopee.co.id/70MZWd5hMD",
+  toko:     "LockStore",
   image:    "./LAPTOP 6 JUTA/dell6jt.webp"
 },
 
@@ -2209,8 +2267,8 @@ const PRODUCTS = [
     id: 2026110421,
     name: "Polytron Luxia Pro Ultra 5",
     category: "odm",
-    tier: "S",
-    price: 11075000,
+    tier: "B+",
+    price: 7703000,
     specs: [
       "Intel Core Ultra 5 125H",
       "Intel Arc",
@@ -2218,7 +2276,7 @@ const PRODUCTS = [
       "SSD 512GB"
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
-    shopUrl:  "https://s.shopee.co.id/3qOP7ujE5U",
+    shopUrl:  "https://s.shopee.co.id/70MZWd5hMD",
     image:    "./LAPTOP 10 JUTA/Polytron Luxia Pro Ultra 5 10 Juta.webp"
   },
 
@@ -2321,6 +2379,9 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/9zz2K0bh8G",
     toko:     "GudangLaptopBTM",
+    linkLain: [
+      { url: "https://s.shopee.co.id/9KkUIr7MtE", harga: 10686000, toko: "GudangLaptopBTM JKT" }
+    ],
     image:    "./LAPTOP 10 JUTA/ThinkPad P15v Gen 3 10 Juta.webp"
   },
 
@@ -2340,6 +2401,9 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/AKbsibf1VY",
     toko:     "GudangLaptopBTM",
+    linkLain: [
+      { url: "https://s.shopee.co.id/2VuAAIka71", harga: 12491000, toko: "GudangLaptopBTM JKT" }
+    ],
     image:    "./LAPTOP 11 JUTA/HP Zbook Fury G8 11 Juta.webp"
   },
 
@@ -2778,6 +2842,11 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7690951547634699528",
     shopUrl:  "https://s.shopee.co.id/9fIsAZatzM",
     toko:     "Lion Mitech",
+    linkLain: [
+      { url: "https://s.shopee.co.id/9KkUIrpISq", harga: 3760000, toko: "WDComputer.id" },
+      { url: "https://s.shopee.co.id/9V3uVAof7t", harga: 4471000, toko: "Letopgars" },
+      { url: "https://s.shopee.co.id/9fNKhTo1mw", harga: 4185000, toko: "AJ Komputer", varian: "RAM 8GB SSD 240GB", bawah: true }
+    ],
     image:    "./LAPTOP 3 JUTA/dell 5400.webp"
   },
   {
@@ -2815,6 +2884,11 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7646777812036160786?is_from_webapp=1&sender_device=pc",
     shopUrl:  "https://s.shopee.co.id/4VeYil1L4A",
     toko:     "M6 Store",
+    linkLain: [
+      { url: "https://s.shopee.co.id/6AnSX2o9YS", harga: 4755000, toko: "Gugel Laptop" },
+      { url: "https://s.shopee.co.id/60U2KjomtR", harga: 4865000, toko: "Glory Computer" },
+      { url: "https://s.shopee.co.id/6VQIvemssY", harga: 4613000, toko: "LockStore" }
+    ],
     image:    "./LAPTOP 3 JUTA/ThinkPad T480s.webp"
   },
   {
@@ -2837,15 +2911,13 @@ const PRODUCTS = [
     ],
     image:    "./LAPTOP 3 JUTA/ThinkPad T495.webp"
   },
+  // Tier A: Tetap A. 4,4 juta, setara T480s dan Latitude 5400 di harga mirip
   {
     id: 2,
     name: "Dell Latitude 7400",
     category: "bekas",
     tier: "A",
-    sold_out: true,
-    alternatif: 2026102311,
-    alternatif_alasan: "Lebih murah 570rb tapi udah i7 gen 8",
-    price: 3960000,
+    price: 4375000,
     specs: [
       "Intel Core i5-8250U",
       "Intel UHD Graphics 620",
@@ -2853,18 +2925,20 @@ const PRODUCTS = [
       "SSD 256GB"
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7646777812036160786?is_from_webapp=1&sender_device=pc",
-    shopUrl:  "https://s.shopee.co.id/6feqpe6eVd",
+    shopUrl:  "https://s.shopee.co.id/AUwRh3fJQa",
+    toko:     "M6 Store",
+    linkLain: [
+      { url: "https://s.shopee.co.id/AKd1UkfwlZ", harga: 4750000, toko: "Electro Com", varian: "Touchscreen" }
+    ],
     image:    "./LAPTOP 3 JUTA/Dell Latitude 7400.webp"
   },
+  // Tier A: 4,5 juta, hampir sama dengan Latitude 7410 i5-10210U (4,25 juta)
   {
     id: 10,
     name: "Dell Latitude 7410",
     category: "bekas",
     tier: "A",
-    sold_out: true,
-    alternatif: 2026102305,
-    alternatif_alasan: "Model sama, versi baru lebih murah",
-    price: 4235000,
+    price: 4504000,
     specs: [
       "Intel Core i5-10310U",
       "Intel UHD Graphics 10th Gen",
@@ -2872,7 +2946,13 @@ const PRODUCTS = [
       "SSD 256GB"
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7647551966968646919?is_from_webapp=1&sender_device=pc",
-    shopUrl:  "https://s.shopee.co.id/4VaMGJPLaF",
+    shopUrl:  "https://s.shopee.co.id/30qQlGqGWv",
+    toko:     "WDComputer.id",
+    linkLain: [
+      { url: "https://s.shopee.co.id/4fyekKjv9D", harga: 4936000, toko: "Electro Com" },
+      { url: "https://s.shopee.co.id/3B9qxZpdBw", harga: 4657000, toko: "Letopgars" },
+      { url: "https://s.shopee.co.id/2qX0Yxqtru", harga: 4865000, toko: "Glory Computer" }
+    ],
     image:    "./LAPTOP 4 JUTA/Dell Latitude 7410.webp"
   },
 
@@ -2949,6 +3029,9 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7656357978982894866",
     shopUrl:  "https://s.shopee.co.id/6L3euSMF4y",
     toko:     "Gugel Laptop",
+    linkLain: [
+      { url: "https://s.shopee.co.id/5LELXWhISm", harga: 7275000, toko: "LockStore" }
+    ],
     image:    "./LAPTOP 5 JUTA/thinkpad l.webp"
   },
 
@@ -3021,15 +3104,13 @@ const PRODUCTS = [
   },
 
 
+  // Tier B+: Naik ke 8,5 juta. T14 Gen 2 Ryzen 7 (prosesor sama) 7,2 juta, Latitude 7330 i7 RAM 32GB 7 juta
   {
     id: 17,
     name: "HP Elitebook 835 G8",
     category: "bekas",
-    tier: "S",
-    sold_out: true,
-    alternatif: 18,
-    alternatif_alasan: "Prosesor sama (Ryzen 7 5850U), lebih murah 360rb, RAM 16GB",
-    price: 6887000,
+    tier: "B+",
+    price: 8501000,
     specs: [
       "AMD Ryzen 7 Pro 5850U",
       "Radeon Vega 8",
@@ -3037,18 +3118,17 @@ const PRODUCTS = [
       "SSD 256GB"
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7648254926623182098?is_from_webapp=1&sender_device=pc",
-    shopUrl:  "https://s.shopee.co.id/9fISO18EoJ",
+    shopUrl:  "https://s.shopee.co.id/8fUnVhCYKl",
+    toko:     "Jakarta Laptop",
     image:    "./LAPTOP 6 JUTA/HP Elitebook 835 G8.webp"
   },
+  // Tier B+: 9,2 juta sama mahalnya dengan P1 Gen 2 (i7-9850H + T2000, SSD 512GB) yang GPU-nya lebih kuat
   {
     id: 83,
     name: "ThinkPad P53 (TEKNIK)",
     category: "bekas",
-    tier: "S",
-    sold_out: true,
-    alternatif: 36,
-    alternatif_alasan: "GPU jauh lebih kenceng (P4000), +870rb",
-    price: 6935000,
+    tier: "B+",
+    price: 9166000,
     specs: [
       "i7-9850H",
       "Nvidia Quadro T1000 4GB",
@@ -3056,7 +3136,12 @@ const PRODUCTS = [
       "SSD 256GB"
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7680825353316633874",
-    shopUrl:  "https://s.shopee.co.id/4qFI6qVhjQ",
+    shopUrl:  "https://s.shopee.co.id/5AuvLEQcFS",
+    toko:     "GudangLaptopBTM",
+    varianUtama: "SSD 512GB",
+    linkLain: [
+      { url: "https://s.shopee.co.id/2Lajy1JwOV", harga: 9175000, toko: "LockStore" }
+    ],
     image:    "./LAPTOP 6 JUTA/ThinkPad T15 G2.webp"
   },
   {
@@ -3317,6 +3402,9 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7680825353316633874",
     shopUrl:  "https://s.shopee.co.id/8fS0gSl2Sn",
     toko:     "Gugel Laptop",
+    linkLain: [
+      { url: "https://s.shopee.co.id/9pgktmnORz", harga: 8985000, toko: "Electro Com" }
+    ],
     image:    "./LAPTOP 10 JUTA/ThinkPad P1 G2.webp"
   },
   {
@@ -3422,21 +3510,22 @@ const PRODUCTS = [
     shopUrl:  "https://s.shopee.co.id/70I5f17yL5",
     image:    "./LAPTOP 14 JUTA/HP Omni.webp"
   },
+  // Tier B: Cuma ada SSD 1TB di 9,5 juta. ZBook 15 G5 (i7-8750H + P1000, SSD 1TB) cuma 8,5 juta, P52 P3200 8,4 juta
   {
     id: 5,
     name: "ThinkPad P52 (TEKNIK)",
     category: "bekas",
-    tier: "S",
-    sold_out: true,
-    price: 5390000,
+    tier: "B",
+    price: 9451000,
     specs: [
       "Intel Core i7-8750H",
       "Nvidia Quadro P1000 4GB",
       "RAM 16GB",
-      "SSD 256GB"
+      "SSD 1TB"
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7680825353316633874",
-    shopUrl:  "https://s.shopee.co.id/1gIGK5QyL9",
+    shopUrl:  "https://s.shopee.co.id/50bV8vRFaR",
+    toko:     "GudangLaptopBTM",
     image:    "./LAPTOP 5 JUTA/ThinkPad P52.webp"
   },
 

@@ -1,0 +1,43 @@
+/* Fitur Bandingin 2 laptop (bandingin.js) */
+.bd-card{width:100%;margin-top:8px;height:34px;border-radius:10px;border:1px dashed var(--line-2);background:transparent;color:var(--muted);font:inherit;font-size:12.5px;cursor:pointer}
+.bd-card:hover{color:var(--text);border-color:var(--muted)}
+.bd-card.on{border:1px solid var(--neon);color:var(--neon);background:var(--neon-soft)}
+.bd-bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px;background:var(--surface-2);border:1px solid var(--neon);border-radius:16px;padding:10px 10px 10px 14px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.bd-bar[hidden]{display:none}
+.bd-bar-teks{flex:1;font-size:13px;line-height:1.35;min-width:0}
+.bd-bar-teks span{color:var(--muted);font-size:12px}
+.bd-bar-go{height:40px;padding:0 14px;border-radius:11px;border:0;background:var(--neon);color:#000;font:inherit;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+.bd-bar-go.ghost{background:transparent;border:1px solid var(--neon);color:var(--neon)}
+.bd-bar-go.mati{background:var(--surface);color:var(--muted);cursor:default}
+.bd-bar-x{width:32px;height:32px;border-radius:50%;border:1px solid var(--line-2);background:transparent;color:var(--muted);font-size:18px;cursor:pointer;order:3}
+.bd-side .cmp-name{min-height:2.6em}
+.bd-beli{width:100%;height:36px;margin-top:6px}
+.bd-tabel{margin-top:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.bd-row{display:grid;grid-template-columns:88px minmax(0,1fr) minmax(0,1fr);gap:8px;padding:9px 10px;font-size:12.5px;align-items:center}
+.bd-row+.bd-row{border-top:1px solid var(--line)}
+.bd-row span{min-width:0;overflow-wrap:anywhere}
+.bd-l{color:var(--muted)}
+.bd-win{color:var(--neon);font-weight:700}
+.bd-kosong{color:var(--muted);font-style:italic;font-weight:400}
+.bd-note{font-size:11.5px;color:var(--muted);line-height:1.5;margin:10px 2px 0}
+.bd-l small{display:block;font-size:10.5px;line-height:1.3;margin-top:2px;color:var(--muted);opacity:.8}
+.bd-vonis{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--neon-soft);border:1px solid rgba(57,255,126,.4);font-size:13px;line-height:1.5}
+.bd-vonis strong{display:block;color:var(--neon);font-size:12px;margin-bottom:4px}
+.bd-vonis b{color:var(--white)}
+.bd-card.penuh{opacity:.45;border-style:solid}
+.bd-card.on{font-weight:600}
+@keyframes bdGoyang{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.bd-bar.goyang{animation:bdGoyang .35s}
+@media (prefers-reduced-motion:reduce){.bd-bar.goyang{animation:none}}
+.bd-bar.satu{left:auto;right:12px;max-width:none;width:auto;margin:0;border-color:var(--line-2);padding:6px 6px 6px 14px;border-radius:99px}
+.bd-bar.satu .bd-bar-teks{flex:none}
+.bd-bar.satu .bd-bar-go{height:32px;border-radius:99px;font-size:12.5px;padding:0 12px}
+.bd-bar.satu .bd-bar-x{width:28px;height:28px;font-size:16px}
+/* Foto + badge diambil dari kartu asli */
+.bd-side .card-img-wrap{border-radius:12px;overflow:hidden;isolation:isolate}
+.bd-side .card-highlight{margin:10px 0 2px}
+.bd-shop{position:relative;margin-top:6px}
+.bd-shop .btn-shop-dd{width:100%;height:36px}
+.bd-side{display:flex;flex-direction:column}
+.bd-side .bd-beli,.bd-side .bd-shop{margin-top:auto}
+.bd-side .cmp-name{margin-bottom:6px}

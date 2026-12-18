@@ -1,0 +1,190 @@
+// ============================================================
+// BANDINGIN 2 LAPTOP
+// Tombol "+ Bandingin" di tiap kartu → pilih 2 → "Lihat perbandingan".
+// Data skor dan fisik ada di spek-banding.js.
+// Jendela "Lihat alternatifnya" ikut pakai tabel yang sama.
+// ============================================================
+{
+const cari = (tabel, teks) => { const t = (teks || "").toLowerCase(); const h = tabel.find(([k]) => t.includes(k)); return h ? h[1] : null; };
+const DGPU = /nvidia|rtx|gtx|mx\d|quadro|\bt\d{3,4}\b|rx \d|wx\s?\d|a2000/i;
+const tanpaSkorGpu = p => /apple|adreno|qualcomm|snapdragon/i.test(p.specs[1] || "");
+// Data tetap "2 slot" dst, yang tampil diubah biar gak ketuker sama hitungan "slot" di Task Manager
+const ramTeks = r => !r ? null : ({
+  "4 slot": "4 SODIMM", "2 slot": "2 SODIMM", "1 slot": "1 SODIMM",
+  "1 slot + onboard": "Onboard + 1 SODIMM", "Onboard": "Onboard semua"
+})[r] || r;
+const ramNilai = r => !r ? -1 : /4 slot/i.test(r) ? 4 : /2 slot/i.test(r) ? 3 : /slot/i.test(r) ? 2 : 1;
+const angka = n => n.toLocaleString("id-ID");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const byId = id => PRODUCTS.find(x => String(x.id) === String(id));
+const hargaKartu = p => Math.min(p.price, ...((p.linkLain || []).filter(l => !l.bawah).map(l => l.harga)));
+const KOSONG = '<span class="bd-kosong">Belum ada data</span>';
+
+function dataLaptop(p) {
+  const f = (typeof FISIK !== "undefined" && FISIK[p.id]) || {};
+  return {
+    harga: hargaKartu(p),
+    cpu: cari(typeof SKOR_CPU !== "undefined" ? SKOR_CPU : [], p.specs[0]),
+    // dGPU dicari dari nama GPU, iGPU dicari dari prosesornya (iGPU ikut chip prosesor)
+    gpu: tanpaSkorGpu(p) ? "na"
+      : DGPU.test(p.specs[1]) ? cari(typeof SKOR_GPU !== "undefined" ? SKOR_GPU : [], p.specs[1])
+      : cari(typeof SKOR_IGPU !== "undefined" ? SKOR_IGPU : [], p.specs[0]),
+    berat: f.berat ?? null, bodi: f.bodi ?? null, mil: f.mil ?? null, ram: f.ram ?? null
+  };
+}
+
+// 0 = kiri unggul, 1 = kanan unggul, -1 = sama / gak bisa dibandingin
+const lebihBesar = (x, y) => typeof x === "number" && typeof y === "number" ? (x > y ? 0 : y > x ? 1 : -1) : -1;
+// Skor: beda di bawah 10% gak dikasih hijau (sama kayak kotak "Kencengan yang mana?")
+const skorMenang = (x, y) => typeof x === "number" && typeof y === "number" && Math.abs(x - y) / Math.min(x, y) >= 0.1 ? (x > y ? 0 : 1) : -1;
+const lebihKecil = (x, y) => typeof x === "number" && typeof y === "number" ? (x < y ? 0 : y < x ? 1 : -1) : -1;
+
+function barisBanding(a, b) {
+  const A = dataLaptop(a), B = dataLaptop(b);
+  const skorGpu = v => v === "na" ? '<span class="bd-kosong">Tidak tersedia</span>' : typeof v === "number" ? angka(v) : null;
+  const berat = v => v ? v.toFixed(2).replace(".", ",") + " kg" : null;
+  const mil = v => v == null ? null : v ? "Ada" : "Tidak diklaim";
+  const rows = [
+    ["Harga", formatRupiah(A.harga), formatRupiah(B.harga), lebihKecil(A.harga, B.harga)],
+    ["Prosesor", esc(a.specs[0]), esc(b.specs[0]), -1],
+    ["Skor prosesor<small>Kerjaan sehari-hari, aplikasi, coding</small>", A.cpu ? angka(A.cpu) : null, B.cpu ? angka(B.cpu) : null, skorMenang(A.cpu, B.cpu)],
+    ["GPU", esc(a.specs[1]), esc(b.specs[1]), -1],
+    ["Skor GPU<small>Game, edit video, render 3D</small>", skorGpu(A.gpu), skorGpu(B.gpu), skorMenang(A.gpu, B.gpu)],
+    ["RAM", esc(a.specs[2]), esc(b.specs[2]), -1],
+    ["SSD", esc(a.specs[3]), esc(b.specs[3]), -1],
+    ["Upgrade RAM<small>SODIMM bisa diupgrade, onboard gak</small>", ramTeks(A.ram), ramTeks(B.ram), A.ram && B.ram ? lebihBesar(ramNilai(A.ram), ramNilai(B.ram)) : -1],
+    ["Berat", berat(A.berat), berat(B.berat), Math.abs((A.berat || 0) - (B.berat || 0)) >= 0.1 ? lebihKecil(A.berat, B.berat) : -1],
+    ["Bahan bodi", A.bodi, B.bodi, -1],
+    ["MIL-STD", mil(A.mil), mil(B.mil), A.mil != null && B.mil != null && A.mil !== B.mil ? (A.mil ? 0 : 1) : -1]
+  ].filter(r => r[1] || r[2]);   // baris yang dua-duanya kosong gak ditampilin
+
+  const nA = esc(parseProduct(a).name), nB = esc(parseProduct(b).name);
+  // Selisih di bawah 10% dianggap hampir sama (gak kerasa di pemakaian)
+  const unggul = (x, y) => { if (typeof x !== "number" || typeof y !== "number") return null; const d = (x - y) / Math.min(x, y); return Math.abs(d) < 0.1 ? "sama" : d > 0 ? 0 : 1; };
+  const uC = unggul(A.cpu, B.cpu), uG = unggul(A.gpu, B.gpu), nm = i => i === 0 ? nA : nB;
+  let vonis = "";
+  if (uC !== null && uG !== null) {
+    if (uC === "sama" && uG === "sama") vonis = `Performa keduanya <b>hampir sama</b> (beda di bawah 10%, gak kerasa di pemakaian). Pilih dari harga dan kebutuhan lain.`;
+    else if (uC === uG) vonis = `<b>${nm(uC)}</b> lebih kenceng di prosesor dan GPU, jadi unggul buat kerjaan sehari-hari maupun game dan editing.`;
+    else if (uC === "sama") vonis = `Prosesor keduanya hampir sama. <b>${nm(uG)}</b> lebih kenceng buat game, edit video, dan render karena GPU-nya lebih tinggi.`;
+    else if (uG === "sama") vonis = `GPU keduanya hampir sama. <b>${nm(uC)}</b> lebih kenceng buat kerjaan sehari-hari karena prosesornya lebih tinggi.`;
+    else vonis = `<b>${nm(uC)}</b> lebih kenceng buat kerjaan sehari-hari (prosesor lebih tinggi). <b>${nm(uG)}</b> lebih kenceng buat game, edit video, dan render (GPU lebih tinggi). Kalau gak main game, gak ngedit, dan gak render, utamain skor prosesor.`;
+  }
+  return `${vonis ? `<div class="bd-vonis"><strong>Kencengan yang mana?</strong><span>${vonis}</span></div>` : ""}
+    <div class="bd-tabel">${rows.map(([l, x, y, w]) => `
+      <div class="bd-row"><span class="bd-l">${l}</span>
+        <span class="${w === 0 ? "bd-win" : ""}">${x || KOSONG}</span><span class="${w === 1 ? "bd-win" : ""}">${y || KOSONG}</span></div>`).join("")}</div>
+    <p class="bd-note">Hijau = lebih unggul (skor yang bedanya di bawah 10% dan berat yang bedanya di bawah 100 gram dianggap sama). Skor prosesor dari PassMark. Skor GPU rata-rata chip, performa asli tergantung watt dan RAM.</p>`;
+}
+
+function sisi(p) {
+  // Ambil bagian foto + badge dari renderCard asli, biar sama persis kayak kartu
+  // (tier, bekas/baru, gaming/workstation, logo toko, pita terlaris, label pilihan mimin)
+  const tmp = document.createElement("div");
+  tmp.innerHTML = renderCard(p, !!p.sold_out);
+  const foto = tmp.querySelector(".card-img-wrap");
+  const label = tmp.querySelector(".card-highlight");
+  if (foto) foto.querySelectorAll("img").forEach(img => img.removeAttribute("loading"));
+  const info = parseProduct(p);
+  const nama = p.name.replace(/'/g, "\\'");
+  let tombol;
+  if (p.sold_out) tombol = `<span class="btn btn-habis bd-beli">Stok habis</span>`;
+  else if (linkLainAktif(p).length) tombol = `<div class="bd-shop">${shopDropdown(p, nama)}</div>`;
+  else tombol = `<a class="btn btn-shop bd-beli" href="${p.shopUrl}" target="_blank" rel="noopener"
+      onclick="trackClick('shopee', '${nama}', '${p.category}', ${p.price})">Shopee</a>`;
+  return `<div class="cmp-side bd-side">
+    ${foto ? foto.outerHTML : ""}
+    ${label ? label.outerHTML : ""}
+    <h3 class="cmp-name">${esc(info.name)}</h3>
+    ${tombol}
+  </div>`;
+}
+
+function tampilkanBanding(idA, idB) {
+  const a = byId(idA), b = byId(idB);
+  if (!a || !b) return;
+  const ov = ensureCompareModal();
+  document.getElementById("cmpTitle").textContent = "Bandingin laptop";
+  document.getElementById("cmpBody").innerHTML = `<div class="cmp-grid">${sisi(a)}${sisi(b)}</div>${barisBanding(a, b)}`;
+  ov.classList.add("open"); ov.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  ov.querySelector(".cmp-box").scrollTop = 0;
+  if (typeof gtag === "function") gtag("event", "bandingin", { laptop_a: a.name, laptop_b: b.name });
+}
+
+let pilih = [];
+document.body.insertAdjacentHTML("beforeend", `
+  <div class="bd-bar" id="bdBar" hidden>
+    <div class="bd-bar-teks" id="bdBarTeks"></div>
+    <button type="button" class="bd-bar-x" id="bdBarX" aria-label="Batal">&times;</button>
+    <button type="button" class="bd-bar-go" id="bdBarGo"></button>
+  </div>`);
+const grid = document.getElementById("productsGrid");
+const bar = document.getElementById("bdBar");
+
+function tombolKartu() {
+  grid.querySelectorAll("article.card").forEach(c => {
+    const id = c.id.replace("produk-", "");
+    let b = c.querySelector(".bd-card");
+    if (!b) {
+      b = document.createElement("button");
+      b.type = "button"; b.className = "bd-card"; b.dataset.id = id;
+      c.querySelector(".card-body").appendChild(b);
+    }
+    const on = pilih.includes(id), penuh = !on && pilih.length === 2;
+    b.classList.toggle("on", on);
+    b.classList.toggle("penuh", penuh);
+    b.textContent = on ? "Batal pilih" : penuh ? "Maksimal 2 laptop" : "+ Bandingin";
+  });
+}
+
+function ingatkanPenuh() {
+  document.getElementById("bdBarTeks").innerHTML = '<b>Udah 2 laptop</b><br><span>Pencet "Batal pilih" di salah satu kartu dulu</span>';
+  bar.classList.remove("goyang", "satu"); void bar.offsetWidth; bar.classList.add("goyang");
+  bar.addEventListener("animationend", () => bar.classList.remove("goyang"), { once: true });
+  clearTimeout(ingatkanPenuh.t); ingatkanPenuh.t = setTimeout(updateBar, 2500);
+}
+
+function updateBar() {
+  if (!pilih.length) { bar.hidden = true; return; }
+  bar.hidden = false;
+  bar.classList.toggle("satu", pilih.length === 1);
+  const go = document.getElementById("bdBarGo");
+  if (pilih.length === 2) {
+    const n = pilih.map(id => esc(parseProduct(byId(id)).name));
+    document.getElementById("bdBarTeks").innerHTML = `<b>${n[0]}</b> vs <b>${n[1]}</b>`;
+    go.textContent = "Lihat perbandingan"; go.className = "bd-bar-go";
+  } else {
+    document.getElementById("bdBarTeks").innerHTML = `<span>1 dari 2 dipilih</span>`;
+    go.textContent = "Cari"; go.className = "bd-bar-go ghost";
+  }
+}
+
+grid.addEventListener("click", e => {
+  const b = e.target.closest(".bd-card"); if (!b) return;
+  const id = b.dataset.id;
+  if (pilih.includes(id)) pilih = pilih.filter(x => x !== id);
+  else if (pilih.length === 2) { ingatkanPenuh(); return; }
+  else pilih.push(id);
+  tombolKartu(); updateBar();
+});
+document.getElementById("bdBarGo").addEventListener("click", () => {
+  if (pilih.length === 2) return tampilkanBanding(pilih[0], pilih[1]);
+  const si = document.getElementById("searchInput");
+  if (si) { si.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => si.focus(), 400); }
+});
+document.getElementById("bdBarX").addEventListener("click", () => { pilih = []; tombolKartu(); updateBar(); });
+new MutationObserver(tombolKartu).observe(grid, { childList: true });
+tombolKartu();
+
+// "Lihat alternatifnya" pakai tabel yang sama
+const asliAlt = window.lihatAlternatif;
+window.lihatAlternatif = function (id) {
+  const judul = document.getElementById("cmpTitle");
+  if (judul) judul.textContent = "Bandingin dulu";
+  asliAlt(id);
+  const habis = byId(id), alt = habis && findAlternatif(habis);
+  const spek = document.querySelector("#cmpBody .cmp-specs");
+  if (alt && spek) spek.outerHTML = barisBanding(habis, alt);
+};
+}
