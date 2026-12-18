@@ -7,7 +7,6 @@
 //   /laptop/<nama-laptop>/        satu halaman per laptop (spek, tier, harga, toko, pembanding)
 //   /laptop-<n>-jutaan/           daftar laptop per budget (1–9 juta, 10–15, 15–20, 20–30, ...)
 //   /sitemap.xml                  daftar semua halaman buat Google
-//   index.html                    ditambahin link ke halaman budget (di antara <!--SEO-BUDGET-->)
 //
 // Katalog utama (index.html) gak diubah alurnya: kartu tetap langsung ke Shopee.
 // ============================================================
@@ -420,7 +419,26 @@ fs.rmSync(path.join(ROOT, "laptop"), { recursive: true, force: true });
 const tulis = (rel, isi) => { const p = path.join(ROOT, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, isi); };
 const aktif = PRODUCTS.filter(p => !habis(p));
 const ADA = new Map();
-for (const r of RENTANG) { const isi = aktif.filter(p => { const h = hargaKartu(p); return h >= r.min && h <= r.max; }); if (isi.length) ADA.set(r, isi); }
+// Rentang yang isinya kurang dari 3 laptop digabung ke rentang sebelahnya (halaman tipis gak disukai Google)
+const isiRentang = r => aktif.filter(p => { const h = hargaKartu(p); return h >= r.min && h <= r.max; });
+let antre = null;
+const gabung = (a, b) => {
+  const ja = a.min / JT, jb = Math.round((b.max + 1) / JT) - (b.max + 1 - b.min === JT ? 1 : 0);
+  const akhir = b.max + 1 - b.min === JT ? b.min / JT : (b.max + 1) / JT;
+  return { min: a.min, max: b.max, slug: `laptop-${ja}-${akhir}-juta`, judul: `${ja} sampai ${akhir} Juta`, label: `${ja}–${akhir} juta` };
+};
+const FINAL = [];
+for (const r of RENTANG) {
+  const cur = antre ? gabung(antre, r) : r;
+  if (isiRentang(cur).length === 0 && !antre) continue;
+  if (isiRentang(cur).length < 3) { antre = cur; continue; }
+  FINAL.push(cur); antre = null;
+}
+if (antre && isiRentang(antre).length) {
+  if (FINAL.length && isiRentang(antre).length < 3) FINAL.push(gabung(FINAL.pop(), antre)); else FINAL.push(antre);
+}
+RENTANG.length = 0; RENTANG.push(...FINAL);
+for (const r of RENTANG) ADA.set(r, isiRentang(r));
 
 const urls = [{ loc: "/", prio: "1.0" }, { loc: "/toko.html", prio: "0.6" }];
 for (const [r, isi] of ADA) { tulis(`${r.slug}/index.html`, halamanBudget(r, isi)); urls.push({ loc: `/${r.slug}/`, prio: "0.8" }); }
@@ -431,16 +449,5 @@ tulis("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 ${urls.map(u => `  <url><loc>${SITE}${u.loc}</loc><lastmod>${ISO_HARI}</lastmod><priority>${u.prio}</priority></url>`).join("\n")}
 </urlset>
 `);
-
-// Link ke halaman budget di index.html (biar Google nemu dari halaman utama)
-const blokBudget = `<!--SEO-BUDGET-->
-    <nav class="seo-footer-budget" aria-label="Laptop per budget">
-      <span>Laptop per budget:</span>
-      ${[...ADA.keys()].map(r => `<a href="/${r.slug}/">${r.label}</a>`).join("\n      ")}
-    </nav>
-    <!--/SEO-BUDGET-->`;
-if (index.includes("<!--SEO-BUDGET-->")) {
-  fs.writeFileSync(path.join(ROOT, "index.html"), index.replace(/<!--SEO-BUDGET-->[\s\S]*?<!--\/SEO-BUDGET-->/, blokBudget));
-}
 
 console.log(`SEO: ${PRODUCTS.length} halaman laptop, ${ADA.size} halaman budget, ${urls.length} URL di sitemap.`);
