@@ -44,7 +44,7 @@ const ISO_HARI = hariIni.toISOString().slice(0, 10);
 // ── Helper ──────────────────────────────────────────────────
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const rp = n => "Rp" + Number(n).toLocaleString("id-ID");
-const jtTeks = n => (n / JT).toLocaleString("id-ID", { maximumFractionDigits: 1 }) + " juta";
+const jtTeks = n => (Math.floor(n / 100000) / 10).toLocaleString("id-ID", { maximumFractionDigits: 1 }) + " juta"; // dibulatkan ke bawah biar gak lompat ke juta berikutnya
 const angka = n => Number(n).toLocaleString("id-ID");
 const gambar = p => "/" + encodeURI(String(p.image || "").replace(/^\.?\//, ""));
 const cari = (tabel, teks) => { const t = (teks || "").toLowerCase(); const h = tabel.find(([k]) => t.includes(k)); return h ? h[1] : null; };
