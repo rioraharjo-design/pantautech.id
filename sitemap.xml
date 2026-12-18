@@ -1,12 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
+<!-- Cadangan. Versi lengkap dibikin otomatis oleh seo/build.js waktu Cloudflare build. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <url>
-    <loc>https://pantautech-id.vercel.app/</loc>
-    <lastmod>2026-06-13</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-
+  <url><loc>https://www.pantautech.id/</loc></url>
+  <url><loc>https://www.pantautech.id/toko.html</loc></url>
 </urlset>

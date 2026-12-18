@@ -5,3 +5,8 @@
 Harga Web/hasil.txt
 Harga Web/daftar_cek.json
 Harga Web/Prompt Cek Harga *.txt
+
+# Halaman SEO dibikin otomatis waktu Cloudflare build (seo/build.js), jangan di-commit
+laptop/
+laptop-*-juta/
+laptop-*-jutaan/

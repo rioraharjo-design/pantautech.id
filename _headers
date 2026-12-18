@@ -8,3 +8,5 @@
   Cache-Control: no-cache
 /
   Cache-Control: no-cache
+/laptop/*
+  Cache-Control: no-cache

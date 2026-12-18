@@ -1,0 +1,95 @@
+/* ============================================================
+   seo.css – halaman per laptop dan per budget (dibuat seo/build.js)
+   Pakai warna dan font dari style.css
+   ============================================================ */
+.seo-page { background: var(--black); color: var(--text); }
+.seo-main { max-width: 1040px; margin: 0 auto; padding: 18px 16px 48px; }
+
+.seo-crumb { font-size: 13px; color: var(--muted); margin: 4px 0 18px; }
+.seo-crumb a { color: var(--muted); text-decoration: none; }
+.seo-crumb a:hover { color: var(--neon); }
+.seo-crumb span { color: var(--text); }
+
+/* Kepala produk */
+.seo-produk { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+.seo-foto { background: #fff; border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; }
+.seo-foto img { width: 100%; height: 100%; object-fit: contain; }
+.seo-info h1 { font-size: clamp(24px, 4vw, 34px); line-height: 1.15; margin: 10px 0 12px; font-stretch: 112%; font-weight: 800; color: var(--white); }
+.seo-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.seo-badges .badge { position: static; }
+.seo-tier { display: inline-block; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 8px; }
+.seo-chip { font-size: 12px; font-weight: 700; color: var(--neon); background: var(--neon-soft); border-radius: 8px; padding: 4px 9px; }
+.seo-specs { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 6px; }
+.seo-specs li { padding-left: 14px; position: relative; color: var(--text); }
+.seo-specs li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 2px; background: var(--neon); }
+.seo-harga { font-size: 28px; font-weight: 800; color: var(--neon); margin: 6px 0 4px; font-stretch: 110%; }
+.seo-harga small { font-size: 13px; font-weight: 600; color: var(--muted); margin-right: 4px; }
+.seo-catatan { font-size: 13px; color: var(--muted); margin: 10px 0 12px; line-height: 1.5; }
+.seo-habis { color: var(--red); font-weight: 700; margin: 10px 0; }
+
+.seo-beli { display: grid; gap: 10px; max-width: 420px; }
+.seo-beli .seo-buy { width: 100%; height: 46px; font-size: 16px; }
+.seo-video { margin-top: 10px; display: inline-flex; gap: 6px; align-items: center; }
+.seo-toko { border: 1px solid var(--line-2); border-radius: var(--radius-sm); background: var(--surface); }
+.seo-toko summary { cursor: pointer; padding: 11px 14px; font-weight: 700; font-size: 14px; color: var(--text); }
+.seo-toko ul { list-style: none; margin: 0; padding: 0 10px 10px; display: grid; gap: 8px; }
+.seo-toko-btn { width: 100%; display: flex !important; justify-content: space-between; align-items: center; gap: 10px;
+  background: var(--surface-2) !important; color: var(--text) !important; border: 1px solid var(--line-2) !important; height: auto !important; padding: 10px 12px !important; text-align: left; }
+.seo-toko-btn small { color: var(--muted); font-weight: 500; margin-left: 4px; }
+.seo-toko-btn b { color: var(--neon); white-space: nowrap; }
+
+/* Blok isi */
+.seo-blok { margin-top: 34px; }
+.seo-blok h2 { font-size: 20px; font-weight: 800; color: var(--white); margin: 0 0 12px; font-stretch: 110%; }
+.seo-blok p { line-height: 1.65; color: var(--text); margin: 0 0 10px; }
+.seo-spek { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.seo-spek th, .seo-spek td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 14px; }
+.seo-spek tr:last-child th, .seo-spek tr:last-child td { border-bottom: 0; }
+.seo-spek th { width: 38%; color: var(--muted); font-weight: 600; }
+.seo-spek th small { display: block; font-size: 11px; font-weight: 400; margin-top: 2px; }
+.seo-spek td { color: var(--white); font-weight: 600; }
+
+/* Kartu kecil pembanding */
+.seo-mini-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.seo-mini { display: flex; gap: 12px; padding: 10px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--surface); text-decoration: none; color: var(--text); transition: border-color .15s; }
+.seo-mini:hover { border-color: var(--neon); }
+.seo-mini img { width: 96px; height: 72px; object-fit: contain; background: #fff; border-radius: 8px; flex-shrink: 0; }
+.seo-mini-body { display: grid; gap: 3px; min-width: 0; }
+.seo-mini-top { display: flex; gap: 5px; }
+.seo-mini-top .badge { position: static; font-size: 10px; padding: 2px 6px; }
+.seo-mini-top .seo-tier { font-size: 10px; padding: 2px 6px; }
+.seo-mini strong { font-size: 14px; color: var(--white); line-height: 1.25; }
+.seo-mini-spec { font-size: 12px; color: var(--muted); }
+.seo-mini-harga { font-weight: 800; color: var(--neon); }
+.seo-mini-note { font-size: 12px; color: var(--muted); }
+
+.seo-lanjut { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
+.seo-lanjut .btn { width: auto; padding: 0 18px; }
+
+/* Halaman budget */
+.seo-head h1 { font-size: clamp(24px, 4.5vw, 36px); line-height: 1.15; font-weight: 800; font-stretch: 112%; color: var(--white); margin: 0 0 10px; }
+.seo-head p { color: var(--text); line-height: 1.65; max-width: 760px; }
+.seo-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.seo-item { display: grid; grid-template-columns: 200px 1fr; gap: 16px; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.seo-item-foto { background: #fff; border-radius: 10px; display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; overflow: hidden; }
+.seo-item-foto img { width: 100%; height: 100%; object-fit: contain; }
+.seo-item h3 { margin: 6px 0 4px; font-size: 18px; }
+.seo-item h3 a { color: var(--white); text-decoration: none; }
+.seo-item h3 a:hover { color: var(--neon); }
+.seo-item-spec { color: var(--muted); font-size: 13px; margin: 0; line-height: 1.5; }
+.seo-item .seo-harga { font-size: 22px; }
+.seo-item-aksi { display: flex; flex-wrap: wrap; gap: 8px; }
+.seo-item-aksi .btn { width: auto; padding: 0 16px; }
+.seo-budget { display: flex; flex-wrap: wrap; gap: 8px; }
+.seo-budget a, .seo-footer-budget a { color: var(--text); text-decoration: none; border: 1px solid var(--line-2); border-radius: 999px; padding: 6px 12px; font-size: 13px; }
+.seo-budget a:hover, .seo-footer-budget a:hover { border-color: var(--neon); color: var(--neon); }
+
+/* Link budget di footer katalog utama */
+.seo-footer-budget { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; max-width: 900px; margin: 0 auto 14px; padding: 0 16px; }
+.seo-footer-budget span { font-size: 13px; color: var(--muted); margin-right: 4px; }
+
+@media (max-width: 720px) {
+  .seo-produk { grid-template-columns: 1fr; gap: 16px; }
+  .seo-item { grid-template-columns: 1fr; }
+  .seo-beli { max-width: none; }
+}

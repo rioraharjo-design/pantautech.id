@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pantautech-id.vercel.app/sitemap.xml
+Sitemap: https://www.pantautech.id/sitemap.xml
