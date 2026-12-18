@@ -37,6 +37,11 @@ function dataLaptop(p) {
 const lebihBesar = (x, y) => typeof x === "number" && typeof y === "number" ? (x > y ? 0 : y > x ? 1 : -1) : -1;
 // Skor: beda di bawah 10% gak dikasih hijau (sama kayak kotak "Kencengan yang mana?")
 const skorMenang = (x, y) => typeof x === "number" && typeof y === "number" && Math.abs(x - y) / Math.min(x, y) >= 0.1 ? (x > y ? 0 : 1) : -1;
+// Kapasitas dalam GB. Buat SSD cuma ngitung SSD-nya (HDD lebih lambat, jadi HDD doang = 0)
+const kapasitas = (t, jenis) => {
+  const m = String(t || "").match(new RegExp(jenis + "\\s*(\\d+)\\s*(GB|TB)", "i"));
+  return m ? Number(m[1]) * (m[2].toUpperCase() === "TB" ? 1024 : 1) : (jenis === "SSD" ? 0 : null);
+};
 const lebihKecil = (x, y) => typeof x === "number" && typeof y === "number" ? (x < y ? 0 : y < x ? 1 : -1) : -1;
 
 function barisBanding(a, b) {
@@ -50,8 +55,8 @@ function barisBanding(a, b) {
     ["Skor prosesor<small>Kerjaan sehari-hari, aplikasi, coding</small>", A.cpu ? angka(A.cpu) : null, B.cpu ? angka(B.cpu) : null, skorMenang(A.cpu, B.cpu)],
     ["GPU", esc(a.specs[1]), esc(b.specs[1]), -1],
     ["Skor GPU<small>Game, edit video, render 3D</small>", skorGpu(A.gpu), skorGpu(B.gpu), skorMenang(A.gpu, B.gpu)],
-    ["RAM", esc(a.specs[2]), esc(b.specs[2]), -1],
-    ["SSD", esc(a.specs[3]), esc(b.specs[3]), -1],
+    ["RAM", esc(a.specs[2]), esc(b.specs[2]), lebihBesar(kapasitas(a.specs[2], "RAM"), kapasitas(b.specs[2], "RAM"))],
+    ["SSD", esc(a.specs[3]), esc(b.specs[3]), lebihBesar(kapasitas(a.specs[3], "SSD"), kapasitas(b.specs[3], "SSD"))],
     ["Upgrade RAM<small>SODIMM bisa diupgrade, onboard gak</small>", ramTeks(A.ram), ramTeks(B.ram), A.ram && B.ram ? lebihBesar(ramNilai(A.ram), ramNilai(B.ram)) : -1],
     ["Berat", berat(A.berat), berat(B.berat), Math.abs((A.berat || 0) - (B.berat || 0)) >= 0.1 ? lebihKecil(A.berat, B.berat) : -1],
     ["Bahan bodi", A.bodi, B.bodi, -1],
