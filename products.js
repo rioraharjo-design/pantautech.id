@@ -1333,6 +1333,9 @@ const PRODUCTS = [
     shopUrl:  "https://s.shopee.co.id/6q39KK6KhC",
     toko:     "Jaya Computer",
     pilihUtama: [["Processor", "i5 Gen 12"], ["Ram & Ssd", "16GB / 512GB"]],
+    linkLain: [
+      { url: "https://s.shopee.co.id/6q3FFraNpk", harga: 6415000, toko: "Glory Computer", pilih: [["Processor", "i5 Gen 12"], ["Ram & SSD", "16GB / 512GB"]] }
+    ],
     image:    "./LAPTOP 5 JUTA/Dell Latitude 5330 5 Juta.webp"
   },
 
@@ -2948,6 +2951,9 @@ const PRODUCTS = [
     shopUrl:  "https://s.shopee.co.id/4LL8WS1yP9",
     toko:     "M6 Store",
     pilihUtama: [["SERI&PROCESSOR", "X390 Ci5-8TH"], ["RAM&SSD", "16B+256GB"]],
+    linkLain: [
+      { url: "https://s.shopee.co.id/907jprS0Pc", harga: 4090000, toko: "LockStore", varian: "i5-8365U", pilih: [["RAM - SSD", "16GB - 256GB"], ["Processor", "CORE I5 GEN 8"]] }
+    ],
     image:    "./LAPTOP 3 JUTA/thinkpad x.webp"
   },
   {
