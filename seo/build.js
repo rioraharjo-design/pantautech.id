@@ -21,7 +21,7 @@ const JT = 1_000_000;
 // ── Muat data website ───────────────────────────────────────
 const ctx = { window: {}, console };
 vm.createContext(ctx);
-for (const f of ["toko-data.js", "products.js", "spek-banding.js", "urutan.js"]) {
+for (const f of ["toko-data.js", "products.js", "spek-banding.js", "video-data.js", "urutan.js"]) {
   const p = path.join(ROOT, f);
   if (!fs.existsSync(p)) continue;
   // const/let di level atas gak nempel ke context, jadi diganti var
@@ -354,8 +354,9 @@ function halamanLaptop(p) {
       ...(r ? [{ "@type": "ListItem", position: 2, name: `Laptop ${r.judul}`, item: `${SITE}/${r.slug}/` }] : []),
       { "@type": "ListItem", position: r ? 3 : 2, name: i.name, item: SITE + url }]
   }];
-  const video = p.videoUrl && !/tiktok\.com\/@pantautech\.id\/?$/.test(p.videoUrl)
-    ? `<a class="btn btn-video" href="${esc(p.videoUrl)}" target="_blank" rel="noopener" data-video data-nama="${esc(p.name)}" data-kategori="${esc(p.category)}" data-harga="${h}">${IKON_TIKTOK} Video</a>` : "";
+  const linkVideo = typeof ctx.videoLaptop === "function" ? ctx.videoLaptop(p) : null;
+  const video = linkVideo
+    ? `<a class="btn btn-video" href="${esc(linkVideo)}" target="_blank" rel="noopener" data-video data-nama="${esc(p.name)}" data-kategori="${esc(p.category)}" data-harga="${h}">${IKON_TIKTOK} Video</a>` : "";
   const LABEL = ["Prosesor", "GPU", "RAM", "Penyimpanan"];
   const grafik = grafikSkor(p, banding, "cpu", "Skor prosesor") + grafikSkor(p, banding, "gpu", "Skor GPU");
   const fisik = kotakData(p);

@@ -196,10 +196,8 @@ window.lihatAlternatif = function (id) {
 // ============================================================
 // DETAIL LAPTOP (tombol "Detail" di kartu)
 // Isinya otomatis dari products.js dan spek-banding.js, gak ada yang perlu diisi.
-// Link "Lihat videonya" cuma muncul kalau videoUrl ngarah ke satu video,
-// bukan ke halaman akun.
+// Link "Lihat videonya" diambil dari video-data.js (video terbaru yang udah tayang).
 // ============================================================
-const AKUN = /tiktok\.com\/@[^/]+\/?(\?.*)?$/i;
 const URUT_TIER = ["S", "A+", "A", "B+", "B", "C"];
 
 function hargaMirip(p) {
@@ -263,7 +261,7 @@ window.bukaDetail = function (id) {
   const skor = grafik(p, lain, "cpu", "Skor prosesor", "Kerjaan sehari-hari, aplikasi, coding") + grafik(p, lain, "gpu", "Skor GPU", "Game, edit video, render 3D");
   const fisik = [["Upgrade RAM", ramTeks(d.ram)], ["Berat", d.berat ? d.berat.toFixed(2).replace(".", ",") + " kg" : null],
     ["Bahan bodi", d.bodi], ["MIL-STD", d.mil == null ? null : d.mil ? "Ada" : "Tidak diklaim"]];
-  const video = p.videoUrl && !AKUN.test(p.videoUrl);
+  const video = typeof videoLaptop === "function" ? videoLaptop(p) : null;
 
   document.getElementById("detailIsi").innerHTML = `
     <div class="dl-atas">
@@ -272,7 +270,7 @@ window.bukaDetail = function (id) {
         ${label ? label.outerHTML : ""}
         <h2 class="dl-nama" id="detailNama">${esc(info.name)}</h2>
         ${kotak([["Prosesor", p.specs[0]], ["GPU", p.specs[1]], ["RAM", (p.specs[2] || "").replace(/^RAM /, "")], ["Penyimpanan", p.specs[3]]])}
-        ${video ? `<a class="dl-video" href="${esc(p.videoUrl)}" target="_blank" rel="noopener" onclick="trackClick('video', '${nama}', '${p.category}', ${p.price})">Lihat videonya di TikTok</a>` : ""}
+        ${video ? `<a class="btn btn-video dl-video" href="${esc(video)}" target="_blank" rel="noopener" onclick="trackClick('video', '${nama}', '${p.category}', ${p.price})"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.79 1.53V6.77a4.85 4.85 0 01-1.02-.08z"/></svg> Lihat Video</a>` : ""}
       </div>
     </div>
     ${skor ? `<h3 class="dl-judul">Performa</h3><p class="dl-sub">Dibanding laptop ${isBaru(p) ? "baru" : "bekas"} lain di harga mirip</p><div class="dl-grafik">${skor}</div>` : ""}
