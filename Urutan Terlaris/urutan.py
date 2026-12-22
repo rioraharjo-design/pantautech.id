@@ -36,9 +36,9 @@ HARI = 30
 # Ini pilihan manual Rio. Kosongin jadi [] kalau mau ngikut data murni.
 # Cek lagi tiap update bulanan, jangan sampai pilihan lama nempel terus.
 PAKSA_ATAS = [
-    225,         # ThinkPad T14 Gen 2 Ryzen 5   (pilihan Rio, 25 Nov 2026)
-    11,          # HP Elitebook 845 G8          (pilihan Rio, 25 Nov 2026)
-    2026111001,  # ThinkPad L14 Gen 2 Ryzen 5   (pilihan Rio, 25 Nov 2026)
+    10123232,    # ThinkPad X13 Gen 1               (pesanan 22 Nov sampai 21 Des 2026)
+    225,         # ThinkPad T14 Gen 2 Ryzen 5       (pesanan 22 Nov sampai 21 Des 2026)
+    2026110402,  # ThinkPad T14 Gen 2 Ryzen 7 512GB (pesanan 22 Nov sampai 21 Des 2026)
 ]
 # ──────────────────────────────────────────────────────────────
 

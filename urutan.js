@@ -2,6 +2,7 @@
  * URUTAN DEFAULT KATALOG (dibuat otomatis oleh Urutan Terlaris/urutan.py, 25-11-2026)
  * Pesanan 15-10-2026 sampai 13-11-2026 (30 hari). Laptop paling laris di atas,
  * lalu yang paling banyak diklik. Beberapa teratas bisa dipilih manual (PAKSA_ATAS di urutan.py).
+ * Enam teratas diperbarui 22-12-2026 dari pesanan 22-11-2026 sampai 21-12-2026.
  * File ini cuma berisi id, tanpa angka penjualan.
  *
  * Laptop yang id nya gak ada di sini dianggap baru masuk: mulai urutan 20,
@@ -9,8 +10,8 @@
  * URUTAN_LARIS: berapa laptop teratas yang punya penjualan (batas pita TERLARIS).
  */
 const URUTAN = [
-  225, 11, 2026111001, 110, 19, 18, 4, 2026110402,
-  10123232, 233213333, 2026102303, 6, 2026112301, 2026112001, 13, 3878074,
+  10123232, 225, 2026110402, 18, 11, 2026111001, 110, 19, 4,
+  233213333, 2026102303, 6, 2026112301, 2026112001, 13, 3878074,
   2232411, 224245, 13249, 224454, 2026102307, 623523523532, 2026110401, 2026102310,
   2323423425, 23253536, 226, 7, 2026102314, 2026110422, 23235250, 2026111406,
   2026102304, 2026112006, 2, 2026102315, 1, 224, 2026102305, 10,
