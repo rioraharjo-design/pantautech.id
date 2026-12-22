@@ -192,4 +192,106 @@ window.lihatAlternatif = function (id) {
   const spek = document.querySelector("#cmpBody .cmp-specs");
   if (alt && spek) spek.outerHTML = barisBanding(habis, alt);
 };
+
+// ============================================================
+// DETAIL LAPTOP (tombol "Detail" di kartu)
+// Isinya otomatis dari products.js dan spek-banding.js, gak ada yang perlu diisi.
+// Link "Lihat videonya" cuma muncul kalau videoUrl ngarah ke satu video,
+// bukan ke halaman akun.
+// ============================================================
+const AKUN = /tiktok\.com\/@[^/]+\/?(\?.*)?$/i;
+const URUT_TIER = ["S", "A+", "A", "B+", "B", "C"];
+
+function hargaMirip(p) {
+  const h = hargaKartu(p), t = x => (URUT_TIER.indexOf(x.tier) + 7) % 7;
+  return PRODUCTS.filter(x => x !== p && !x.sold_out && isBaru(x) === isBaru(p) && Math.abs(hargaKartu(x) - h) / h <= 0.15)
+    .sort((x, y) => t(x) - t(y) || Math.abs(hargaKartu(x) - h) - Math.abs(hargaKartu(y) - h));
+}
+
+function grafik(p, lain, kunci, judul, info) {
+  const skor = dataLaptop(p)[kunci];
+  if (typeof skor !== "number") return "";
+  const banding = lain.map(x => ({ x, v: dataLaptop(x)[kunci] })).filter(o => typeof o.v === "number").slice(0, 3);
+  const semua = [{ x: p, v: skor, ini: true }, ...banding].sort((a, b) => b.v - a.v || (b.ini ? 1 : -1));
+  const max = semua[0].v;
+  return `<div class="dl-skor"><h4>${judul}<small>${info}</small></h4>${semua.map(o => `
+    <div class="dl-bar${o.ini ? " ini" : ""}"><span>${esc(parseProduct(o.x).name)}</span><b>${angka(o.v)}</b><i><u style="width:${Math.max(4, Math.round(o.v / max * 100))}%"></u></i></div>`).join("")}</div>`;
+}
+
+let dlFokus = null;
+function jendelaDetail() {
+  let ov = document.getElementById("detailOverlay");
+  if (ov) return ov;
+  document.body.insertAdjacentHTML("beforeend", `
+    <div class="cmp-overlay dl-overlay" id="detailOverlay" aria-hidden="true">
+      <div class="cmp-box dl-box" role="dialog" aria-modal="true" aria-labelledby="detailNama">
+        <div class="cmp-head"><p class="cmp-title">Detail laptop</p><button class="cmp-close dl-tutup" type="button" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="18" height="18" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button></div>
+        <div class="dl-isi" id="detailIsi"></div>
+        <div class="dl-kaki" id="detailKaki"></div>
+      </div>
+    </div>`);
+  ov = document.getElementById("detailOverlay");
+  ov.addEventListener("click", e => { if (e.target === ov || e.target.closest(".dl-tutup")) tutupDetail(); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && !document.querySelector("#tokoOverlay.open")) tutupDetail();
+  });
+  // Tombol kembali di HP nutup Detail, bukan keluar dari web
+  window.addEventListener("popstate", () => tutupDetail(true));
+  return ov;
+}
+
+function tutupDetail(dariKembali) {
+  const ov = document.getElementById("detailOverlay");
+  if (!ov || !ov.classList.contains("open")) return;
+  varianTutup?.();
+  ov.classList.remove("open"); ov.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("dl-open");
+  dlFokus?.focus?.({ preventScroll: true });
+  if (dariKembali !== true && history.state && history.state.detail) history.back();
+}
+window.tutupDetail = tutupDetail;
+
+window.bukaDetail = function (id) {
+  const p = byId(id); if (!p) return;
+  const ov = jendelaDetail(), info = parseProduct(p), d = dataLaptop(p), lain = hargaMirip(p);
+  const nama = p.name.replace(/'/g, "\\'");
+  const tmp = document.createElement("div");
+  tmp.innerHTML = renderCard(p, !!p.sold_out);
+  const foto = tmp.querySelector(".card-img-wrap"), label = tmp.querySelector(".card-highlight");
+  foto.querySelectorAll("img").forEach(x => x.removeAttribute("loading"));
+  const kotak = arr => `<dl class="dl-kotak">${arr.filter(x => x[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
+  const skor = grafik(p, lain, "cpu", "Skor prosesor", "Kerjaan sehari-hari, aplikasi, coding") + grafik(p, lain, "gpu", "Skor GPU", "Game, edit video, render 3D");
+  const fisik = [["Upgrade RAM", ramTeks(d.ram)], ["Berat", d.berat ? d.berat.toFixed(2).replace(".", ",") + " kg" : null],
+    ["Bahan bodi", d.bodi], ["MIL-STD", d.mil == null ? null : d.mil ? "Ada" : "Tidak diklaim"]];
+  const video = p.videoUrl && !AKUN.test(p.videoUrl);
+
+  document.getElementById("detailIsi").innerHTML = `
+    <div class="dl-atas">
+      ${foto.outerHTML}
+      <div class="dl-info">
+        ${label ? label.outerHTML : ""}
+        <h2 class="dl-nama" id="detailNama">${esc(info.name)}</h2>
+        ${kotak([["Prosesor", p.specs[0]], ["GPU", p.specs[1]], ["RAM", (p.specs[2] || "").replace(/^RAM /, "")], ["Penyimpanan", p.specs[3]]])}
+        ${video ? `<a class="dl-video" href="${esc(p.videoUrl)}" target="_blank" rel="noopener" onclick="trackClick('video', '${nama}', '${p.category}', ${p.price})">Lihat videonya di TikTok</a>` : ""}
+      </div>
+    </div>
+    ${skor ? `<h3 class="dl-judul">Performa</h3><p class="dl-sub">Dibanding laptop ${isBaru(p) ? "baru" : "bekas"} lain di harga mirip</p><div class="dl-grafik">${skor}</div>` : ""}
+    ${fisik.some(x => x[1]) ? `<h3 class="dl-judul">Bodi dan upgrade</h3>${kotak(fisik).replace("dl-kotak", "dl-kotak dl-fisik")}` : ""}
+    ${skor ? `<p class="dl-catatan">Skor prosesor dari PassMark. Skor GPU rata-rata chip, performa asli tergantung watt dan RAM.</p>` : ""}`;
+
+  const beli = p.sold_out
+    ? (findAlternatif(p) ? `<button type="button" class="btn btn-shop" onclick="tutupDetail(); lihatAlternatif('${p.id}')">Lihat alternatifnya</button>` : `<span class="btn btn-habis">Stok Habis</span>`)
+    : linkLainAktif(p).length ? shopDropdown(p, nama).replace(/(btn-shop-dd"[^>]*>\s*)Shopee/, "$1Beli di Shopee")
+    : `<a href="${p.shopUrl}" target="_blank" rel="noopener" class="btn btn-shop" onclick="return klikShopee(event, '${p.id}', 0)">Beli di Shopee</a>`;
+  document.getElementById("detailKaki").innerHTML = `<p class="dl-harga">${p.sold_out ? "<small>Stok habis</small>" : linkLainAktif(p).length ? "<small>Mulai</small>" : "<small>Harga</small>"}${formatRupiah(hargaKartu(p))}</p><div class="dl-beli">${beli}</div>`;
+
+  dlFokus = document.activeElement;
+  closeAllDropdowns();
+  ov.classList.add("open"); ov.setAttribute("aria-hidden", "false");
+  document.body.classList.add("dl-open");
+  document.getElementById("detailIsi").scrollTop = 0;
+  ov.querySelector(".dl-tutup").focus({ preventScroll: true });
+  try { history.pushState({ detail: String(p.id) }, ""); } catch (e) {}
+  if (typeof gtag === "function") gtag("event", "buka_detail", { nama_laptop: p.name, kategori: p.category, harga: hargaKartu(p) });
+};
 }

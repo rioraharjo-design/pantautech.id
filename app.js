@@ -201,11 +201,7 @@ function renderCard(p, isSoldOut = false) {
         <ul class="card-specs">${specs}</ul>
         <p class="card-price">${formatRupiah(p.price)}</p>
         <div class="card-actions">
-          <a href="${p.videoUrl}" target="_blank" rel="noopener" class="btn btn-video"
-            onclick="trackClick('video', '${safeName}', '${p.category}', ${p.price})">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.79 1.53V6.77a4.85 4.85 0 01-1.02-.08z"/></svg>
-            Video
-          </a>
+          <button type="button" class="btn btn-video" onclick="bukaDetail('${p.id}')">Detail</button>
           ${isSoldOut
             ? `<span class="btn btn-habis">Stok Habis</span>`
             : linkLainAktif(p).length
@@ -892,11 +888,7 @@ function lihatAlternatif(idHabis) {
         <span>${habis.alternatif_alasan}</span>
       </div>` : ""}
     <div class="cmp-actions">
-      <a href="${alt.videoUrl}" target="_blank" rel="noopener" class="btn btn-video"
-        onclick="trackClick('video', '${altName}', '${alt.category}', ${alt.price})">
-        <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.79 1.53V6.77a4.85 4.85 0 01-1.02-.08z"/></svg>
-        Video
-      </a>
+      <button type="button" class="btn btn-video" onclick="closeCompare(); bukaDetail('${alt.id}')">Detail</button>
       ${linkLainAktif(alt).length
         ? shopDropdown(alt, altName)
         : `<a href="${altLink.url}" target="_blank" rel="noopener" class="btn btn-shop"
@@ -1108,6 +1100,7 @@ function trackClick(tombol, namaLaptop, kategori, harga, namaToko) {
   if (typeof gtag !== "function") return;
   const data = { tombol, nama_laptop: namaLaptop, kategori, harga };
   if (namaToko) data.nama_toko = namaToko;
+  if (document.body.classList.contains("dl-open")) data.dari = "detail";
   gtag("event", "klik_produk", data);
 }
 
