@@ -132,7 +132,7 @@ const byId = id => PRODUCTS.find(x => String(x.id) === String(id));
 // ── Kerangka halaman ────────────────────────────────────────
 const IKON_TIKTOK = `<svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.79 1.53V6.77a4.85 4.85 0 01-1.02-.08z"/></svg>`;
 
-function halaman({ judul, deskripsi, url, gambarOg, schema, isi }) {
+function halaman({ judul, deskripsi, url, gambarOg, schema, isi, hero = "" }) {
   return `<!DOCTYPE html>
 <html lang="id">
 <head>
@@ -178,66 +178,100 @@ function halaman({ judul, deskripsi, url, gambarOg, schema, isi }) {
       </nav>
     </div>
   </header>
-  <main class="seo-main">
+  <main>
+${hero}
+    <div class="seo-main">
 ${isi}
+    </div>
   </main>
   <footer class="site-footer">
     <img class="footer-logo" src="/Gambar/LOGO%20PANTAU%20TECH%20BULAT.png" width="28" height="28" alt="">
     <p>&copy; ${hariIni.getFullYear()} Pantau Tech. Konten seputar laptop.</p>
     <a class="footer-tiktok" href="https://www.tiktok.com/@pantautech.id" target="_blank" rel="noopener">${IKON_TIKTOK} @pantautech.id</a>
   </footer>
-  <script>
-    function klik(tombol, nama, kategori, harga, toko) {
-      if (typeof gtag !== "function") return;
-      var d = { tombol: tombol, nama_laptop: nama, kategori: kategori, harga: harga, halaman: "seo" };
-      if (toko) d.nama_toko = toko;
-      gtag("event", "klik_produk", d);
-    }
-  </script>
+  <script src="/seo.js?v=${versi}"></script>
 </body>
 </html>
 `;
 }
 
 const badgeKondisi = p => `<span class="badge ${isBaru(p) ? "badge-baru" : "badge-bekas"}">${isBaru(p) ? "Baru" : "Bekas"}</span>`;
-const badgeTier = p => p.tier ? `<span class="seo-tier ${TIER_CLS[p.tier] || ""}">Tier ${esc(p.tier)}</span>` : "";
-const jsStr = s => esc(String(s).replace(/\\/g, "\\\\").replace(/'/g, "\\'"));
+const badgeTier = p => p.tier ? `<span class="tier-badge ${TIER_CLS[p.tier] || ""}">Tier ${esc(p.tier)}</span>` : "";
+const badgePakai = i => i.gaming || i.teknik ? `<div class="badge-use-row">${i.gaming ? `<span class="badge-use">Gaming</span>` : ""}${i.teknik ? `<span class="badge-use">Workstation</span>` : ""}</div>` : "";
+const PANAH = (cls, titik, uk = 13) => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" width="${uk}" height="${uk}" aria-hidden="true"><polyline points="${titik}"/></svg>`;
+const cariToko = n => (n && typeof ctx.cariToko === "function" ? ctx.cariToko(n) : null);
+const logoToko = t => t && t.logo ? "/" + encodeURI(String(t.logo).replace(/^\.?\//, "")) : "";
 
-function tombolShopee(p, teks = "Cek harga di Shopee") {
-  const links = [{ url: p.shopUrl, harga: p.price, toko: p.toko || "", varian: p.varianUtama || "" },
-    ...linkAktif(p)].filter(l => l.url);
-  links.sort((a, b) => (a.bawah ? 1 : 0) - (b.bawah ? 1 : 0) || a.harga - b.harga);
-  const utama = links[0];
-  if (!utama) return "";
-  const n = info(p).name, kat = p.category;
-  const btn = (l, cls, label) => `<a class="btn btn-shop ${cls}" href="${esc(l.url)}" target="_blank" rel="noopener sponsored"
-      onclick="klik('shopee','${jsStr(p.name)}','${kat}',${l.harga},'${jsStr(l.toko)}')">${label}</a>`;
-  let html = btn(utama, "seo-buy", `${teks}`);
-  if (links.length > 1) {
-    // Nama toko baru kelihatan setelah dibuka (sama kayak dropdown di katalog)
-    html += `
-      <details class="seo-toko">
-        <summary>Pilihan toko lain (${links.length - 1})</summary>
-        <ul>${links.slice(1).map(l => `
-          <li>${btn(l, "seo-toko-btn", `<span>${esc(l.toko || "Toko lain")}${l.varian ? ` <small>${esc(l.varian)}</small>` : ""}</span><b>${rp(l.harga)}</b>`)}</li>`).join("")}
-        </ul>
-      </details>`;
-  }
-  return html;
+// Semua link laptop, urut termurah (sama kayak semuaLink di app.js)
+function semuaLink(p) {
+  return [{ url: p.shopUrl, harga: p.price, toko: p.toko || "", varian: p.varianUtama || "", pilih: p.pilihUtama }, ...linkAktif(p)]
+    .filter(l => l.url)
+    .sort((a, b) => (a.bawah ? 1 : 0) - (b.bawah ? 1 : 0) || a.harga - b.harga)
+    .map(l => ({ ...l, logo: logoToko(cariToko(l.toko)) }));
 }
 
-function kartuMini(p, alasan = "") {
-  const d = data(p), i = { ...info(p), name: namaTampil(p) };
-  return `<a class="seo-mini" href="${urlLaptop(p)}">
-      <img src="${gambar(p)}" alt="${esc(i.name)}" loading="lazy" width="120" height="90">
-      <span class="seo-mini-body">
-        <span class="seo-mini-top">${badgeTier(p)}${badgeKondisi(p)}</span>
-        <strong>${esc(i.name)}</strong>
-        <span class="seo-mini-spec">${esc(p.specs[0])}${typeof d.cpu === "number" ? `, skor ${angka(d.cpu)}` : ""}</span>
-        <span class="seo-mini-harga">${rp(hargaKartu(p))}</span>
-        ${alasan ? `<span class="seo-mini-note">${esc(alasan)}</span>` : ""}
-      </span>
-    </a>`;
+// Logo toko di pojok foto. Namanya gak ditulis, sama kayak di katalog.
+function tandaToko(p) {
+  if (isBaru(p)) return `<span class="card-toko-mall">Mall</span>`;
+  const logo = [...new Set(semuaLink(p).map(l => l.logo).filter(Boolean))];
+  return logo.length ? `<span class="card-toko seo-logo-toko">${logo.map(l => `<img src="${l}" alt="" loading="lazy">`).join("")}</span>` : "";
+}
+
+// Atribut yang dibaca seo.js: tracking dan jendela "Pilih varian ini di Shopee"
+const atribut = (p, l) => `href="${esc(l.url)}" target="_blank" rel="noopener sponsored" data-shopee data-nama="${esc(p.name)}" data-kategori="${esc(p.category)}" data-harga="${l.harga}" data-toko="${esc(l.toko || "")}" data-logo="${esc(l.logo || "")}"${l.pilih ? ` data-pilih="${esc(JSON.stringify(l.pilih))}"` : ""}`;
+
+function tombolShopee(p, teks = "Shopee") {
+  const links = semuaLink(p);
+  if (!links.length) return "";
+  if (links.length === 1) return `<a class="btn btn-shop" ${atribut(p, links[0])}>${teks}</a>`;
+  return `<button type="button" class="btn btn-shop btn-shop-dd" aria-haspopup="true" aria-expanded="false" data-menu>
+              ${teks} ${PANAH("chevron", "6 9 12 15 18 9")}
+            </button>
+            <div class="shop-menu">${links.map((l, i) => `
+              <a class="shop-opt${i === 0 ? " shop-opt-utama" : ""}" ${atribut(p, l)}>
+                ${l.logo ? `<img class="shop-opt-logo" src="${l.logo}" alt="" loading="lazy">` : ""}
+                <span class="shop-opt-text">
+                  <span class="shop-opt-label">${esc([l.toko || "Toko lain", l.varian].filter(Boolean).join(" "))}${i === 0 && !l.varian ? " (Pilihan Utama)" : ""}</span>
+                  <span class="shop-opt-price">${rp(l.harga)}</span>
+                </span>
+                ${PANAH("shop-opt-go", "9 6 15 12 9 18", 14)}
+              </a>`).join("")}
+            </div>`;
+}
+
+// Kartu yang sama persis kayak di katalog, tombol Video diganti Detail
+// Kata yang bisa dicari, sama kayak pencarian di katalog (matchesFilters + kataKunci di app.js)
+function kataCari(p) {
+  const i = info(p), spek = p.specs.join(" | ");
+  const k = [p.name, spek, isBaru(p) ? "baru | mall | original | ori" : "bekas | second"];
+  if (p.category === "odm") k.push("odm | lokal | merek lokal | merk lokal");
+  if (p.category === "global") k.push("global");
+  if (i.gaming) k.push("gaming");
+  if (i.teknik) k.push("teknik | workstation");
+  semuaLink(p).forEach(l => l.toko && k.push(l.toko));
+  return k.join(" | ").toLowerCase();
+}
+
+function kartu(p, H = "h3", saring = false) {
+  const kosong = habis(p), alt = kosong && p.alternatif ? byId(p.alternatif) : null;
+  const i = { ...info(p), name: namaTampil(p) };
+  return `<article class="card${kosong ? " card-sold-out" : ""}"${saring ? ` data-jenis="${isBaru(p) ? "baru" : "bekas"}" data-habis="${kosong ? 1 : 0}" data-tier="${esc(p.tier || "")}" data-harga="${hargaKartu(p)}" data-cari="${esc(kataCari(p))}"` : ""}>
+          <a class="card-img-wrap" href="${urlLaptop(p)}" tabindex="-1" aria-hidden="true">
+            <img src="${gambar(p)}" alt="" class="card-img" loading="lazy">
+            ${badgeTier(p)}${badgeKondisi(p)}${badgePakai(i)}${kosong ? `<span class="badge-habis">Habis</span>` : tandaToko(p)}
+          </a>
+          <div class="card-body">
+            ${i.tags.length ? `<p class="card-highlight">${esc(i.tags.join(" / "))}</p>` : ""}
+            <${H} class="card-title"><a href="${urlLaptop(p)}">${esc(i.name)}</a></${H}>
+            <ul class="card-specs">${p.specs.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+            <p class="card-price">${rp(hargaKartu(p))}</p>
+            <div class="card-actions">
+            <a class="btn btn-video" href="${urlLaptop(p)}">Detail</a>
+            ${kosong ? `<span class="btn btn-habis">Stok Habis</span>` : tombolShopee(p)}
+            ${alt && !habis(alt) ? `<a class="btn btn-alt" href="${urlLaptop(p)}#alternatif">Lihat alternatifnya</a>` : ""}
+            </div>
+          </div>
+        </article>`;
 }
 
 function pembanding(p) {
@@ -255,7 +289,7 @@ function ringkasan(p) {
   if (p.tier) kal.push(`Di Pantau Tech laptop ini dapet Tier ${p.tier}. Tier dinilai dibanding laptop lain di harga mirip: performa per rupiah, RAM dan SSD, layar, bodi, dan bisa diupgrade atau enggak.`);
   let spek = `Prosesornya ${p.specs[0]}`;
   if (typeof d.cpu === "number") spek += ` dengan skor PassMark ${angka(d.cpu)}`;
-  spek += `, grafisnya ${p.specs[1]}, ${p.specs[2].replace(/^RAM /, "RAM ")} dan ${p.specs[3]}.`;
+  spek += `, GPU-nya ${p.specs[1]}, ${p.specs[2]} dan ${p.specs[3]}.`;
   kal.push(spek);
   const fis = [];
   if (d.ram) fis.push(d.ram === "Onboard" ? "RAM-nya onboard (nempel di board, gak bisa ditambah)" : `RAM-nya ${(RAM_TEKS[d.ram] || d.ram).replace("Onboard", "onboard")}, jadi masih bisa diupgrade`);
@@ -264,28 +298,37 @@ function ringkasan(p) {
   if (d.mil === true) fis.push("lolos uji ketahanan MIL-STD-810");
   if (fis.length) kal.push(fis.join(", ").replace(/^./, c => c.toUpperCase()) + ".");
   if (i.teknik) kal.push("Laptop ini masuk kategori workstation, cocok buat aplikasi desain, CAD, dan render.");
-  else if (i.gaming) kal.push("Ada GPU terpisah (dGPU), jadi lebih kuat buat game dan aplikasi grafis dibanding laptop dengan grafis bawaan.");
-  return kal.join(" ");
+  else if (i.gaming) kal.push("Ada GPU terpisah (dGPU), jadi lebih kuat buat game dan render dibanding laptop yang cuma pakai iGPU.");
+  return kal;
 }
 
-function tabelSpek(p) {
+// Data fisik dan skor: kotak-kotak, yang datanya kosong gak ditampilkan
+function kotakData(p) {
   const d = data(p);
-  const skor = v => v === "na" ? "Tidak tersedia" : typeof v === "number" ? angka(v) : null;
-  const baris = [
-    ["Prosesor", esc(p.specs[0])],
-    ["Skor prosesor", skor(d.cpu), "PassMark, makin tinggi makin kenceng"],
-    ["GPU", esc(p.specs[1])],
-    ["Skor GPU", skor(d.gpu), "Rata-rata chip, buat game dan edit"],
-    ["RAM", esc(p.specs[2].replace(/^RAM /, ""))],
-    ["Upgrade RAM", d.ram ? esc(RAM_TEKS[d.ram] || d.ram) : null, "SODIMM bisa diupgrade, onboard gak"],
-    ["Penyimpanan", esc(p.specs[3])],
+  const isi = [
     ["Berat", d.berat ? `${String(d.berat).replace(".", ",")} kg` : null],
-    ["Bahan bodi", d.bodi ? esc(d.bodi) : null],
-    ["MIL-STD", d.mil === true ? "Ada" : d.mil === false ? "Tidak ada" : null],
+    ["Bahan bodi", d.bodi],
+    ["Upgrade RAM", d.ram ? RAM_TEKS[d.ram] || d.ram : null],
+    ["MIL-STD-810", d.mil === true ? "Lolos" : d.mil === false ? "Tidak ada" : null],
   ].filter(b => b[1]);
-  return `<table class="seo-spek">${baris.map(([k, v, s]) => `
-        <tr><th>${k}${s ? `<small>${s}</small>` : ""}</th><td>${v}</td></tr>`).join("")}
-      </table>`;
+  return isi.length ? `<dl class="dt-data">${isi.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : "";
+}
+
+// Grafik batang skor, dibandingin sama laptop lain di harga mirip
+function grafikSkor(p, banding, kunci, judul) {
+  const skor = data(p)[kunci];
+  if (typeof skor !== "number") return "";
+  const lain = banding.map(x => ({ x, v: data(x)[kunci] })).filter(o => typeof o.v === "number").slice(0, 3);
+  if (!lain.length) return "";
+  const semua = [{ x: p, v: skor, ini: true }, ...lain].sort((a, b) => b.v - a.v || (b.ini ? 1 : -1));
+  const max = semua[0].v;
+  return `<div class="dt-skor">
+          <h3>${judul}</h3>
+          ${semua.map(o => `<div class="dt-bar${o.ini ? " dt-bar-ini" : ""}">
+            <span class="dt-bar-nama">${esc(namaTampil(o.x))}</span><b>${angka(o.v)}</b>
+            <span class="dt-bar-rel"><i style="width:${Math.max(4, Math.round(o.v / max * 100))}%"></i></span>
+          </div>`).join("")}
+        </div>`;
 }
 
 // ── Halaman per laptop ──────────────────────────────────────
@@ -297,8 +340,6 @@ function halamanLaptop(p) {
   const alt = habis(p) && p.alternatif ? byId(p.alternatif) : null;
   const banding = pembanding(p);
   const links = [{ harga: p.price }, ...linkAktif(p)].filter(l => !l.bawah);
-  const tagChip = [...(i.teknik ? ["Workstation"] : []), ...(i.gaming && !i.teknik ? ["Gaming"] : []), ...i.tags]
-    .map(t => `<span class="seo-chip">${esc(t)}</span>`).join("");
   const schema = [{
     "@context": "https://schema.org", "@type": "Product", name: `${i.name} ${kond}`, image: [SITE + gambar(p)],
     description: desk, brand: { "@type": "Brand", name: merek(i.name) }, sku: String(p.id),
@@ -314,100 +355,129 @@ function halamanLaptop(p) {
       { "@type": "ListItem", position: r ? 3 : 2, name: i.name, item: SITE + url }]
   }];
   const video = p.videoUrl && !/tiktok\.com\/@pantautech\.id\/?$/.test(p.videoUrl)
-    ? `<a class="btn btn-video seo-video" href="${esc(p.videoUrl)}" target="_blank" rel="noopener"
-        onclick="klik('video','${jsStr(p.name)}','${p.category}',${h})">${IKON_TIKTOK} Lihat videonya</a>` : "";
+    ? `<a class="btn btn-video" href="${esc(p.videoUrl)}" target="_blank" rel="noopener" data-video data-nama="${esc(p.name)}" data-kategori="${esc(p.category)}" data-harga="${h}">${IKON_TIKTOK} Video</a>` : "";
+  const LABEL = ["Prosesor", "GPU", "RAM", "Penyimpanan"];
+  const grafik = grafikSkor(p, banding, "cpu", "Skor prosesor") + grafikSkor(p, banding, "gpu", "Skor GPU");
+  const fisik = kotakData(p);
 
   const isi = `
-    <nav class="seo-crumb" aria-label="Lokasi halaman"><a href="/">Katalog</a>${r ? ` / <a href="/${r.slug}/">Laptop ${r.judul}</a>` : ""} / <span>${esc(i.name)}</span></nav>
-    <article class="seo-produk">
-      <div class="seo-foto">
-        <img src="${gambar(p)}" alt="${esc(i.name)} ${kond.toLowerCase()}" width="640" height="480">
+    <nav class="seo-crumb" aria-label="Lokasi halaman"><a href="/">Katalog</a><i>/</i>${r ? `<a href="/${r.slug}/">Laptop ${r.judul}</a><i>/</i>` : ""}<span>${esc(i.name)}</span></nav>
+    <article class="dt${habis(p) ? " dt-habis" : ""}">
+      <div class="dt-foto">
+        <img src="${gambar(p)}" alt="${esc(i.name)} ${kond.toLowerCase()}" width="640" height="400">
+        ${badgeTier(p)}${badgeKondisi(p)}${badgePakai(i)}${habis(p) ? "" : tandaToko(p)}
       </div>
-      <div class="seo-info">
-        <div class="seo-badges">${badgeTier(p)}${badgeKondisi(p)}${tagChip}</div>
-        <h1>${esc(i.name)} ${kond}</h1>
-        <ul class="seo-specs">${p.specs.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
-        ${habis(p) ? `<p class="seo-habis">Stok lagi habis di toko yang kami pantau.</p>` : `
-        <p class="seo-harga"><small>Mulai</small> ${rp(h)}</p>
-        <p class="seo-catatan">Harga perkiraan, bisa beda sedikit di Shopee.${TGL_STOK ? ` Stok terakhir dicek ${esc(TGL_STOK)}.` : ""}</p>
-        <div class="seo-beli">${tombolShopee(p)}</div>`}
-        ${video}
+      <div class="dt-info">
+        ${i.tags.length ? `<p class="card-highlight">${esc(i.tags.join(" / "))}</p>` : ""}
+        <h1 class="dt-nama">${esc(i.name)} <span class="sr">${kond}</span></h1>
+        <dl class="dt-spek">${p.specs.map((x, n) => `<div><dt>${LABEL[n] || ""}</dt><dd>${esc(n === 2 ? x.replace(/^RAM /, "") : x)}</dd></div>`).join("")}</dl>
+        ${habis(p) ? `<p class="dt-stok-habis">Stok lagi habis di toko yang kami pantau</p>${video ? `<div class="dt-aksi card-actions">${video}</div>` : ""}` : `
+        <p class="dt-harga"><small>Mulai</small>${rp(h)}</p>
+        <div class="dt-aksi card-actions${video ? "" : " dt-aksi-satu"}">
+            ${video}
+            ${tombolShopee(p, "Beli di Shopee")}
+        </div>
+        <p class="stock-check dt-cek">${TGL_STOK ? `<span class="stock-dot" aria-hidden="true"></span>Stok terakhir dicek: ${esc(TGL_STOK)}` : ""}</p>`}
       </div>
     </article>
     ${alt ? `<section class="seo-blok">
-      <h2>Alternatif yang masih ada</h2>
-      ${p.alternatif_alasan ? `<p>${esc(p.alternatif_alasan)}</p>` : ""}
-      <div class="seo-mini-grid">${kartuMini(alt)}</div>
+      <h2 id="alternatif">Alternatif yang masih ada</h2>
+      ${p.alternatif_alasan ? `<p class="seo-sub">${esc(p.alternatif_alasan)}</p>` : ""}
+      <div class="products-grid">${kartu(alt)}</div>
+    </section>` : ""}
+    ${grafik ? `<section class="seo-blok">
+      <h2>Performa</h2>
+      <p class="seo-sub">Dibanding laptop ${kond.toLowerCase()} lain di harga mirip</p>
+      <div class="dt-skor-grid">${grafik}</div>
+      <p class="seo-kecil">Skor prosesor dari PassMark. Skor GPU rata-rata chip, performa asli tergantung watt dan RAM.</p>
+    </section>` : ""}
+    ${fisik ? `<section class="seo-blok">
+      <h2>Bodi dan upgrade</h2>
+      ${fisik}
     </section>` : ""}
     <section class="seo-blok">
       <h2>Ringkasan</h2>
-      <p>${esc(ringkasan(p))}</p>
-    </section>
-    <section class="seo-blok">
-      <h2>Spesifikasi dan data fisik</h2>
-      ${tabelSpek(p)}
-      <p class="seo-catatan">Skor prosesor dari PassMark. Skor GPU rata-rata chip, performa asli tergantung watt dan RAM.</p>
+      <div class="seo-teks">${ringkasan(p).map(k => `<p>${esc(k)}</p>`).join("")}</div>
     </section>
     ${banding.length ? `<section class="seo-blok">
-      <h2>Pembanding di harga mirip</h2>
-      <div class="seo-mini-grid">${banding.map(x => kartuMini(x)).join("")}</div>
+      <h2>Harga mirip</h2>
+      <div class="products-grid">${banding.map(x => kartu(x)).join("")}</div>
     </section>` : ""}
     <div class="seo-lanjut">
-      ${r ? `<a class="btn btn-video" href="/${r.slug}/">Lihat semua laptop ${an(r)}</a>` : ""}
-      <a class="btn btn-video" href="/">Buka katalog lengkap</a>
+      ${r ? `<a class="btn btn-video" href="/${r.slug}/">Semua laptop ${an(r)}</a>` : ""}
+      <a class="btn btn-shop" href="/">Buka katalog lengkap</a>
     </div>`;
   return halaman({ judul, deskripsi: desk, url: KEMBAR.has(p) ? urlLaptop(KEMBAR.get(p)) : url, gambarOg: gambar(p), schema, isi });
 }
 
 // ── Halaman per budget ──────────────────────────────────────
-function kartuDaftar(p, no) {
-  const i = { ...info(p), name: namaTampil(p) }, h = hargaKartu(p);
-  return `<li class="seo-item">
-      <a class="seo-item-foto" href="${urlLaptop(p)}"><img src="${gambar(p)}" alt="${esc(i.name)}" loading="lazy" width="200" height="150"></a>
-      <div class="seo-item-body">
-        <div class="seo-badges">${badgeTier(p)}${badgeKondisi(p)}</div>
-        <h3><a href="${urlLaptop(p)}">${no}. ${esc(i.name)}</a></h3>
-        <p class="seo-item-spec">${p.specs.map(esc).join(" / ")}</p>
-        <p class="seo-harga"><small>Mulai</small> ${rp(h)}</p>
-        <div class="seo-item-aksi">
-          <a class="btn btn-video" href="${urlLaptop(p)}">Detail dan spek</a>
-          ${tombolShopee(p, "Cek di Shopee").split("<details")[0]}
-        </div>
-      </div>
-    </li>`;
-}
-
 function halamanBudget(r, isiLaptop) {
   const url = `/${r.slug}/`;
   const urut = arr => arr.sort((a, b) => (TIER_URUT[a.tier] ?? 9) - (TIER_URUT[b.tier] ?? 9) || hargaKartu(a) - hargaKartu(b));
   const bekas = urut(isiLaptop.filter(p => !isBaru(p))), baru = urut(isiLaptop.filter(isBaru));
   const judul = `Rekomendasi Laptop ${r.judul} Terbaik ${BULAN_INI} | Pantau Tech`;
   const desk = `${isiLaptop.length} pilihan laptop ${an(r)} yang dinilai Pantau Tech, lengkap dengan tier, spek, dan link toko terpercaya. Update ${BULAN_INI}.`;
-  let no = 0;
-  const daftar = (judulBag, arr) => arr.length ? `<section class="seo-blok">
-      <h2>${judulBag}</h2>
-      <ol class="seo-list">${arr.map(p => kartuDaftar(p, ++no)).join("")}</ol>
-    </section>` : "";
-  const semua = [...bekas, ...baru];
+  const semua = urut([...isiLaptop]);
+  // Yang habis di budget ini, selalu paling bawah kayak di katalog
+  const kosong = urut(PRODUCTS.filter(p => habis(p) && hargaKartu(p) >= r.min && hargaKartu(p) <= r.max));
+  const panah = `<svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="13" height="13" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>`;
+  const huruf = x => x.label.replace("juta", "Juta");
   const schema = [{
     "@context": "https://schema.org", "@type": "ItemList", name: `Laptop ${r.judul} terbaik`,
     itemListElement: semua.map((p, k) => ({ "@type": "ListItem", position: k + 1, url: SITE + urlLaptop(p), name: info(p).name }))
   }];
-  const lain = RENTANG.filter(x => x !== r && ADA.has(x)).map(x => `<a href="/${x.slug}/">${x.label}</a>`).join("");
+  const jumlah = bekas.length && baru.length ? `${bekas.length} laptop bekas dan ${baru.length} laptop baru` : `${isiLaptop.length} laptop ${bekas.length ? "bekas" : "baru"}`;
+  const hero = `    <section class="hero">
+      <h1 class="hero-title">
+        <span class="hero-line hero-line-top">Rekomendasi Laptop</span>
+        <span class="hero-line hero-line-big">${r.judul}</span>
+        <span class="hero-band"><span>Terbaik ${BULAN_INI}</span></span>
+      </h1>
+      <p class="hero-sub">${jumlah}, urut dari tier paling tinggi</p>
+      ${TGL_STOK ? `<p class="stock-check"><span class="stock-dot" aria-hidden="true"></span>Stok terakhir dicek: ${esc(TGL_STOK)}</p>` : ""}
+    </section>`;
   const isi = `
-    <nav class="seo-crumb" aria-label="Lokasi halaman"><a href="/">Katalog</a> / <span>Laptop ${r.judul}</span></nav>
-    <header class="seo-head">
-      <h1>Rekomendasi Laptop ${r.judul} Terbaik (${BULAN_INI})</h1>
-      <p>Ada ${isiLaptop.length} laptop di harga ${an(r)} yang lagi dipantau${bekas.length && baru.length ? `: ${bekas.length} bekas dan ${baru.length} baru` : bekas.length ? ", semuanya bekas" : ", semuanya baru"}. Urutannya dari tier paling tinggi. Tier dinilai all-rounder, bukan cuma kencang prosesornya: performa per rupiah, RAM dan SSD, layar, bodi, dan bisa diupgrade atau enggak.${TGL_STOK ? ` Stok terakhir dicek ${esc(TGL_STOK)}.` : ""}</p>
-    </header>
-    ${daftar("Laptop bekas", bekas)}
-    ${daftar("Laptop baru", baru)}
+    <div class="filter-section" role="group" aria-label="Filter laptop">
+      <div class="category-tabs">
+        <button class="tab active" type="button" data-cat="semua">Semua</button>
+        <button class="tab" type="button" data-cat="baru"><i class="dot dot-baru"></i>Baru</button>
+        <button class="tab" type="button" data-cat="bekas"><i class="dot dot-bekas"></i>Bekas</button>
+        <button class="tab tab-habis" type="button" data-cat="habis">Habis</button>
+      </div>
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><line x1="20.5" y1="20.5" x2="16.4" y2="16.4"/></svg>
+        <input type="search" id="cari" placeholder="Cari laptop, prosesor, gaming, workstation..." aria-label="Cari laptop" class="search-input" autocomplete="off">
+      </div>
+      <div class="control-row">
+        <nav class="price-dropdown-wrap" aria-label="Pilih budget">
+          <button class="price-btn is-set" type="button" data-menu aria-expanded="false"><span>${huruf(r)}</span>${panah}</button>
+          <ul class="price-menu"><li><a class="price-option" href="/">Semua Harga</a></li>${RENTANG.filter(x => ADA.has(x)).map(x =>
+            `<li><a class="price-option${x === r ? " active" : ""}" href="/${x.slug}/"${x === r ? ' aria-current="page"' : ""}>Rp ${huruf(x)}</a></li>`).join("")}</ul>
+        </nav>
+        <div class="price-dropdown-wrap">
+          <button class="price-btn" type="button" data-menu aria-expanded="false"><span>Urutkan</span>${panah}</button>
+          <ul class="price-menu"><li><button type="button" data-sort="" class="price-option active">Normal</button></li><li><button type="button" data-sort="asc" class="price-option">Termurah</button></li><li><button type="button" data-sort="desc" class="price-option">Termahal</button></li></ul>
+        </div>
+        <div class="price-dropdown-wrap">
+          <button class="price-btn" type="button" data-menu aria-expanded="false"><span>Tier</span>${panah}</button>
+          <ul class="price-menu"><li><button type="button" data-tier="" class="price-option active">Semua</button></li>${[["S", "s"], ["A+", "aplus"], ["A", "a"], ["B+", "bplus"], ["B", "b"], ["C", "c"]].map(([t, c]) =>
+            `<li><button type="button" data-tier="${t}" class="price-option tier-opt tier-${c}">${t}</button></li>`).join("")}</ul>
+        </div>
+      </div>
+    </div>
+    <p class="result-count" id="jumlah" aria-live="polite"><strong>${semua.length}</strong> tersedia${kosong.length ? `<span class="count-muted">, ${kosong.length} habis</span>` : ""}</p>
+    <div class="products-grid" id="daftar">${[...semua, ...kosong].map(p => kartu(p, "h2", true)).join("")}</div>
+    <div class="empty-state" id="kosong" data-budget="${esc(an(r))}" hidden>
+      <p class="empty-title">Laptopnya gak ada</p>
+      <p class="empty-text"></p>
+      <button class="btn-reset" type="button">Tampilkan semua laptop</button>
+    </div>
     <section class="seo-blok">
-      <h2>Budget lain</h2>
-      <div class="seo-budget">${lain}</div>
+      <h2>Cara mimin nilai tier</h2>
+      <div class="seo-teks"><p>Tier dinilai dibanding laptop lain di harga mirip, bukan cuma dari kencangnya prosesor. Yang dilihat: performa per rupiah, RAM dan SSD, layar, bodi, dan bisa diupgrade atau enggak.</p></div>
     </section>
-    <div class="seo-lanjut"><a class="btn btn-video" href="/">Buka katalog lengkap</a></div>`;
-  return halaman({ judul, deskripsi: desk, url, gambarOg: semua[0] ? gambar(semua[0]) : "", schema, isi });
+    <div class="seo-lanjut"><a class="btn btn-shop" href="/">Buka katalog lengkap</a></div>`;
+  return halaman({ judul, deskripsi: desk, url, gambarOg: semua[0] ? gambar(semua[0]) : "", schema, isi, hero });
 }
 
 // ── Tulis semua file ────────────────────────────────────────

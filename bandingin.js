@@ -96,7 +96,7 @@ function sisi(p) {
   if (p.sold_out) tombol = `<span class="btn btn-habis bd-beli">Stok habis</span>`;
   else if (linkLainAktif(p).length) tombol = `<div class="bd-shop">${shopDropdown(p, nama)}</div>`;
   else tombol = `<a class="btn btn-shop bd-beli" href="${p.shopUrl}" target="_blank" rel="noopener"
-      onclick="trackClick('shopee', '${nama}', '${p.category}', ${p.price})">Shopee</a>`;
+      onclick="return klikShopee(event, '${p.id}', 0)">Shopee</a>`;
   return `<div class="cmp-side bd-side">
     ${foto ? foto.outerHTML : ""}
     ${label ? label.outerHTML : ""}

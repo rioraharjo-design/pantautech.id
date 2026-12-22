@@ -40,6 +40,13 @@
  *   dan gak pernah jadi pilihan hijau, walaupun harganya paling murah.
  *   Link yang habis tinggal dihapus dari daftar. Nama toko juga dikirim ke GA4.
  *
+ * PILIH VARIAN (opsional, buat listing Shopee yang variannya banyak):
+ *   pilihUtama: [["Seri/Processor", "L14 G2/ R7-5850U"], ["RAM / SSD", "16GB / 256GB"]],
+ *     → buat link utama. Di linkLain nama kolomnya "pilih", isinya sama.
+ *   Tulisannya harus persis kayak judul baris dan tombol varian di Shopee.
+ *   Kalau diisi, sebelum ke Shopee muncul jendela "Pilih varian ini di Shopee".
+ *   Kalau gak diisi, tombolnya langsung ke Shopee.
+ *
  * LOGO TOKO (data toko di toko-data.js):
  *   Laptop bekas: logo toko dari semua link tampil di pojok kanan bawah foto
  *   (urut termurah). Laptop baru (global / odm): label "Mall".
@@ -204,7 +211,7 @@ function renderCard(p, isSoldOut = false) {
             : linkLainAktif(p).length
               ? shopDropdown(p, safeName)
               : `<a href="${p.shopUrl}" target="_blank" rel="noopener" class="btn btn-shop"
-                onclick="trackClick('shopee', '${safeName}', '${p.category}', ${p.price})">Shopee</a>`
+                onclick="return klikShopee(event, '${p.id}', 0)">Shopee</a>`
           }
           ${isSoldOut && findAlternatif(p)
             ? `<button type="button" class="btn btn-alt" onclick="lihatAlternatif(${p.id})">
@@ -223,7 +230,7 @@ function renderCard(p, isSoldOut = false) {
 // Link dengan bawah: true selalu ditaruh paling bawah.
 function semuaLink(p) {
   const semua = [
-    { url: p.shopUrl, harga: p.hargaUtama, varian: p.varianUtama, toko: p.toko, utama: true },
+    { url: p.shopUrl, harga: p.hargaUtama, varian: p.varianUtama, toko: p.toko, pilih: p.pilihUtama, utama: true },
     ...linkLainAktif(p).map(l => ({ ...l, harga: l.harga || p.hargaUtama }))
   ].sort((x, y) => (!!x.bawah - !!y.bawah) || (x.harga - y.harga));
   const min = Math.min(...semua.map(l => l.harga));
@@ -266,7 +273,6 @@ function linkLainAktif(p) {
 }
 
 function shopDropdown(p, safeName) {
-  const esc   = s => String(s || "").replace(/'/g, "\\'");
   // Urut dari yang termurah; yang paling atas (termurah) diberi warna hijau
   const semua = semuaLink(p);
   const labelOpsi = (l, i) => {
@@ -275,7 +281,7 @@ function shopDropdown(p, safeName) {
   };
   const items = semua.map((l, i) => `
     <a href="${l.url}" target="_blank" rel="noopener" class="shop-opt${i === 0 ? " shop-opt-utama" : ""}"
-      onclick="trackClick('${l.utama ? "shopee" : "shopee_lain"}', '${safeName}', '${p.category}', ${l.harga || p.price}, '${esc(l.toko)}')">
+      onclick="return klikShopee(event, '${p.id}', ${i})">
       ${l.data ? `<img class="shop-opt-logo" src="${l.data.logo}" alt="" loading="lazy">` : ""}
       <span class="shop-opt-text">
         <span class="shop-opt-label">${labelOpsi(l, i)}</span>
@@ -290,6 +296,85 @@ function shopDropdown(p, safeName) {
       <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" width="13" height="13" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
     </button>
     <div class="shop-menu">${items}</div>`;
+}
+
+// ── Klik ke Shopee ───────────────────────────────────────────
+// Link yang punya "pilih" (listing campur banyak varian) lewat jendela varian dulu.
+// klik_produk tetap dikirim pas orang beneran lanjut ke Shopee, jadi angkanya
+// bisa dibandingin sama data lama. Jendela yang kebuka dicatat di buka_varian.
+function klikShopee(e, id, i) {
+  const p = PRODUCTS.find(x => String(x.id) === String(id));
+  const l = p && semuaLink(p)[i];
+  if (!l) return true;
+  if (Array.isArray(l.pilih) && l.pilih.length) {
+    e.preventDefault();
+    bukaVarian(p, l);
+    return false;
+  }
+  lacakShopee(p, l);
+  return true;
+}
+
+function lacakShopee(p, l) {
+  trackClick(l.utama ? "shopee" : "shopee_lain", p.name, p.category, l.harga, l.toko);
+}
+
+let varianTutup = null;
+function bukaVarian(p, l) {
+  let el = document.getElementById("varianOverlay");
+  if (!el) {
+    document.body.insertAdjacentHTML("beforeend", `
+      <div class="cmp-overlay pv-overlay" id="varianOverlay" aria-hidden="true">
+        <div class="cmp-box pv-box" role="dialog" aria-modal="true" aria-labelledby="varianTitle">
+          <div class="cmp-head">
+            <h2 class="cmp-title" id="varianTitle">Pilih varian ini di Shopee</h2>
+            <button class="cmp-close" type="button" aria-label="Tutup">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="18" height="18" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+            </button>
+          </div>
+          <div class="cmp-body" id="varianBody"></div>
+        </div>
+      </div>`);
+    el = document.getElementById("varianOverlay");
+    el.addEventListener("click", ev => {
+      if (ev.target === el || ev.target.closest(".cmp-close")) varianTutup?.();
+    });
+    // capture: Escape cuma nutup jendela ini, bukan jendela di belakangnya
+    document.addEventListener("keydown", ev => {
+      if (ev.key === "Escape" && el.classList.contains("open")) { ev.stopPropagation(); varianTutup?.(); }
+    }, true);
+  }
+  const aman = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+  const body = document.getElementById("varianBody");
+  body.innerHTML = `
+    ${l.toko ? `<div class="pv-toko">${l.data ? `<img src="${l.data.logo}" alt="">` : ""}${aman(l.toko)}</div>` : ""}
+    ${l.pilih.map(([judul, isi]) => `
+      <div class="pv-baris">
+        <div class="pv-judul">${aman(judul)}</div>
+        <span class="pv-chip">${aman(isi)}</span>
+      </div>`).join("")}
+    <a class="btn btn-shop pv-lanjut" href="${l.url}" target="_blank" rel="noopener">Lanjut ke Shopee</a>`;
+  const overflowLama = document.body.style.overflow;
+  const fokusLama = document.activeElement;
+  varianTutup = () => {
+    el.classList.remove("open");
+    el.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = overflowLama;
+    varianTutup = null;
+    fokusLama?.focus?.({ preventScroll: true });
+  };
+  body.querySelector(".pv-lanjut").addEventListener("click", () => {
+    lacakShopee(p, l);
+    setTimeout(() => varianTutup?.(), 300);
+  });
+  closeShopMenus();
+  el.classList.add("open");
+  el.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  body.querySelector(".pv-lanjut").focus({ preventScroll: true });
+  if (typeof gtag === "function") {
+    gtag("event", "buka_varian", { nama_laptop: p.name, kategori: p.category, harga: l.harga, nama_toko: l.toko || "" });
+  }
 }
 
 function closeShopMenus(except) {
@@ -815,7 +900,7 @@ function lihatAlternatif(idHabis) {
       ${linkLainAktif(alt).length
         ? shopDropdown(alt, altName)
         : `<a href="${altLink.url}" target="_blank" rel="noopener" class="btn btn-shop"
-            onclick="trackClick('shopee', '${altName}', '${alt.category}', ${alt.price})">Beli di Shopee</a>`}
+            onclick="return klikShopee(event, '${alt.id}', 0)">Beli di Shopee</a>`}
     </div>`;
 
   overlay.classList.add("open");

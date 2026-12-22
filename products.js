@@ -17,9 +17,7 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/1qdTPZ18IV",
     toko:     "Gugel Laptop",
-    linkLain: [
-      { url: "https://s.shopee.co.id/6VPd6PpajX", harga: 5668000, toko: "ALMA Computer" }
-    ],
+    pilihUtama: [["Seri/Processor", "L14 G2/ R5-5650U"], ["RAM / SSD", "16GB / 256GB"]],
     image:    "./LAPTOP 5 JUTA/ThinkPad L14 Gen 2 Ryzen 5 5 Juta.webp"
   },
 
@@ -38,9 +36,7 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7690951547634699528",
     shopUrl:  "https://s.shopee.co.id/AKc8Wy3Nzv",
     toko: "WDComputer.id",
-    linkLain: [
-      { url: "https://s.shopee.co.id/2LZTc9A5JS", harga: 4993000, toko: "LockStore" }
-    ],
+    pilihUtama: [["Type Laptop", "X13 G1 Ryzen 5 16 Gb"], ["STORAGE", "SSD 256GB"]],
     image:    "./LAPTOP 4 JUTA/thinkpad x13.webp"
   },
 
@@ -49,7 +45,7 @@ const PRODUCTS = [
     name: "ThinkPad T14 Gen 2 Ryzen 5 (PILIHAN MIMIN)",
     category: "bekas",
     tier: "S",
-    price: 6085000,
+    price: 6180000,
     specs: [
       "AMD Ryzen 5 Pro 5650U",
       "Radeon Vega 7",
@@ -59,8 +55,9 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7689440374204501255",
     shopUrl:  "https://s.shopee.co.id/1qdnXmGsXD",
     toko:     "Gugel Laptop",
+    pilihUtama: [["Seri/Processor", "T14 G2/ R5-5650U"], ["RAM / SSD", "16GB / 256GB"]],
     linkLain: [
-      { url: "https://s.shopee.co.id/1gL3AnMTkJ", harga: 5959000, toko: "MBM Tech Store" }
+      { url: "https://s.shopee.co.id/1gL3AnMTkJ", harga: 5959000, toko: "MBM Tech Store", pilih: [["Type", "GEN 2 RYZEN 5"], ["RAM & SSD", "16GB/256GB SSD"]] }
     ],
     image:    "./LAPTOP 5 JUTA/thinkpad t.webp"
   },
@@ -70,7 +67,7 @@ const PRODUCTS = [
     name: "HP Elitebook 845 G8 (PILIHAN MIMIN)",
     category: "bekas",
     tier: "S",
-    price: 5990000,
+    price: 6275000,
     specs: [
       "AMD Ryzen 5 Pro 5650U",
       "Radeon Vega 7",
@@ -80,6 +77,7 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7690951547634699528",
     shopUrl:  "https://s.shopee.co.id/9KjE5sCWPJ",
     toko:     "Gugel Laptop",
+    pilihUtama: [["Konfigurasi", "G8 / R5 PRO 5650U"], ["RAM / SSD", "16GB / 256GB"]],
     image:    "./LAPTOP 5 JUTA/HP Elitebook 845 G8.webp"
   },
 
@@ -127,6 +125,9 @@ const PRODUCTS = [
   {
     id: 2026111401,
     name: "ThinkPad X13 Gen 3 Ryzen 7",
+    sold_out: true,
+    alternatif: 13249,
+    alternatif_alasan: "Prosesor satu generasi, lebih murah",
     category: "bekas",
     tier: "S",
     price: 8881000,
@@ -180,6 +181,7 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/6fjj816y2B",
     toko:     "M6 Store",
+    pilihUtama: [["Processor", "9420 2 in1 i5-11"], ["Ram & SSD", "16GB + 256GB"]],
     image:    "./LAPTOP 5 JUTA/Dell Latitude 9420 2 in 1 5 Juta.webp"
   },
 
@@ -189,7 +191,7 @@ const PRODUCTS = [
     name: "Dell Latitude 7420",
     category: "bekas",
     tier: "A+",
-    price: 5040000,
+    price: 5230000,
     specs: [
       "Intel Core i5-1145G7",
       "Intel Iris Xe 80EU",
@@ -199,8 +201,9 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/6VPPyFN6FA",
     toko: "Jaya Computer",
+    pilihUtama: [["Processor", "i5 Gen 11"], ["Ram & Ssd", "16GB / 256GB"]],
     linkLain: [
-      { url: "https://s.shopee.co.id/40iI836eX3", harga: 5265000, toko: "Glory Computer" }
+      { url: "https://s.shopee.co.id/40iI836eX3", harga: 5265000, toko: "Glory Computer", pilih: [["Processor", "i5 Gen 11"], ["Ram & SSD", "16GB / 256GB"]] }
     ],
     image:    "./LAPTOP 4 JUTA/Dell Latitude 7420 4 Juta.webp"
   },
@@ -209,6 +212,9 @@ const PRODUCTS = [
   {
     id: 2026111405,
     name: "HP ZBook Studio G4 (TEKNIK)",
+    sold_out: true,
+    alternatif: 23564,
+    alternatif_alasan: "Prosesor lebih baru dan bodi lebih ringan",
     category: "bekas",
     tier: "S",
     price: 5126000,
@@ -240,6 +246,7 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/9zzI8oEJRT",
     toko: "Gugel Laptop",
+    pilihUtama: [["Seri/Processor", "R7 PRO 3700U"], ["RAM / SSD", "16GB / 256GB"]],
     image:    "./LAPTOP 4 JUTA/ThinkPad X395 Ryzen 7 4 Juta.webp"
   },
 
@@ -283,9 +290,10 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/1gKOvJndiv",
     toko:     "GudangLaptopBTM JKT",
+    pilihUtama: [["PROC", "i5 GEN 8 NO Touch"], ["Konfigurasi", "RAM 16/ 256 GB"]],
     linkLain: [
-      { url: "https://s.shopee.co.id/2BGwACIfvf", harga: 4280000, varian: "T490 i7-8th", toko: "Redstar Electronic" },
-      { url: "https://s.shopee.co.id/5LDhI6lSiL", harga: 4613000, toko: "LockStore" }
+      { url: "https://s.shopee.co.id/2BGwACIfvf", harga: 4280000, toko: "Redstar Electronic", varian: "T490 i7-8th", pilih: [["Type", "T490 i7 8th (NON TS)"], ["Kapasitas", "16GB/256SSD"]] },
+      { url: "https://s.shopee.co.id/5LDhI6lSiL", harga: 4613000, toko: "LockStore", pilih: [["Type", "T490 i5 Gen 8"], ["KAPASITAS", "16GB SSD 256GB"]] }
     ],
     image:    "./LAPTOP 4 JUTA/ThinkPad T490 4 Juta.webp"
   },
@@ -305,10 +313,11 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/2gDaMda8K1",
     toko:     "Electro Com",
+    pilihUtama: [["Tipe", "L14 G1 i5 Gen10"], ["Kapasitas", "RAM 16GB SSD 256GB"]],
     linkLain: [
-      { url: "https://s.shopee.co.id/2qX0YwZUz2", harga: 4850000, toko: "Gugel Laptop" },
-      { url: "https://s.shopee.co.id/3B9qxYYEJ8", harga: 4969000, toko: "WDComputer.id" },
-      { url: "https://s.shopee.co.id/7fcGJpTKqr", harga: 4850000, toko: "LockStore" }
+      { url: "https://s.shopee.co.id/2qX0YwZUz2", harga: 4850000, toko: "Gugel Laptop", pilih: [["Seri/Processor", "L14 G1/ i5-10th"], ["RAM / SSD", "16GB / 256GB"]] },
+      { url: "https://s.shopee.co.id/3B9qxYYEJ8", harga: 4969000, toko: "WDComputer.id", pilih: [["Type Laptop", "L14 I I5 Gen 10"], ["Spesifikasi", "16 GB I 256 GB"]] },
+      { url: "https://s.shopee.co.id/7fcGJpTKqr", harga: 4850000, toko: "LockStore", pilih: [["RAM&SSD", "16GB SSD 256GB"]] }
     ],
     image:    "./LAPTOP 4 JUTA/ThinkPad L14 Gen 1 Intel 4 Juta.webp"
   },
@@ -326,18 +335,18 @@ const PRODUCTS = [
       "SSD 256GB"
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
-    shopUrl:  "https://s.shopee.co.id/2BGw9xhZRv",
-    toko:     "Kings Computer",
-    linkLain: [
-      { url: "https://s.shopee.co.id/8AYWujji45", harga: 4965000, toko: "Glory Computer" },
-      { url: "https://s.shopee.co.id/8Krx72j4j8", harga: 4375000, toko: "M6 Store" }
-    ],
+    shopUrl:  "https://s.shopee.co.id/8Krx72j4j8",
+    toko:     "M6 Store",
+    pilihUtama: [["Konfigurasi", "G83 I5GEN11"], ["SSD-RAM", "16GB/256GB"]],
     image:    "./LAPTOP 4 JUTA/Toshiba Dynabook G83 4 Juta.webp"
   },
   // Tier A: Naik ke 5 juta, lebih mahal dari X13 Gen 1 Ryzen 5 4650U (4,7 juta) yang lebih kenceng
   {
     id: 2026120403,
     name: "ThinkPad L14 Gen 1 Ryzen 5",
+    sold_out: true,
+    alternatif: 4,
+    alternatif_alasan: "Thread prosesor dua kali lebih banyak",
     category: "bekas",
     tier: "A",
     price: 5040000,
@@ -358,7 +367,7 @@ const PRODUCTS = [
     name: "Dell Latitude 5420",
     category: "bekas",
     tier: "A",
-    price: 5411000,
+    price: 5773000,
     specs: [
       "Intel Core i5-1145G7",
       "Intel Iris Xe",
@@ -366,12 +375,12 @@ const PRODUCTS = [
       "SSD 512GB"
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
-    shopUrl:  "https://s.shopee.co.id/LpHyaoYAa",
-    toko:     "GudangLaptopBTM",
+    shopUrl:  "https://s.shopee.co.id/7VIq7VZ349",
+    toko:     "Electro Com",
+    pilihUtama: [["Tipe Layar", "5420 i5 Gen11"], ["Kapasitas", "RAM 16GB SSD 512GB"]],
     linkLain: [
-      { url: "https://s.shopee.co.id/7VIq7VZ349", harga: 5773000, toko: "Electro Com" },
-      { url: "https://s.shopee.co.id/7fcGJoYPjC", harga: 6750000, toko: "Kings Computer" },
-      { url: "https://s.shopee.co.id/7pvgW7XmOF", harga: 6703000, toko: "LockStore" }
+      { url: "https://s.shopee.co.id/7fcGJoYPjC", harga: 6750000, toko: "Kings Computer", pilih: [["Processor", "5420 i5Gen11 16/512"]] },
+      { url: "https://s.shopee.co.id/7pvgW7XmOF", harga: 6703000, toko: "LockStore", pilih: [["Type", "5420 i5 Gen 11"], ["RAM&SSD", "16 GB SSD 512 GB"]] }
     ],
     image:    "./LAPTOP 4 JUTA/Dell Latitude 5420 4 Juta.webp"
   },
@@ -423,7 +432,7 @@ const PRODUCTS = [
     name: "ThinkPad T14 Gen 1 MX330",
     category: "bekas",
     tier: "A",
-    price: 5705000,
+    price: 5610000,
     specs: [
       "Intel Core i5-10210U",
       "Nvidia MX330 2GB",
@@ -433,8 +442,9 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/6fj0FjWB1e",
     toko: "Gugel Laptop",
+    pilihUtama: [["Seri/Processor", "G1/ i5-10th+MX330"], ["RAM / SSD", "16GB / 256GB"]],
     linkLain: [
-      { url: "https://s.shopee.co.id/4VeYiy4kWA", harga: 5401000, toko: "Electro Com" }
+      { url: "https://s.shopee.co.id/4VeYiy4kWA", harga: 5401000, toko: "Electro Com", pilih: [["Tipe", "T14 G1 i5-10th+MX330"], ["Kapasitas", "RAM 16GB SSD 256GB"]] }
     ],
     image:    "./LAPTOP 5 JUTA/ThinkPad T14 Gen 1 MX330 5 Juta.webp"
   },
@@ -443,6 +453,9 @@ const PRODUCTS = [
   {
     id: 2026112004,
     name: "ThinkPad P51 M2200 (TEKNIK)",
+    sold_out: true,
+    alternatif: 2026102313,
+    alternatif_alasan: "Prosesor lebih baru dan bodi lebih ringan",
     category: "bekas",
     tier: "A+",
     price: 6076000,
@@ -496,8 +509,9 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/6AmjewmW4i",
     toko: "Electro Com",
+    pilihUtama: [["Tipe", "P14s G1 i7 Gen10"], ["Kapasitas", "RAM 16GB / SSD 256GB"]],
     linkLain: [
-      { url: "https://s.shopee.co.id/1LiCm9p1To", harga: 6845000, toko: "Gugel Laptop" }
+      { url: "https://s.shopee.co.id/1LiCm9p1To", harga: 6845000, toko: "Gugel Laptop", pilih: [["Seri/Processor", "G1/ i7-10th +P520"], ["RAM / SSD", "16GB / 256GB"]] }
     ],
     image:    "./LAPTOP 6 JUTA/ThinkPad P14s Gen 1 6 Juta.webp"
   },
@@ -518,6 +532,7 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/4fyekKVU4J",
     toko:     "Gugel Laptop",
+    pilihUtama: [["Seri/Processor", "i7-8850H + P1000 4GB"], ["RAM / SSD", "16GB / 512GB"]],
     image:    "./LAPTOP 7 JUTA/ThinkPad P52 P1000 7 Juta.webp"
   },
 
@@ -537,8 +552,9 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/7VI7FTJUUo",
     toko: "Laptop WA Surabaya",
+    pilihUtama: [["PROSESOR", "ZBOOK14 G8 I7 GEN 11"], ["RAM / SSD", "16GB/256GB"]],
     linkLain: [
-      { url: "https://s.shopee.co.id/6L6sjJn5aW", harga: 9831000, toko: "GudangLaptopBTM", varian: "SSD 1TB" }
+      { url: "https://s.shopee.co.id/6L6sjJn5aW", harga: 9831000, toko: "GudangLaptopBTM", varian: "SSD 1TB", pilih: [["VARIAN SSD", "RAM 16/ 1 TB SSD"]] }
     ],
     image:    "./LAPTOP 7 JUTA/HP ZBook Firefly 14 G8 7 Juta.webp"
   },
@@ -559,6 +575,7 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/W8Mufe3Te",
     toko: "Gugel Laptop",
+    pilihUtama: [["RAM / SSD", "16GB / 512GB"]],
     image:    "./LAPTOP 8 JUTA/ThinkPad P1 Gen 1 8 Juta.webp"
   },
 
@@ -600,6 +617,7 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/AKcIcqytnd",
     toko: "Gugel Laptop",
+    pilihUtama: [["Seri/Processor", "i7-8850H + P3200 6GB"], ["RAM / SSD", "16GB / 256GB"]],
     image:    "./LAPTOP 8 JUTA/ThinkPad P52 P3200 8 Juta.webp"
   },
 
@@ -619,6 +637,7 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/1BO3i2pLKI",
     toko: "GudangLaptopBTM",
+    pilihUtama: [["Konfigurasi", "RAM 16/1 TB"]],
     image:    "./LAPTOP 8 JUTA/HP ZBook 15 G5 8 Juta.webp"
   },
 
@@ -638,6 +657,7 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/2BGatw5QgD",
     toko: "WDComputer.id",
+    pilihUtama: [["Spesifikasi", "16 GB I 512 GB NVME"]],
     linkLain: [
       { url: "https://s.shopee.co.id/5VXljpgf7p", harga: 9460000, toko: "LockStore" }
     ],
@@ -699,6 +719,7 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/7puxeW6LwY",
     toko: "Gugel Laptop",
+    pilihUtama: [["RAM / SSD", "16GB / 512GB"]],
     image:    "./LAPTOP 9 JUTA/ThinkPad P53 T2000 9 Juta.webp"
   },
 
@@ -718,6 +739,7 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/1qdkVXANql",
     toko: "GudangLaptopBTM",
+    pilihUtama: [["VARIAN SPEC", "RAM 16/512 GB SSD"]],
     image:    "./LAPTOP 10 JUTA/ThinkPad P15 Gen 2 10 Juta.webp"
   },
 
@@ -838,6 +860,9 @@ const PRODUCTS = [
   {
     id: 2026102401,
     name: "Fujitsu Futro MU937",
+    sold_out: true,
+    alternatif: 2026111602,
+    alternatif_alasan: "Prosesor lebih kencang, harga beda tipis",
     category: "bekas",
     tier: "B",
     price: 1933000,
@@ -869,6 +894,7 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/1gL3ApdCXQ",
     toko:     "Jakarta Laptop",
+    pilihUtama: [["RAM", "Ram 8gb"], ["KAPASITAS", "SSD 256GB"]],
     image:    "./LAPTOP 1 JUTA/thinkpad x240 1 juta.webp"
   },
 
@@ -888,6 +914,7 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/3LSRh2qWRU",
     toko: "Electro Com",
+    pilihUtama: [["Tipe Layar", "6430 i5 Gen3"], ["Kapasitas", "RAM 8GB SSD 128GB"]],
     image:    "./LAPTOP 1 JUTA/Dell Latitude E6430 1 juta.webp"
   },
 
@@ -927,8 +954,9 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/1CBMteN6s",
     toko:     "LockStore",
+    pilihUtama: [["Type", "X270 i5 Gen 6"], ["RAM&HDD&SSD", "8GB SSD 128"]],
     linkLain: [
-      { url: "https://s.shopee.co.id/2BHJliKZjQ", harga: 3805000, toko: "Jaya Computer" },
+      { url: "https://s.shopee.co.id/2BHJliKZjQ", harga: 3805000, toko: "Jaya Computer", pilih: [["Processor", "i5 Gen 6"], ["Ram & Ssd", "8GB / 128GB"]] },
       { url: "https://s.shopee.co.id/20xtZPLD4P", harga: 2760000, toko: "RevoComp" }
     ],
     image:    "./LAPTOP 2 JUTA/ThinkPad X270 2 Juta.webp"
@@ -949,6 +977,7 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/2VuAAKJJ3W",
     toko:     "GudangLaptopBTM",
+    pilihUtama: [["RAM & SSD", "RAM 8/128 GB SSD"]],
     image:    "./LAPTOP 2 JUTA/Dell Latitude 5290 2 Juta.webp"
   },
   // Tier S: Prosesor Gen 8 empat core, 2 slot SODIMM, baterai dua. 475 ribu lebih murah dari Lenovo ThinkPad T480s (4,18jt, A+) yang RAM-nya sebagian onboard. Listing cuma nulis i5 Gen 8, diisi i5-8250U (paling umum di T480)
@@ -967,10 +996,11 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/W8ZFj4iNp",
     toko:     "GudangLaptopBTM JKT",
+    pilihUtama: [["Konfigurasi", "i5 Gen 8 No Touch"], ["RAM & SSD", "RAM 8/256 GB SSD"]],
     linkLain: [
-      { url: "https://s.shopee.co.id/1W1cySoO8r", harga: 3820000, toko: "Electro Com" },
-      { url: "https://s.shopee.co.id/1gL3Alnknu", harga: 4090000, toko: "Gugel Laptop" },
-      { url: "https://s.shopee.co.id/1qeTN4n7Sx", harga: 3615000, toko: "Kings Computer" }
+      { url: "https://s.shopee.co.id/1W1cySoO8r", harga: 3820000, toko: "Electro Com", pilih: [["Tipe", "T480 i5 Gen8"], ["Kapasitas", "RAM 8GB SSD 256GB"]] },
+      { url: "https://s.shopee.co.id/1gL3Alnknu", harga: 4090000, toko: "Gugel Laptop", pilih: [["Seri/Processor", "T480 i5-8th"], ["RAM / SSD", "8GB / 256GB"]] },
+      { url: "https://s.shopee.co.id/1qeTN4n7Sx", harga: 3615000, toko: "Kings Computer", pilih: [["Processor", "Core i5-8"], ["RAM & SSD", "8/256GB"]] }
     ],
     image:    "./LAPTOP 3 JUTA/ThinkPad T480 3 Juta.webp"
   },
@@ -990,10 +1020,11 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/1CIeo6cOk",
     toko:     "GudangLaptopBTM",
+    pilihUtama: [["Konfigurasi", "RAM 8/256 GB SSD"]],
     linkLain: [
-      { url: "https://s.shopee.co.id/9V3uV9XByh", harga: 3760000, toko: "WDComputer.id" },
-      { url: "https://s.shopee.co.id/907duEZ5zc", harga: 3758000, toko: "LockStore" },
-      { url: "https://s.shopee.co.id/9AR46XYSef", harga: 3606000, toko: "GudangLaptopBTM JKT" }
+      { url: "https://s.shopee.co.id/9V3uV9XByh", harga: 3760000, toko: "WDComputer.id", pilih: [["Spesifikasi", "8 GB I 256 GB"]] },
+      { url: "https://s.shopee.co.id/907duEZ5zc", harga: 3758000, toko: "LockStore", pilih: [["RAM - SSD", "8gb - 256gb"]] },
+      { url: "https://s.shopee.co.id/9AR46XYSef", harga: 3606000, toko: "GudangLaptopBTM JKT", pilih: [["Konfigurasi", "RAM 8/256 GB SSD"]] }
     ],
     image:    "./LAPTOP 3 JUTA/ThinkPad L490 3 Juta.webp"
   },
@@ -1013,9 +1044,10 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/BVir75z3n",
     toko:     "Gugel Laptop",
+    pilihUtama: [["Seri/Processor", "R5 PRO 3500U"], ["RAM / SSD", "8GB / 256GB"]],
     linkLain: [
-      { url: "https://s.shopee.co.id/907duGgXNC", harga: 4265000, toko: "Glory Computer" },
-      { url: "https://s.shopee.co.id/9AR46Zfu2F", harga: 3805000, toko: "Kings Computer" },
+      { url: "https://s.shopee.co.id/907duGgXNC", harga: 4265000, toko: "Glory Computer", pilih: [["Processor", "Ryzen 5 Pro 3500u"], ["Ram & SSD", "8GB / 256GB"]] },
+      { url: "https://s.shopee.co.id/9AR46Zfu2F", harga: 3710000, toko: "Kings Computer", pilih: [["Processor", "X395 Ryzen 5"], ["Ram & SSD", "8GB/256GB"]] },
       { url: "https://s.shopee.co.id/80F6iQkLP2", harga: 4090000, toko: "Jaya Computer" }
     ],
     image:    "./LAPTOP 3 JUTA/ThinkPad X395 Ryzen 5 3 Juta.webp"
@@ -1026,7 +1058,7 @@ const PRODUCTS = [
     name: "ThinkPad X280",
     category: "bekas",
     tier: "A",
-    price: 3615000,
+    price: 4090000,
     specs: [
       "Intel Core i5-8250U",
       "Intel UHD Graphics 620",
@@ -1036,10 +1068,11 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/2LaDR5xjfE",
     toko:     "Gugel Laptop",
+    pilihUtama: [["Processor/RAM", "X280 / i5-8th / 16GB"], ["SSD", "256GB"]],
     linkLain: [
-      { url: "https://s.shopee.co.id/6L6sjLnWDX", harga: 3667000, toko: "WDComputer.id" },
-      { url: "https://s.shopee.co.id/9V3uVAbSnA", harga: 4375000, toko: "LockStore" },
-      { url: "https://s.shopee.co.id/AUwRh0kr63", harga: 4366000, toko: "Jakarta Laptop" }
+      { url: "https://s.shopee.co.id/6L6sjLnWDX", harga: 3667000, toko: "WDComputer.id", pilih: [["SPESIFIKASI", "X280 I5 Gen 8 16Gb"], ["STORAGE", "SSD 256GB"]] },
+      { url: "https://s.shopee.co.id/9V3uVAbSnA", harga: 4375000, toko: "LockStore", pilih: [["Type", "X280 i5 Gen 8"], ["RAM&HDD&SSD", "16GB SSD 256"]] },
+      { url: "https://s.shopee.co.id/AUwRh0kr63", harga: 4366000, toko: "Jakarta Laptop", pilih: [["RAM", "X280 RAM 16GB"], ["KAPASITAS", "SSD 256GB"]] }
     ],
     image:    "./LAPTOP 3 JUTA/ThinkPad X280 3 Juta.webp"
   },
@@ -1060,7 +1093,7 @@ const PRODUCTS = [
     shopUrl:  "https://s.shopee.co.id/2VtddOx6KH",
     toko:     "GudangLaptopBTM JKT",
     linkLain: [
-      { url: "https://s.shopee.co.id/5VXljmqGHL", harga: 3891000, toko: "GudangLaptopBTM", varian: "RAM 8GB", bawah: true }
+      { url: "https://s.shopee.co.id/5VXljmqGHL", harga: 3891000, toko: "GudangLaptopBTM", varian: "RAM 8GB", bawah: true, pilih: [["VARIAN SPEC", "RAM 8/512 GB SSD"]] }
     ],
     image:    "./LAPTOP 3 JUTA/Fujitsu Lifebook U939 3 Juta.webp"
   },
@@ -1101,6 +1134,7 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/3B8QqFGqeN",
     toko:     "Electro Com",
+    pilihUtama: [["Tipe", "640 G2 i5 Gen6"], ["Kapasitas", "RAM 8GB SSD 256GB"]],
     image:    "./LAPTOP 2 JUTA/HP Elitebook 640 G2 2 Juta.webp"
   },
 
@@ -1122,8 +1156,9 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/1BO11ZiQM",
     toko:     "MBM Tech Store",
+    pilihUtama: [["RAM & SSD", "16GB/256GB SSD"]],
     linkLain: [
-      { url: "https://s.shopee.co.id/4LL8Wf5Nr9", harga: 6560000, toko: "Jaya Computer" }
+      { url: "https://s.shopee.co.id/4LL8Wf5Nr9", harga: 7560000, toko: "Jaya Computer", pilih: [["Processor", "i5 gen 12"], ["Ram & Ssd", "16GB / 256GB"]] }
     ],
     image:    "./LAPTOP 6 JUTA/Dell Latitude 7430 6 Juta.webp"
   },
@@ -1144,10 +1179,11 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/8VBNJNmvUG",
     toko:     "M6 Store",
+    pilihUtama: [["SERI&PROCESSOR", "X13 G2 Ci5-11Th"], ["RAM&SSD", "16GB+512GB"]],
     linkLain: [
-      { url: "https://s.shopee.co.id/AAJbIRga6Y", harga: 6365000, toko: "Glory Computer" },
+      { url: "https://s.shopee.co.id/AAJbIRga6Y", harga: 6365000, toko: "Glory Computer", pilih: [["Ram & SSD", "16GB / 512GB"]] },
       { url: "https://s.shopee.co.id/A00B68hDRX", harga: 6145000, toko: "Laptopin.id" },
-      { url: "https://s.shopee.co.id/7KzPvF4QgF", harga: 6456000, toko: "Jakarta Laptop" }
+      { url: "https://s.shopee.co.id/7KzPvF4QgF", harga: 6456000, toko: "Jakarta Laptop", pilih: [["RAM", "i5 G2 RAM 16GB NT"], ["KAPASITAS", "SSD 512GB"]] }
     ],
     image:    "./LAPTOP 4 JUTA/ThinkPad X13 Gen 2 4 Juta.webp"
   },
@@ -1187,8 +1223,9 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/1BO0rtqCr",
     toko:     "MBM Tech Store",
+    pilihUtama: [["RAM & SSD", "16GB/256GB SSD"]],
     linkLain: [
-      { url: "https://s.shopee.co.id/6L6CuKxlnT", harga: 4248000, toko: "Letopgars" }
+      { url: "https://s.shopee.co.id/6L6CuKxlnT", harga: 4285000, toko: "Letopgars", pilih: [["KAPASITAS", "16GB / 256GB SSD"]] }
     ],
     image:    "./LAPTOP 3 JUTA/Dell Latitude 7410 3 Juta.webp"
   },
@@ -1209,6 +1246,7 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/5qAc8SaJZY",
     toko:     "Gugel Laptop",
+    pilihUtama: [["Seri/Processor", "L14 G1/ R7-4750U"], ["RAM / SSD", "16GB / 256GB"]],
     linkLain: [
       { url: "https://s.shopee.co.id/5frBw9awuX", harga: 6275000, toko: "LockStore" }
     ],
@@ -1231,6 +1269,7 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/qkV0A1P17",
     toko:     "Electro Com",
+    pilihUtama: [["Tipe", "Pro2015-i716/256 15\""]],
     image:    "./LAPTOP 3 JUTA/Macbook Pro Retina 15 (2015) 3 Juta.webp"
   },
 
@@ -1250,9 +1289,10 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/4B2O9PXO5G",
     toko:     "M6 Store",
+    pilihUtama: [["Konfigurasi", "T470 Ci5-7TH"], ["RAM&SSD", "16GB+256GB"]],
     linkLain: [
-      { url: "https://s.shopee.co.id/4VfEY1W7PI", harga: 4185000, toko: "Gugel Laptop" },
-      { url: "https://s.shopee.co.id/4LLoLiWkkH", harga: 4375000, toko: "LockStore" }
+      { url: "https://s.shopee.co.id/4VfEY1W7PI", harga: 4185000, toko: "Gugel Laptop", pilih: [["Seri/Processor", "T470 i5-7th"], ["RAM / SSD", "16GB / 256GB"]] },
+      { url: "https://s.shopee.co.id/4LLoLiWkkH", harga: 4375000, toko: "LockStore", pilih: [["TYPE", "T470 i5 gen 7"], ["KAPASITAS", "16GB SSD 256GB"]] }
     ],
     image:    "./LAPTOP 3 JUTA/ThinkPad T470 3 Juta.webp"
   },
@@ -1292,6 +1332,7 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/6q39KK6KhC",
     toko:     "Jaya Computer",
+    pilihUtama: [["Processor", "i5 Gen 12"], ["Ram & Ssd", "16GB / 512GB"]],
     image:    "./LAPTOP 5 JUTA/Dell Latitude 5330 5 Juta.webp"
   },
 
@@ -1311,9 +1352,10 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/906CimcZPM",
     toko:     "GudangLaptopBTM",
+    pilihUtama: [["Konfigurasi", "RAM 16/512 GB SSD"]],
     linkLain: [
-      { url: "https://s.shopee.co.id/8fUnVcaMfa", harga: 6610000, toko: "Electro Com" },
-      { url: "https://s.shopee.co.id/60U2KjK3eW", harga: 5981000, toko: "GudangLaptopBTM JKT" }
+      { url: "https://s.shopee.co.id/8fUnVcaMfa", harga: 6610000, toko: "Electro Com", pilih: [["Tipe", "Zbook G6 i7 Gen8"], ["Kapasitas", "RAM 16/512 SSD"]] },
+      { url: "https://s.shopee.co.id/60U2KjK3eW", harga: 5981000, toko: "GudangLaptopBTM JKT", pilih: [["Konfigurasi", "RAM 16/ 512 GB"]] }
     ],
     image:    "./LAPTOP 5 JUTA/HP Zbook 15U G6 (TEKNIK) 5 Juta.webp"
   },
@@ -1334,33 +1376,34 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/2LZr0N8wk9",
     toko: "Laptopin.id",
+    pilihUtama: [["Storage", "Ssd 256GB"], ["Tipe", "T14 G3 i5 Gen12"]],
     linkLain: [
-      { url: "https://s.shopee.co.id/6VQIvcmSFZ", harga: 7332000, toko: "Lap-Top" },
-      { url: "https://s.shopee.co.id/9KkUIqXpJe", harga: 7465000, toko: "Gugel Laptop" }
+      { url: "https://s.shopee.co.id/6VQIvcmSFZ", harga: 7332000, toko: "Lap-Top", pilih: [["Pilih Laptop", "T14 G3 - i5 Gen12"], ["RAM / SSD", "RAM 16GB SSD 256GB"]] },
+      { url: "https://s.shopee.co.id/9KkUIqXpJe", harga: 7560000, toko: "Gugel Laptop", pilih: [["Seri/Processor", "G3 / i5-12th"], ["RAM/SSD", "16GB / 256GB"]] }
     ],
     image:    "./LAPTOP 7 JUTA/ThinkPad T14 Gen 3 (INTEL) 7 Juta.webp"
   },
 
-  // Tier S: i7 gen 12 dan RAM 32GB di bodi premium seri 7. Cuma 462 ribu lebih mahal dari Dell Latitude 7340 (6,56jt, A+) yang masih i5
+  // Tier A: RAM 32GB habis di semua toko, yang ada tinggal RAM 16GB, jadi spek diganti 16GB. 7 juta, T14 Gen 2 Ryzen 7 (7,2 juta, S) prosesornya lebih kencang dan RAM masih bisa ditambah
   {
     id: 2026102315,
     name: "Dell Latitude 7330 i7 (PILIHAN MIMIN)",
     category: "bekas",
-    tier: "S",
-    price: 7026000,
+    tier: "A",
+    price: 7015000,
     specs: [
       "Intel Core i7-1265U",
       "Intel Iris Xe 96EU",
-      "RAM 32GB",
+      "RAM 16GB",
       "SSD 256GB"
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
-    shopUrl:  "https://s.shopee.co.id/AAIA6hyXrW",
-    toko:     "GudangLaptopBTM",
+    shopUrl:  "https://s.shopee.co.id/6VQIveI9df",
+    toko:     "WDComputer.id",
+    pilihUtama: [["Spesifikasi", "16 GB I 256 GB NVME"]],
     linkLain: [
-      { url: "https://s.shopee.co.id/6AnSX2JQJZ", harga: 7275000, toko: "Kings Computer", varian: "RAM 16GB", bawah: true },
-      { url: "https://s.shopee.co.id/6L6sjLImyc", harga: 7026000, toko: "GudangLaptopBTM JKT", varian: "RAM 16GB", bawah: true },
-      { url: "https://s.shopee.co.id/6VQIveI9df", harga: 7015000, toko: "WDComputer.id", varian: "RAM 16GB", bawah: true }
+      { url: "https://s.shopee.co.id/6AnSX2JQJZ", harga: 7275000, toko: "Kings Computer", pilih: [["Processor", "7330 i7Gen12 16/256"]] },
+      { url: "https://s.shopee.co.id/6L6sjLImyc", harga: 7026000, toko: "GudangLaptopBTM JKT" }
     ],
     image:    "./LAPTOP 6 JUTA/Dell Latitude 7330 i7 6 Juta.webp"
   },
@@ -1382,7 +1425,7 @@ const PRODUCTS = [
     shopUrl:  "https://s.shopee.co.id/7VIq7WTyBq",
     toko:     "GudangLaptopBTM JKT",
     linkLain: [
-      { url: "https://s.shopee.co.id/7KzPvDUbWp", harga: 7623000, toko: "WDComputer.id" }
+      { url: "https://s.shopee.co.id/7KzPvDUbWp", harga: 7623000, toko: "WDComputer.id", pilih: [["Spesifikasi", "16 GB I 512 GB NVME"]] }
     ],
     image:    "./LAPTOP 6 JUTA/Dell Latitude 7330 i7 6 Juta.webp"
   },
@@ -1403,6 +1446,7 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/4qI4wdUqjK",
     toko:     "Gugel Laptop",
+    pilihUtama: [["RAM / SSD", "16GB / 256GB"]],
     image:    "./LAPTOP 6 JUTA/ThinkPad P51 (TEKNIK) 6 Juta.webp"
   },
 
@@ -1411,7 +1455,7 @@ const PRODUCTS = [
     name: "HP Victus 15",
     category: "global",
     tier: "A",
-    price: 15770000,
+    price: 15908000,
     specs: [
       "Intel Core i5-13420H",
       "Nvidia GeForce RTX 3050 6GB",
@@ -1420,6 +1464,7 @@ const PRODUCTS = [
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/5fpfmAodWC",
+    pilihUtama: [["RAM", "16GB/512GB"], ["BUNDLING", "TANPA ANTIGORES"]],
     image:    "./LAPTOP 16 JUTA/HP Victus 15 16 Juta.webp"
   },
 
@@ -1444,6 +1489,9 @@ const PRODUCTS = [
   {
     id: 2026102008,
     name: "Acer Nitro V15 ANV15-42",
+    sold_out: true,
+    alternatif: 170000001,
+    alternatif_alasan: "Prosesor dan GPU sama persis",
     category: "global",
     tier: "S",
     price: 18098000,
@@ -1464,8 +1512,8 @@ const PRODUCTS = [
     category: "global",
     tier: "S",
     sold_out: true,
-    alternatif: 2026102008,
-    alternatif_alasan: "Nitro V15 RTX 4050 yang masih ada stok",
+    alternatif: 170000001,
+    alternatif_alasan: "RTX 4050 6GB, masih ada stok",
     price: 18725000, // PERKIRAAN (Windows Rp19.999.000 - selisih + 200rb). Cek harga varian RTX 5050 "Normal" di HP lalu +200rb
     specs: [
       "Intel Core 5-210H",
@@ -1514,16 +1562,17 @@ const PRODUCTS = [
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7647900471994125576?is_from_webapp=1&sender_device=pc",
     shopUrl:  "https://s.shopee.co.id/9pezKO367F",
+    pilihUtama: [["Warna", "BLU"], ["Paket", "UNIT ONLY"]],
     image:    "./LAPTOP 5 JUTA/Advan Workmate.webp"
   },
 
-    // Tier A+: Termurah 5,33jt di Gugel Laptop (16/256). MBM Tech Store varian 16/512 di 6,15jt. Prosesornya sama kayak ThinkPad T14 Gen 1 Ryzen 5 (5,22jt, S) yang 110 ribu lebih murah
+    // Tier A: Harga naik dari 5,33 ke 5,71 juta. ThinkPad T14 Gen 1 Ryzen 5 (5,23jt, S) prosesornya sama tapi 475 ribu lebih murah
     {
     id: 233213333,
     name: "HP Elitebook 845 G7 (PILIHAN MIMIN)",
     category: "bekas",
-    tier: "A+",
-    price: 5325000,
+    tier: "A",
+    price: 5705000,
     specs: [
       "AMD Ryzen 5 Pro 4650U",
       "Radeon Vega 6",
@@ -1533,9 +1582,9 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7690951547634699528",
     shopUrl:  "https://s.shopee.co.id/6AmmhnqrPR",
     toko:     "Gugel Laptop",
-    varianUtama: "SSD 512GB",
+    pilihUtama: [["Konfigurasi", "G7 / R5 PRO 4650U"], ["RAM / SSD", "16GB / 256GB"]],
     linkLain: [
-      { url: "https://s.shopee.co.id/5LELXTqtcI", harga: 6646000, toko: "GudangLaptopBTM", varian: "RAM 32GB" }
+      { url: "https://s.shopee.co.id/5LELXTqtcI", harga: 6646000, toko: "GudangLaptopBTM", varian: "RAM 32GB", pilih: [["Varian SSD Ram", "Ryzen 5 Pro NoTouch"], ["SSD VARIAN", "Ram 32/256 GB SSD"]] }
     ],
     image:    "./LAPTOP 5 JUTA/HP Elitebook 845 G8.webp"
   },
@@ -1577,8 +1626,9 @@ const PRODUCTS = [
     shopUrl:  "https://s.shopee.co.id/1gKNLTHVsA",
     toko:     "M6 Store",
     varianUtama: "T14",
+    pilihUtama: [["SERI&PROCESSOR", "T14 G1 R5/4650U"], ["RAM&SSD", "16GB+256GB"]],
     linkLain: [
-      { url: "https://s.shopee.co.id/1qdnXmGsXD", harga: 5420000, varian: "T14", toko: "Gugel Laptop" }
+      { url: "https://s.shopee.co.id/1qdnXmGsXD", harga: 5610000, toko: "Gugel Laptop", varian: "T14", pilih: [["Seri/Processor", "T14 G1/ R5-4650U"], ["RAM / SSD", "16GB / 256GB"]] }
     ],
     image:    "./LAPTOP 4 JUTA/ThinkPad T14 G1.webp"
   },
@@ -1588,7 +1638,7 @@ const PRODUCTS = [
     name: "Axioo Hype 5 AMD X5-2 (PILIHAN MIMIN)",
     category: "odm",
     tier: "A+",
-    price: 7153000,
+    price: 7080000,
     specs: [
       "AMD Ryzen 5 7430U",
       "Radeon Vega 7",
@@ -1598,9 +1648,7 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7690951547634699528",
     shopUrl:  "https://s.shopee.co.id/6L6m1AV0tf",
     toko:     "Axioo Authorized Store Bogor",
-    linkLain: [
-      { url: "https://s.shopee.co.id/5VXf1dYBaW", harga: 7351000, toko: "Axioo Slimbook Official Shop" }
-    ],
+    pilihUtama: [["Paket Bundling", "Bundle Normal"], ["RAM", "8GB"]],
     image:    "./LAPTOP 6 JUTA/Axioo Hype 5 AMD X5-2.webp"
   },
 
@@ -1612,7 +1660,7 @@ const PRODUCTS = [
     name: "Axioo Hype 5 AMD X5-2 RAM 16GB (PILIHAN MIMIN)",
     category: "odm",
     tier: "A+",
-    price: 8258000,
+    price: 8235000,
     specs: [
       "AMD Ryzen 5 7430U",
       "Radeon Vega 7",
@@ -1622,6 +1670,7 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7694951056178040082",
     shopUrl:  "https://s.shopee.co.id/6L6m1AV0tf",
     toko:     "Axioo Authorized Store Bogor",
+    pilihUtama: [["Paket Bundling", "Bundle Normal"], ["RAM", "16GB"]],
     image:    "./LAPTOP 6 JUTA/Axioo Hype 5 AMD X5-2.webp"
   },
 
@@ -1642,6 +1691,7 @@ const PRODUCTS = [
     shopUrl:  "https://s.shopee.co.id/3VhpKL328P",
     toko:     "Gugel Laptop",
     varianUtama: "T14",
+    pilihUtama: [["Seri/Processor", "T14 G2/ R7-5850U"], ["RAM / SSD", "16GB / 256GB"]],
     image:    "./LAPTOP 6 JUTA/ThinkPad T14 G2 AMD.webp"
   },
 
@@ -1650,7 +1700,7 @@ const PRODUCTS = [
     name: "ThinkPad T14 Gen 2 Ryzen 7 SSD 512GB (PILIHAN MIMIN)",
     category: "bekas",
     tier: "S",
-    price: 7845000,
+    price: 7750000,
     specs: [
       "AMD Ryzen 7 Pro 5850U",
       "Radeon Vega 8",
@@ -1660,8 +1710,9 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7688678696181419282",
     shopUrl:  "https://s.shopee.co.id/3VhpKL328P",
     toko:     "Gugel Laptop",
+    pilihUtama: [["Seri/Processor", "T14 G2/ R7-5850U"], ["RAM / SSD", "16GB / 512GB"]],
     linkLain: [
-      { url: "https://s.shopee.co.id/5qAc8OozbN", harga: 8121000, toko: "GudangLaptopBTM" }
+      { url: "https://s.shopee.co.id/5qAc8OozbN", harga: 8121000, toko: "GudangLaptopBTM", pilih: [["Konfigurasi", "AMD RYZEN 7"], ["Penyimpanan", "RAM 16/512 GB SSD"]] }
     ],
     image:    "./LAPTOP 6 JUTA/ThinkPad T14 G2 AMD.webp"
   },
@@ -1675,6 +1726,9 @@ const PRODUCTS = [
   {
     id: 2026102101,
     name: "Asus Zenbook 14 OLED UM3406KA (PILIHAN MIMIN)",
+    sold_out: true,
+    alternatif: 180000002,
+    alternatif_alasan: "Intel Ultra 7, lebih murah",
     category: "global",
     tier: "A+",
     price: 19449000,
@@ -1714,7 +1768,7 @@ const PRODUCTS = [
     name: "Asus Gaming V16 V3607VM",
     category: "global",
     tier: "A+",
-    price: 23589000,
+    price: 23584000,
     specs: [
       "Intel Core 7-240H",
       "Nvidia GeForce RTX 5060 8GB",
@@ -1723,6 +1777,7 @@ const PRODUCTS = [
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/9APZFS1tDe",
+    pilihUtama: [["RAM", "16GB/512GB"], ["BUNDLING", "TANPA ANTIGORES"]],
     image:    "./LAPTOP 21-30 JUTA/Asus Gaming V16 V3607VM 22 Juta.webp"
   },
 
@@ -1768,6 +1823,9 @@ const PRODUCTS = [
   {
     id: 2026102111,
     name: "Acer Swift Go 14 AI OLED (PILIHAN MIMIN)",
+    sold_out: true,
+    alternatif: 180000002,
+    alternatif_alasan: "Intel Ultra 7, lebih murah",
     category: "global",
     tier: "A+",
     price: 25199000,
@@ -1786,6 +1844,9 @@ const PRODUCTS = [
   {
     id: 2026102113,
     name: "Lenovo Legion 5A OLED (PILIHAN MIMIN)",
+    sold_out: true,
+    alternatif: 190000001,
+    alternatif_alasan: "GPU sama, lebih murah",
     category: "global",
     tier: "S",
     price: 27999000,
@@ -1807,8 +1868,8 @@ const PRODUCTS = [
     category: "global",
     tier: "S",
     sold_out: true,
-    alternatif: 2026102101,
-    alternatif_alasan: "Zenbook 14 OLED yang masih ada stok",
+    alternatif: 180000002,
+    alternatif_alasan: "Intel Ultra 7, masih ada stok",
     price: 29074000,
     specs: [
       "Intel Ultra 9 285H",
@@ -1876,7 +1937,7 @@ const PRODUCTS = [
     name: "Acer Aspire Lite 14",
     category: "global",
     tier: "B+",
-    price: 7890000,
+    price: 7992000,
     specs: [
       "AMD Ryzen 3 5400U",
       "Radeon Vega 6",
@@ -1885,6 +1946,7 @@ const PRODUCTS = [
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7690951547634699528",
     shopUrl:  "https://s.shopee.co.id/4qG0m86hfM",
+    pilihUtama: [["Memory", "Silver - 8GB/512GB"], ["Bundle", "Normal"]],
     image:    "./LAPTOP 7 JUTA/Acer14.webp"
   },
 
@@ -1893,7 +1955,7 @@ const PRODUCTS = [
     name: "Acer Aspire Lite 14-36P",
     category: "global",
     tier: "C",
-    price: 7264000,
+    price: 7429000,
     specs: [
       "Intel Celeron N4500",
       "Intel UHD 16Eu",
@@ -1902,6 +1964,7 @@ const PRODUCTS = [
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/3Vkuxkf5GG",
+    pilihUtama: [["Warna", "Lunar Grey - 256"]],
     image:    "./LAPTOP 6 JUTA/al146jt.webp"
   },
 
@@ -2025,7 +2088,7 @@ const PRODUCTS = [
     name: "HP 14 (PILIHAN MIMIN)",
     sold_out: true,
     alternatif: 2026110421,
-    alternatif_alasan: "Prosesor dan iGPU sama (Ultra 5 125H), RAM/SSD sama, lebih murah 670rb",
+    alternatif_alasan: "Prosesor dan iGPU sama (Ultra 5 125H), RAM/SSD sama",
     category: "global",
     tier: "S",
     price: 11798000,
@@ -2100,7 +2163,7 @@ const PRODUCTS = [
   name: "Axioo Hype 5 AMD X6-11 (PILIHAN MIMIN)",
   category: "odm",
   tier: "S",
-  price: 8673000,
+  price: 8581000,
   specs: [
     "AMD Ryzen 5 6600H",
     "Radeon 660M",
@@ -2111,10 +2174,11 @@ const PRODUCTS = [
   shopUrl:  "https://s.shopee.co.id/7KxLjlM6u5",
   toko:     "Agres Authorized Store Cilegon",
   varianUtama: "SSD 256GB",
+  pilihUtama: [["Paket", "Tanpa Paket"], ["Penyimpanan", "16/256GB"]],
   linkLain: [
-    { url: "https://s.shopee.co.id/1Li63x6FTa", harga: 8618000, varian: "SSD 256GB", toko: "Axioo Authorized Store Bogor" },
-    { url: "https://s.shopee.co.id/6VQCDTUNYg", harga: 8738000, varian: "SSD 256GB", toko: "Axioo Slimbook Official Shop" },
-    { url: "https://s.shopee.co.id/1Li63x6FTa", harga: 9539000, varian: "SSD 512GB", toko: "Axioo Authorized Store Bogor" }
+    { url: "https://s.shopee.co.id/1Li63x6FTa", harga: 8912000, toko: "Axioo Authorized Store Bogor", varian: "SSD 256GB", pilih: [["Paket Bundling", "Bundle Normal"]] },
+    { url: "https://s.shopee.co.id/6VQCDTUNYg", harga: 8581000, toko: "Axioo Slimbook Official Shop", varian: "SSD 256GB" },
+    { url: "https://s.shopee.co.id/1Li63x6FTa", harga: 9861000, toko: "Axioo Authorized Store Bogor", varian: "SSD 512GB", pilih: [["Paket Bundling", "+512GB Normal"]] }
   ],
   image:    "./LAPTOP 8 JUTA/axioo8jt.webp"
 },
@@ -2135,6 +2199,7 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/40ho2wEzXV",
     toko:     "Gugel Laptop",
+    pilihUtama: [["Seri/Processor", "G4 / R5-7540U"], ["RAM / SSD", "16GB / 256GB"]],
     image:    "./LAPTOP 9 JUTA/ThinkPad T14 Gen 4 Ryzen 5 9 Juta.webp"
   },
 
@@ -2154,10 +2219,11 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7690951547634699528",
     shopUrl:  "https://s.shopee.co.id/9pdoOODyne",
     toko:     "AMD Official Shop",
+    pilihUtama: [["Paket", "NORMAL"], ["SOFTWARE", "NO OFFICE"]],
     linkLain: [
-      { url: "https://s.shopee.co.id/2BHD3U34mh", harga: 9881000, toko: "Axioo Authorized Store Bogor" },
-      { url: "https://s.shopee.co.id/1gKwSZ4ync", harga: 10020000, toko: "Axioo Slimbook Official Shop" },
-      { url: "https://s.shopee.co.id/5qAVQFWuuc", harga: 10619000, toko: "Axioo Official Store" }
+      { url: "https://s.shopee.co.id/2BHD3U34mh", harga: 10195000, toko: "Axioo Authorized Store Bogor", pilih: [["Paket Bundling", "Bundle Normal"]] },
+      { url: "https://s.shopee.co.id/1gKwSZ4ync", harga: 9825000, toko: "Axioo Slimbook Official Shop", pilih: [["BUNDLING", "NORMAL"]] },
+      { url: "https://s.shopee.co.id/5qAVQFWuuc", harga: 10666000, toko: "Axioo Official Store" }
     ],
     image:    "./LAPTOP 9 JUTA/axioohype7.webp"
   },
@@ -2179,6 +2245,7 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/7Afziw541E",
     toko:     "LockStore",
+    pilihUtama: [["Type", "5430 i5 Gen 12"], ["RAM&SSD", "16 GB SSD 256 GB"]],
     image:    "./LAPTOP 5 JUTA/dell5430.webp"
   },
 
@@ -2215,6 +2282,7 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7690951547634699528",
     shopUrl:  "https://s.shopee.co.id/5q8XsW3reZ",
     toko:     "Gugel Laptop",
+    pilihUtama: [["Konfigurasi", "G3 / R7 PRO 6850U"], ["RAM / SSD", "16GB / 256GB"]],
     image:    "./LAPTOP 8 JUTA/ThinkPad T14 G3 AMD.webp"
   },
   // Tier S: iGPU Radeon 660M dan prosesor 6 core generasi Zen 3+. Varian SSD 256GB di LockStore 1,19jt lebih murah dari varian 512GB di Gugel Laptop
@@ -2233,19 +2301,20 @@ const PRODUCTS = [
   videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7690951547634699528",
   shopUrl:  "https://s.shopee.co.id/5VWsmgWCuf",
   toko: "LockStore",
+  pilihUtama: [["Ram&Ssd", "16GB ssd 256gb"]],
   linkLain: [
-    { url: "https://s.shopee.co.id/BUB7rYvvq", harga: 9175000, varian: "SSD 512GB", toko: "Gugel Laptop" }
+    { url: "https://s.shopee.co.id/BUB7rYvvq", harga: 9460000, toko: "Gugel Laptop", pilih: [["Seri/Processor", "G3 / R5-6650U"], ["RAM / SSD", "16GB / 256GB"]] }
   ],
   image:    "./LAPTOP 8 JUTA/ThinkPad T14 G3 AMD.webp"
 },
 
-  // Tier B+: 7,7 juta, Latitude 7330 i7 RAM 32GB (i7-1265U) cuma 7 juta
+  // Tier B: Harga naik dari 7,7 ke 8,7 juta. T14 Gen 3 Ryzen 5 (8jt, S) lebih murah dan iGPU nya lebih kencang
 {
   id: 2234231,
   name: "Dell Latitude 5430 i7",
   category: "bekas",
-  tier: "B+",
-  price: 7703000,
+  tier: "B",
+  price: 8700000,
   specs: [
     "Intel Core i7-1255U",
     "Intel Iris Xe Graphics 96EU",
@@ -2255,6 +2324,7 @@ const PRODUCTS = [
   videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7690951547634699528",
   shopUrl:  "https://s.shopee.co.id/70MZWd5hMD",
   toko:     "LockStore",
+  pilihUtama: [["Type", "5430 i7 Gen 12"], ["RAM&SSD", "32 GB SSD 256 GB"]],
   image:    "./LAPTOP 6 JUTA/dell6jt.webp"
 },
 
@@ -2267,8 +2337,8 @@ const PRODUCTS = [
     id: 2026110421,
     name: "Polytron Luxia Pro Ultra 5",
     category: "odm",
-    tier: "B+",
-    price: 7703000,
+    tier: "S",
+    price: 10858000,
     specs: [
       "Intel Core Ultra 5 125H",
       "Intel Arc",
@@ -2276,7 +2346,7 @@ const PRODUCTS = [
       "SSD 512GB"
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
-    shopUrl:  "https://s.shopee.co.id/70MZWd5hMD",
+    shopUrl:  "https://s.shopee.co.id/5VXrUHL4RE",
     image:    "./LAPTOP 10 JUTA/Polytron Luxia Pro Ultra 5 10 Juta.webp"
   },
 
@@ -2284,6 +2354,9 @@ const PRODUCTS = [
   {
     id: 2026110422,
     name: "Axioo Hype 7 AMD X8-21",
+    sold_out: true,
+    alternatif: 3878074,
+    alternatif_alasan: "iGPU sama persis, lebih murah",
     category: "odm",
     tier: "S",
     price: 10790000,
@@ -2299,13 +2372,13 @@ const PRODUCTS = [
   },
 
 
-  // Tier A+: Layar 2K OLED dan baterai awet banget. Tapi chipnya ARM (Snapdragon), jadi sebagian aplikasi teknik dan game gak bisa jalan
+  // Tier B+: Harga naik dari 12,8 ke 15,2 juta. Nambah sekitar 1,1 juta udah dapet Expertbook P5405CSA (16,35jt, S) yang bukan ARM, jadi semua aplikasi jalan
   {
     id: 2026110424,
     name: "Asus Vivobook S14 S3407QA OLED",
     category: "global",
-    tier: "A+",
-    price: 12783000,
+    tier: "B+",
+    price: 15196000,
     specs: [
       "Snapdragon X X1-26-100",
       "Qualcomm Adreno",
@@ -2314,6 +2387,7 @@ const PRODUCTS = [
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/qknYc2jUi",
+    pilihUtama: [["Warna", "SILVER-OLED-512GB"], ["Paket", "TANPA ANTIGORES"]],
     image:    "./LAPTOP 12 JUTA/Asus Vivobook S14 S3407QA OLED 12 Juta.webp"
   },
 
@@ -2344,13 +2418,13 @@ const PRODUCTS = [
   },
 
 
-  // Tier A+: Prosesor 12 core dan bodi premium X1 Carbon, tapi RAM onboard semua dan gak ada port LAN. ThinkPad T14s Gen 3 Ryzen 7 (9,65jt, S) 1,14jt lebih murah dengan iGPU Radeon 680M yang lebih kencang
+  // Tier B+: Harga naik dari 10,8 ke 12,6 juta. T14s Gen 3 Ryzen 7 (9,65jt, S) 2,9 juta lebih murah dengan iGPU Radeon 680M yang lebih kencang
   {
     id: 2026110415,
     name: "ThinkPad X1 Carbon Gen 10",
     category: "bekas",
-    tier: "A+",
-    price: 10790000,
+    tier: "B+",
+    price: 12570000,
     specs: [
       "Intel Core i7-1260P",
       "Intel Iris Xe",
@@ -2360,6 +2434,7 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/8KqoKgx1kI",
     toko:     "Gugel Laptop",
+    pilihUtama: [["Seri/Processor", "i7-12th"], ["RAM / SSD", "16GB / 512GB"]],
     image:    "./LAPTOP 10 JUTA/ThinkPad X1 Carbon Gen 10 10 Juta.webp"
   },
 
@@ -2379,8 +2454,9 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/9zz2K0bh8G",
     toko:     "GudangLaptopBTM",
+    pilihUtama: [["Varian", "RAM 16/512 GB SSD"]],
     linkLain: [
-      { url: "https://s.shopee.co.id/9KkUIr7MtE", harga: 10686000, toko: "GudangLaptopBTM JKT" }
+      { url: "https://s.shopee.co.id/9KkUIr7MtE", harga: 10686000, toko: "GudangLaptopBTM JKT", pilih: [["VARIAN SPEC", "RAM 16/512 GB SSD"]] }
     ],
     image:    "./LAPTOP 10 JUTA/ThinkPad P15v Gen 3 10 Juta.webp"
   },
@@ -2401,8 +2477,9 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/AKbsibf1VY",
     toko:     "GudangLaptopBTM",
+    pilihUtama: [["Varian", "Ram 16/512 GB SSD"]],
     linkLain: [
-      { url: "https://s.shopee.co.id/2VuAAIka71", harga: 12491000, toko: "GudangLaptopBTM JKT" }
+      { url: "https://s.shopee.co.id/2VuAAIka71", harga: 12491000, toko: "GudangLaptopBTM JKT", pilih: [["VARIAN", "RAM 16/512 GB"]] }
     ],
     image:    "./LAPTOP 11 JUTA/HP Zbook Fury G8 11 Juta.webp"
   },
@@ -2486,8 +2563,8 @@ const PRODUCTS = [
   category: "global",
   tier: "S",
     sold_out: true,
-    alternatif: 2026102008,
-    alternatif_alasan: "Nitro V15 RTX 4050 yang masih ada stok",
+    alternatif: 170000001,
+    alternatif_alasan: "RTX 4050 6GB, masih ada stok",
   price: 16806000,
   specs: [
     "Intel Core 5-210H",
@@ -2506,7 +2583,7 @@ const PRODUCTS = [
   name: "Asus TUF A16 FA607NUG (PILIHAN MIMIN)",
   category: "global",
   tier: "S",
-  price: 19152000,
+  price: 19349000,
   specs: [
     "AMD Ryzen 7 7445HS",
     "Nvidia RTX 4050 6GB",
@@ -2515,6 +2592,7 @@ const PRODUCTS = [
   ],
   videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7684241462149598471",
   shopUrl: "https://s.shopee.co.id/7VHCl94v8W",
+  pilihUtama: [["PAKET", "UNIT ONLY"]],
   image: "./LAPTOP 17 JUTA/asustuf.webp"
 },
 
@@ -2523,7 +2601,7 @@ const PRODUCTS = [
   name: "Asus Expertbook P5405CSA (PILIHAN MIMIN)",
   category: "global",
   tier: "S",
-  price: 16330000,
+  price: 16350000,
   specs: [
     "Intel Ultra 5 226V",
     "Intel Arc 130V",
@@ -2532,6 +2610,7 @@ const PRODUCTS = [
   ],
   videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7684241462149598471",
   shopUrl: "https://s.shopee.co.id/3qN0eGbj0Q",
+  pilihUtama: [["VARIAN", "NORMAL"]],
   image: "./LAPTOP 17 JUTA/asus17jt.webp"
 },
 
@@ -2541,8 +2620,8 @@ const PRODUCTS = [
   category: "global",
   tier: "S",
   sold_out: true,
-  alternatif: 2026102008,
-  alternatif_alasan: "Nitro V15 RTX 4050 yang masih ada stok",
+  alternatif: 170000001,
+  alternatif_alasan: "RTX 4050 6GB, masih ada stok",
   price: 18619000,
   specs: [
     "Intel Core 5-210H",
@@ -2560,7 +2639,7 @@ const PRODUCTS = [
   name: "Asus Expertbook P5406CCA (PILIHAN MIMIN)",
   category: "global",
   tier: "S",
-  price: 18486000,
+  price: 18297000,
   specs: [
     "Intel Ultra 7 255H",
     "Intel Arc 140T",
@@ -2569,6 +2648,7 @@ const PRODUCTS = [
   ],
   videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7684241462149598471",
   shopUrl: "https://s.shopee.co.id/5fofIe0VPk",
+  pilihUtama: [["VARIAN", "NORMAL"]],
   image: "./LAPTOP 18 JUTA/asus18jt.webp"
 },
 
@@ -2577,7 +2657,7 @@ const PRODUCTS = [
   name: "Acer Nitro V15 52-777R (PILIHAN MIMIN)",
   category: "global",
   tier: "S",
-  price: 19999000,
+  price: 20163000,
   specs: [
     "Intel Core 7-240H",
     "Nvidia RTX 5050 8GB",
@@ -2586,6 +2666,7 @@ const PRODUCTS = [
   ],
   videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7684241462149598471",
   shopUrl: "https://s.shopee.co.id/qkIp9EUHq",
+  pilihUtama: [["Bundling", "Unit Only"]],
   image: "./LAPTOP 19 JUTA/acer19jt.webp"
 },
 
@@ -2595,8 +2676,8 @@ const PRODUCTS = [
   category: "global",
   tier: "S",
   sold_out: true,
-  alternatif: 2026102101,
-  alternatif_alasan: "Harga hampir sama, layar OLED",
+  alternatif: 180000002,
+  alternatif_alasan: "Intel Ultra 7, masih ada stok",
   price: 19300000,
   specs: [
     "Intel Ultra 7 258V",
@@ -2674,7 +2755,7 @@ const PRODUCTS = [
     name: "Apple Macbook Neo (PILIHAN MIMIN)",
     category: "global",
     tier: "A+",
-    price: 13552000,
+    price: 13548000,
     specs: [
       "Apple A18 Pro",
       "GPU Apple A18 Pro",
@@ -2683,6 +2764,7 @@ const PRODUCTS = [
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7683519139616394513",
     shopUrl:  "https://s.shopee.co.id/7fXRngXlhb",
+    pilihUtama: [["Variasi", "Silver - 8GB/512GB"], ["Bundle", "Non Bundle"]],
     image:    "./LAPTOP 10 JUTA/Apple Macbook Neo.webp"
   },
 
@@ -2709,7 +2791,7 @@ const PRODUCTS = [
     name: "Asus Expertbook P3 G1 (PILIHAN MIMIN)",
     category: "global",
     tier: "S",
-    price: 16530000,
+    price: 16540000,
     specs: [
       "Intel Ultra 7 255H",
       "Intel Arc 140T",
@@ -2718,6 +2800,7 @@ const PRODUCTS = [
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7683519139616394513",
     shopUrl:  "https://s.shopee.co.id/3LQhROnEMZ",
+    pilihUtama: [["PAKET", "NON PAKET"], ["Konfigurasi", "16/512 W11"]],
     image:    "./LAPTOP 14 JUTA/asusp3.webp"
   },
 
@@ -2822,8 +2905,9 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7653819332434070802",
     shopUrl:  "https://s.shopee.co.id/4LH6HHflF4",
     toko:     "M6 Store",
+    pilihUtama: [["SERI&PROCESSOR", "7290 I5-7TH"], ["RAM&SSD", "16GB+256GB"]],
     linkLain: [
-      { url: "https://s.shopee.co.id/40iI7q3F53", harga: 3606000, toko: "GudangLaptopBTM JKT" }
+      { url: "https://s.shopee.co.id/40iI7q3F53", harga: 3891000, toko: "GudangLaptopBTM JKT", pilih: [["Konfigurasi", "RAM 16/256 GB SSD"]] }
     ],
     image:    "./LAPTOP 2 JUTA/Dell.webp"
   },
@@ -2832,7 +2916,7 @@ const PRODUCTS = [
     name: "Dell Latitude 5400",
     category: "bekas",
     tier: "A+",
-    price: 4233000,
+    price: 3760000,
     specs: [
       "Intel Core i5-8265U",
       "Intel UHD Graphics 620",
@@ -2840,12 +2924,11 @@ const PRODUCTS = [
       "SSD 256GB"
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7690951547634699528",
-    shopUrl:  "https://s.shopee.co.id/9fIsAZatzM",
-    toko:     "Lion Mitech",
+    shopUrl:  "https://s.shopee.co.id/9KkUIrpISq",
+    toko:     "WDComputer.id",
+    pilihUtama: [["Spesifikasi", "16 GB I 256 GB"]],
     linkLain: [
-      { url: "https://s.shopee.co.id/9KkUIrpISq", harga: 3760000, toko: "WDComputer.id" },
-      { url: "https://s.shopee.co.id/9V3uVAof7t", harga: 4471000, toko: "Letopgars" },
-      { url: "https://s.shopee.co.id/9fNKhTo1mw", harga: 4185000, toko: "AJ Komputer", varian: "RAM 8GB SSD 240GB", bawah: true }
+      { url: "https://s.shopee.co.id/9V3uVAof7t", harga: 4471000, toko: "Letopgars", pilih: [["VARIASI", "DELL 5400 i5 8TH"], ["KAPASITAS", "16GB/256GB"]] }
     ],
     image:    "./LAPTOP 3 JUTA/dell 5400.webp"
   },
@@ -2854,7 +2937,7 @@ const PRODUCTS = [
     name: "ThinkPad X390",
     category: "bekas",
     tier: "A+",
-    price: 4185000,
+    price: 3900000,
     specs: [
       "Intel Core i5-8265U",
       "Intel UHD Graphics 620",
@@ -2862,11 +2945,9 @@ const PRODUCTS = [
       "SSD 256GB"
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7656357978982894866",
-    shopUrl:  "https://s.shopee.co.id/4AxvbMQSix",
-    toko:     "Lion Mitech",
-    linkLain: [
-      { url: "https://s.shopee.co.id/4LL8WS1yP9", harga: 3900000, toko: "M6 Store" }
-    ],
+    shopUrl:  "https://s.shopee.co.id/4LL8WS1yP9",
+    toko:     "M6 Store",
+    pilihUtama: [["SERI&PROCESSOR", "X390 Ci5-8TH"], ["RAM&SSD", "16B+256GB"]],
     image:    "./LAPTOP 3 JUTA/thinkpad x.webp"
   },
   {
@@ -2884,10 +2965,11 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7646777812036160786?is_from_webapp=1&sender_device=pc",
     shopUrl:  "https://s.shopee.co.id/4VeYil1L4A",
     toko:     "M6 Store",
+    pilihUtama: [["SERI&PROCESSOR", "T480s Ci5-8TH"], ["RAM & SSD", "16GB+256GB"]],
     linkLain: [
-      { url: "https://s.shopee.co.id/6AnSX2o9YS", harga: 4755000, toko: "Gugel Laptop" },
-      { url: "https://s.shopee.co.id/60U2KjomtR", harga: 4865000, toko: "Glory Computer" },
-      { url: "https://s.shopee.co.id/6VQIvemssY", harga: 4613000, toko: "LockStore" }
+      { url: "https://s.shopee.co.id/6AnSX2o9YS", harga: 4755000, toko: "Gugel Laptop", pilih: [["Seri/ Procesor", "T480s i5-8th"], ["RAM / SSD", "16GB / 256GB"]] },
+      { url: "https://s.shopee.co.id/60U2KjomtR", harga: 4865000, toko: "Glory Computer", pilih: [["Konfigurasi", "i5 Gen 8"], ["Ram & SSD", "16GB / 256GB"]] },
+      { url: "https://s.shopee.co.id/6VQIvemssY", harga: 4613000, toko: "LockStore", pilih: [["Type", "T480s i5 Gen 8"], ["KAPASITAS", "16GB SSD 256GB"]] }
     ],
     image:    "./LAPTOP 3 JUTA/ThinkPad T480s.webp"
   },
@@ -2906,8 +2988,9 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7673058681805720852",
     shopUrl:  "https://s.shopee.co.id/80C5tj9wDD",
     toko:     "Planet Laptop PSI",
+    pilihUtama: [["LENOVO T495", "T495 AMD R.5 16/256"]],
     linkLain: [
-      { url: "https://s.shopee.co.id/4B1iKM61C4", harga: 4565000, toko: "M6 Store" }
+      { url: "https://s.shopee.co.id/4B1iKM61C4", harga: 4565000, toko: "M6 Store", pilih: [["SERI&PROCESSOR", "T495 R5/3500U"], ["RAM&SSD", "16GB+256GB"]] }
     ],
     image:    "./LAPTOP 3 JUTA/ThinkPad T495.webp"
   },
@@ -2927,8 +3010,9 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7646777812036160786?is_from_webapp=1&sender_device=pc",
     shopUrl:  "https://s.shopee.co.id/AUwRh3fJQa",
     toko:     "M6 Store",
+    pilihUtama: [["Processor", "7400 i5-8TH"], ["Ram & SSD", "16GB/256GB"]],
     linkLain: [
-      { url: "https://s.shopee.co.id/AKd1UkfwlZ", harga: 4750000, toko: "Electro Com", varian: "Touchscreen" }
+      { url: "https://s.shopee.co.id/AKd1UkfwlZ", harga: 4750000, toko: "Electro Com", varian: "Touchscreen", pilih: [["Tipe", "7400 i5 Gen8 TS"], ["Kapasitas", "RAM 16GB SSD 256GB"]] }
     ],
     image:    "./LAPTOP 3 JUTA/Dell Latitude 7400.webp"
   },
@@ -2948,10 +3032,11 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7647551966968646919?is_from_webapp=1&sender_device=pc",
     shopUrl:  "https://s.shopee.co.id/30qQlGqGWv",
     toko:     "WDComputer.id",
+    pilihUtama: [["Spesifikasi", "16 GB I 256 GB"]],
     linkLain: [
-      { url: "https://s.shopee.co.id/4fyekKjv9D", harga: 4936000, toko: "Electro Com" },
-      { url: "https://s.shopee.co.id/3B9qxZpdBw", harga: 4657000, toko: "Letopgars" },
-      { url: "https://s.shopee.co.id/2qX0Yxqtru", harga: 4865000, toko: "Glory Computer" }
+      { url: "https://s.shopee.co.id/4fyekKjv9D", harga: 4936000, toko: "Electro Com", pilih: [["Tipe Layar", "7410 i5 Gen10"], ["Kapasitas", "RAM 16GB SSD 256GB"]] },
+      { url: "https://s.shopee.co.id/3B9qxZpdBw", harga: 4657000, toko: "Letopgars", pilih: [["TYPE", "7410 i5 10th"], ["KAPASITAS", "16/256"]] },
+      { url: "https://s.shopee.co.id/2qX0Yxqtru", harga: 4865000, toko: "Glory Computer", pilih: [["Processor", "i5 Gen 10"], ["Ram & SSD", "16GB / 256GB"]] }
     ],
     image:    "./LAPTOP 4 JUTA/Dell Latitude 7410.webp"
   },
@@ -2962,7 +3047,7 @@ const PRODUCTS = [
     name: "ThinkPad T14 Gen 2 (INTEL)",
     category: "bekas",
     tier: "A+",
-    price: 5800000,
+    price: 5990000,
     specs: [
       "Intel Core i5-1135G7",
       "Intel Iris Xe",
@@ -2972,8 +3057,9 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7647900471994125576?is_from_webapp=1&sender_device=pc",
     shopUrl:  "https://s.shopee.co.id/60QFanNvAP",
     toko:     "Gugel Laptop",
+    pilihUtama: [["Seri/Processor", "T14-G2/ i5-11th"], ["RAM / SSD", "16GB / 256GB"]],
     linkLain: [
-      { url: "https://s.shopee.co.id/20xDk5GFCG", harga: 5587000, toko: "MBM Tech Store" }
+      { url: "https://s.shopee.co.id/20xDk5GFCG", harga: 5587000, toko: "MBM Tech Store", pilih: [["RAM & SSD", "16GB/256GB SSD"]] }
     ],
     image:    "./LAPTOP 5 JUTA/ThinkPad T14 G2.webp"
   },
@@ -2982,7 +3068,7 @@ const PRODUCTS = [
     name: "Advan 2 in 1 Go Touchscreen",
     category: "odm",
     tier: "B",
-    price: 6028000,
+    price: 6032000,
     specs: [
       "AMD Ryzen 3 3200U",
       "Radeon Vega 3",
@@ -2991,6 +3077,7 @@ const PRODUCTS = [
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7647900471994125576?is_from_webapp=1&sender_device=pc",
     shopUrl:  "https://s.shopee.co.id/4LGwJSZjMn",
+    pilihUtama: [["Konfigurasi", "8GB/256GB"], ["Tambahan", "360 Go Win 11"]],
     image:    "./LAPTOP 5 JUTA/Advan 360.webp"
   },
 
@@ -3009,8 +3096,9 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7689440374204501255",
     shopUrl:  "https://s.shopee.co.id/9ANHSEyLIM",
     toko:     "Gugel Laptop",
+    pilihUtama: [["Seri/Processor", "T14 G1/ R7-4750U"], ["RAM / SSD", "16GB / 256GB"]],
     linkLain: [
-      { url: "https://s.shopee.co.id/1gKNLTHVsA", harga: 5800000, varian: "T14s (RAM Gak Bisa Ditambah)", toko: "M6 Store", bawah: true }
+      { url: "https://s.shopee.co.id/1gKNLTHVsA", harga: 5705000, toko: "M6 Store", pilih: [["SERI&PROCESSOR", "T14 G1 R7/4750U"], ["RAM&SSD", "16GB+256GB"]] }
     ],
     image:    "./LAPTOP 5 JUTA/thinkpadr7.webp"
   },
@@ -3029,6 +3117,7 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7656357978982894866",
     shopUrl:  "https://s.shopee.co.id/6L3euSMF4y",
     toko:     "Gugel Laptop",
+    pilihUtama: [["Seri/Processor", "L14 G2/ R7-5850U"], ["RAM / SSD", "16GB / 256GB"]],
     linkLain: [
       { url: "https://s.shopee.co.id/5LELXWhISm", harga: 7275000, toko: "LockStore" }
     ],
@@ -3074,7 +3163,7 @@ const PRODUCTS = [
     name: "Axioo Hype 1 (WAJIB NONTON VIDEO)",
     category: "odm",
     tier: "C",
-    price: 4375000,
+    price: 4850000,
     specs: [
       "Intel Celeron N4020",
       "Intel UHD Graphics 600",
@@ -3083,6 +3172,7 @@ const PRODUCTS = [
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7667920615688523015",
     shopUrl:  "https://s.shopee.co.id/7VHrvb9amm",
+    pilihUtama: [["Color", "4GB WIN"], ["PAKET", "TANPA ANTIGORES"]],
     image:    "./LAPTOP 3 JUTA/Axioo Hype 1.webp"
   },
       {
@@ -3100,6 +3190,7 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7667920615688523015",
     shopUrl:  "https://s.shopee.co.id/9ANSf5XKTG",
     toko:     "Electro Com",
+    pilihUtama: [["Tipe", "Zbook G5 i7 Gen8"], ["Kapasitas", "RAM 16/256 SSD"]],
     image:    "./LAPTOP 5 JUTA/zbook.webp"
   },
 
@@ -3120,6 +3211,7 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7648254926623182098?is_from_webapp=1&sender_device=pc",
     shopUrl:  "https://s.shopee.co.id/8fUnVhCYKl",
     toko:     "Jakarta Laptop",
+    pilihUtama: [["RAM", "835 RAM 32GB R7-5850"], ["KAPASITAS", "SSD 256GB"]],
     image:    "./LAPTOP 6 JUTA/HP Elitebook 835 G8.webp"
   },
   // Tier B+: 9,2 juta sama mahalnya dengan P1 Gen 2 (i7-9850H + T2000, SSD 512GB) yang GPU-nya lebih kuat
@@ -3139,8 +3231,9 @@ const PRODUCTS = [
     shopUrl:  "https://s.shopee.co.id/5AuvLEQcFS",
     toko:     "GudangLaptopBTM",
     varianUtama: "SSD 512GB",
+    pilihUtama: [["VARIAN", "RAM 16/512 GB SSD"]],
     linkLain: [
-      { url: "https://s.shopee.co.id/2Lajy1JwOV", harga: 9175000, toko: "LockStore" }
+      { url: "https://s.shopee.co.id/2Lajy1JwOV", harga: 9175000, toko: "LockStore", pilih: [["RAM DAN SSD", "16GB- 256GB"]] }
     ],
     image:    "./LAPTOP 6 JUTA/ThinkPad T15 G2.webp"
   },
@@ -3149,7 +3242,7 @@ const PRODUCTS = [
     name: "Advan Workplus Heritage",
     category: "odm",
     tier: "A+",
-    price: 8130000,
+    price: 8225000,
     specs: [
       "AMD Ryzen 5 7535HS",
       "Radeon 660M",
@@ -3158,6 +3251,7 @@ const PRODUCTS = [
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7648607001504730386?is_from_webapp=1&sender_device=pc",
     shopUrl:  "https://s.shopee.co.id/W4Dl99kBh",
+    pilihUtama: [["SSD", "SSD256GB"], ["RAM&ANTIGORES", "RAM8GB"]],
     image:    "./LAPTOP 7 JUTA/Advan Workplus Heritage.webp"
   },
   {
@@ -3165,7 +3259,7 @@ const PRODUCTS = [
     name: "Infinix Xbook B14",
     category: "odm",
     tier: "A",
-    price: 8690000,
+    price: 8695000,
     specs: [
       "AMD Ryzen 5 7535HS",
       "Radeon 660M",
@@ -3174,6 +3268,7 @@ const PRODUCTS = [
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7648607001504730386?is_from_webapp=1&sender_device=pc",
     shopUrl:  "https://s.shopee.co.id/7fXOIQsUM6",
+    pilihUtama: [["Konfigurasi", "Ryzen 5 8GB-Silver"]],
     image:    "./LAPTOP 7 JUTA/Infinix Xbook B14.webp"
   },
   {
@@ -3197,6 +3292,9 @@ const PRODUCTS = [
   {
     id: 26,
     name: "Advan Workmate Ultra",
+    sold_out: true,
+    alternatif: 623523523532,
+    alternatif_alasan: "RAM 16GB, harga beda tipis",
     category: "odm",
     tier: "A",
     price: 7902000,
@@ -3224,6 +3322,7 @@ const PRODUCTS = [
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7648607001504730386?is_from_webapp=1&sender_device=pc",
     shopUrl:  "https://s.shopee.co.id/3qKfjkUIbu",
+    pilihUtama: [["Konfigurasi", "8GB/512GB SILVER"], ["Paket", "NORMAL"]],
     image:    "./LAPTOP 7 JUTA/Asus Vivobook 14.webp"
   },
   {
@@ -3257,6 +3356,7 @@ const PRODUCTS = [
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7648994950436228359?is_from_webapp=1&sender_device=pc",
     shopUrl:  "https://s.shopee.co.id/LknbWZiWC",
+    pilihUtama: [["Variasi", "Standard"]],
     image:    "./LAPTOP 8 JUTA/Asus Expertbook.webp"
   },
   // 15 des saya ubah ini tier a+ karena mirip sama advan workplus ai Tier A: Restok 14 Des. Core Ultra 5 125H kencang dan RAM DDR5 SODIMM bisa ditambah, tapi baru 8GB/256GB. Axioo Hype 7 AMD X8-1 (9,88jt, S) cuma beda dikit udah dapet 16GB/512GB dan prosesor lebih kencang
@@ -3265,7 +3365,7 @@ const PRODUCTS = [
     name: "Axioo Hype Ai 5",
     category: "odm",
     tier: "A+",
-    price: 9503000,
+    price: 9240000,
     specs: [
       "Intel Ultra 5 125H",
       "Intel Arc",
@@ -3275,6 +3375,7 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7648994950436228359?is_from_webapp=1&sender_device=pc",
     shopUrl:  "https://s.shopee.co.id/5LEEpKYovV",
     toko:     "Axioo Authorized Store Bogor",
+    pilihUtama: [["Paket Bundle", "Bundle Normal"], ["0S", "Dos"]],
     image:    "./LAPTOP 8 JUTA/Axioo Hype Ai 5.webp"
   },
   {
@@ -3330,6 +3431,7 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7680825353316633874",
     shopUrl:  "https://s.shopee.co.id/2qUDjaXQBj",
     toko:     "Gugel Laptop",
+    pilihUtama: [["RAM / SSD", "16GB / 256GB"]],
     image:    "./LAPTOP 9 JUTA/ThinkPad P71.webp"
   },
 
@@ -3338,7 +3440,7 @@ const PRODUCTS = [
     name: "Advan Workplus Ai",
     category: "odm",
     tier: "A+",
-    price: 9839000,
+    price: 9554000,
     specs: [
       "AMD Ryzen 7 255",
       "Radeon 780M",
@@ -3347,6 +3449,7 @@ const PRODUCTS = [
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7678246023713656072",
     shopUrl:  "https://s.shopee.co.id/2VrDegH68c",
+    pilihUtama: [["GARANSI", "GARANSI DEFAULT"], ["BUNDILING", "UNIT ONLY"]],
     image:    "./LAPTOP 9 JUTA/Advan Workplus Ai.webp"
   },
   {
@@ -3402,9 +3505,7 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7680825353316633874",
     shopUrl:  "https://s.shopee.co.id/8fS0gSl2Sn",
     toko:     "Gugel Laptop",
-    linkLain: [
-      { url: "https://s.shopee.co.id/9pgktmnORz", harga: 8985000, toko: "Electro Com" }
-    ],
+    pilihUtama: [["Seri/Processor", "i7-9850H"], ["RAM / SSD", "16GB / 512GB"]],
     image:    "./LAPTOP 10 JUTA/ThinkPad P1 G2.webp"
   },
   {
@@ -3526,6 +3627,7 @@ const PRODUCTS = [
     videoUrl: "https://www.tiktok.com/@pantautech.id/photo/7680825353316633874",
     shopUrl:  "https://s.shopee.co.id/50bV8vRFaR",
     toko:     "GudangLaptopBTM",
+    pilihUtama: [["VARIAN", "RAM 16/1 TB"]],
     image:    "./LAPTOP 5 JUTA/ThinkPad P52.webp"
   },
 

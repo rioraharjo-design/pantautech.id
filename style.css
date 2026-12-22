@@ -1626,3 +1626,12 @@ body.guide-open .products-section { display: none; }
 }
 /* Label Gaming/Workstation naik sedikit kalau ada pita */
 .card-img-wrap:has(.pita-laris) .badge-use-row { bottom: 38px; }
+/* ── Jendela "Pilih varian ini di Shopee" ─────────────────── */
+.pv-overlay { z-index: 600; }
+.pv-box { max-width: 420px; }
+.pv-toko { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 14px; color: var(--muted); }
+.pv-toko img { width: 24px; height: 24px; border-radius: 50%; }
+.pv-baris { margin-bottom: 14px; }
+.pv-judul { font-size: 14px; color: var(--text); margin-bottom: 7px; }
+.pv-chip { display: inline-block; border: 1px solid #ee4d2d; color: #ff7350; background: rgba(238, 77, 45, .08); border-radius: 4px; padding: 8px 13px; font-size: 15px; font-weight: 500; line-height: 1.25; overflow-wrap: anywhere; }
+.pv-lanjut { display: flex; width: 100%; margin-top: 20px; padding: 14px; font-size: 15px; }
