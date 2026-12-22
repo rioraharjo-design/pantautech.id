@@ -379,7 +379,7 @@ function halamanLaptop(p) {
             ${video}
             ${tombolShopee(p, "Beli di Shopee")}
         </div>
-        <p class="stock-check dt-cek">${TGL_STOK ? `<span class="stock-dot" aria-hidden="true"></span>Stok terakhir dicek: ${esc(TGL_STOK)}` : ""}</p>`}
+        <p class="stock-check dt-cek">${TGL_STOK ? `Stok terakhir dicek: ${esc(TGL_STOK)}` : ""}</p>`}
       </div>
     </article>
     ${alt ? `<section class="seo-blok">
@@ -436,14 +436,14 @@ function halamanBudget(r, isiLaptop) {
         <span class="hero-band"><span>Terbaik ${BULAN_INI}</span></span>
       </h1>
       <p class="hero-sub">${jumlah}, urut dari tier paling tinggi</p>
-      ${TGL_STOK ? `<p class="stock-check"><span class="stock-dot" aria-hidden="true"></span>Stok terakhir dicek: ${esc(TGL_STOK)}</p>` : ""}
+      ${TGL_STOK ? `<p class="stock-check">Stok terakhir dicek: ${esc(TGL_STOK)}</p>` : ""}
     </section>`;
   const isi = `
     <div class="filter-section" role="group" aria-label="Filter laptop">
       <div class="category-tabs">
         <button class="tab active" type="button" data-cat="semua">Semua</button>
-        <button class="tab" type="button" data-cat="baru"><i class="dot dot-baru"></i>Baru</button>
-        <button class="tab" type="button" data-cat="bekas"><i class="dot dot-bekas"></i>Bekas</button>
+        <button class="tab" type="button" data-cat="baru">Baru</button>
+        <button class="tab" type="button" data-cat="bekas">Bekas</button>
         <button class="tab tab-habis" type="button" data-cat="habis">Habis</button>
       </div>
       <div class="search-wrap">

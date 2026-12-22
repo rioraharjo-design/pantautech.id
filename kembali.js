@@ -2,7 +2,7 @@
 // kembali.js – tombol kembali di HP nutup jendela dulu, bukan keluar dari web
 // Berlaku otomatis buat SEMUA jendela: .cmp-overlay (bandingin, info toko,
 // pilih varian, detail, alternatif), .modal-overlay (catatan toko), dan
-// "Mau lihat yang mana?" di katalog. Jendela baru gak perlu kode tambahan
+// "Budget kamu berapa?" di katalog. Jendela baru gak perlu kode tambahan
 // asal pakai class itu, dibuka dengan class "open", dan ketutup kalau
 // area gelap di belakangnya diklik.
 // ============================================================
@@ -14,7 +14,7 @@
 
   function terbuka() {
     var ada = Array.prototype.slice.call(document.querySelectorAll(".cmp-overlay.open, .modal-overlay.open"));
-    if (document.body.classList.contains("guide-open") && document.getElementById("guide")) ada.unshift(document.body);
+    if (document.body.classList.contains("guide-budget")) ada.unshift(document.body);
     urutan = urutan.filter(function (x) { return ada.indexOf(x) > -1; });
     ada.forEach(function (x) { if (urutan.indexOf(x) < 0) urutan.push(x); });
     return urutan.length;
@@ -35,7 +35,7 @@
   function tutupTeratas() {
     var x = urutan[urutan.length - 1];
     if (!x) return;
-    if (x === document.body) { if (typeof closeGuide === "function") closeGuide(false); }
+    if (x === document.body) { if (typeof mundurGuide === "function") mundurGuide(); }
     else x.click();
   }
 

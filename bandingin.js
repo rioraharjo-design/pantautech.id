@@ -151,6 +151,7 @@ function ingatkanPenuh() {
 }
 
 function updateBar() {
+  document.body.classList.toggle("bd-aktif", pilih.length > 0);   // panel "Bingung pilih?" ngalah dulu
   if (!pilih.length) { bar.hidden = true; return; }
   bar.hidden = false;
   bar.classList.toggle("satu", pilih.length === 1);

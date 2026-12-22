@@ -711,17 +711,26 @@ function buildGuidePrices() {
 function showStep(n) {
   guideStep1.hidden = n !== 1;
   guideStep2.hidden = n !== 2;
+  // Penanda buat kembali.js: cuma pilihan budget yang dihitung jendela, panel kecilnya engga
+  document.body.classList.toggle("guide-budget", n === 2);
+}
+
+// Mundur dari pilihan budget: balik ke panel kecil, atau tutup kalau dibuka dari "Bantu pilihin"
+let guideDariKatalog = false;
+function mundurGuide() {
+  if (guideDariKatalog) closeGuide(false);
+  else showStep(1);
 }
 
 // Tombol "Bantu pilihin" di katalog langsung ke langkah pilih budget
 function openGuide() {
-  showStep(2);
+  guideDariKatalog = !document.body.classList.contains("guide-open");
   document.body.classList.add("guide-open");
-  guide.scrollIntoView({ behavior: "smooth", block: "start" });
+  showStep(2);
 }
 
 function closeGuide(scrollToProducts) {
-  document.body.classList.remove("guide-open");
+  document.body.classList.remove("guide-open", "guide-budget");
   try { sessionStorage.setItem(GUIDE_KEY, "1"); } catch (e) {}
   if (scrollToProducts) {
     const target = document.querySelector(".products-section");
@@ -753,17 +762,19 @@ function updateGuideNotice() {
   document.getElementById("guideNoticeText").innerHTML = `Pilihan mimin untuk ${bagian.join(", ")}`;
 }
 
-document.getElementById("guideUdah").addEventListener("click", () => {
-  trackGuide("udah");
+["guideTutup", "guideTutup2"].forEach(id => document.getElementById(id).addEventListener("click", () => {
+  trackGuide("tutup");
   closeGuide(false);
-});
+}));
 
 document.getElementById("guideBelum").addEventListener("click", () => {
   trackGuide("belum");
+  guideDariKatalog = false;
   showStep(2);
 });
 
-document.getElementById("guideBack").addEventListener("click", () => showStep(1));
+document.getElementById("guideBack").addEventListener("click", mundurGuide);
+guide.addEventListener("click", e => { if (e.target === guide) mundurGuide(); });   // pencet area gelap
 
 document.getElementById("guidePrices").addEventListener("click", e => {
   const btn = e.target.closest(".guide-price");
