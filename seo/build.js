@@ -190,6 +190,7 @@ ${isi}
     <a class="footer-tiktok" href="https://www.tiktok.com/@pantautech.id" target="_blank" rel="noopener">${IKON_TIKTOK} @pantautech.id</a>
   </footer>
   <script src="/seo.js?v=${versi}"></script>
+  <script src="/kembali.js?v=${versi}"></script>
 </body>
 </html>
 `;
@@ -520,5 +521,24 @@ tulis("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 ${urls.map(u => `  <url><loc>${SITE}${u.loc}</loc><lastmod>${ISO_HARI}</lastmod><priority>${u.prio}</priority></url>`).join("\n")}
 </urlset>
 `);
+
+// Rentang harga bisa gabung atau hilang kalau stoknya berubah, padahal Google masih nyimpen
+// alamat lamanya. Semua alamat rentang yang lagi gak ada diarahin ke rentang terdekat.
+const TANDA = "# Dibuat otomatis oleh seo/build.js, jangan diedit";
+const adaSlug = new Set(RENTANG.map(r => r.slug));
+const terdekat = juta => RENTANG.find(r => juta * JT <= r.max) || RENTANG[RENTANG.length - 1];
+const titik = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20, 30, 50, 100], alih = [];
+const alihkan = (slug, juta) => {
+  if (adaSlug.has(slug)) return;
+  const ke = `/${terdekat(juta).slug}/`;
+  alih.push(`/${slug} ${ke} 301`, `/${slug}/ ${ke} 301`);
+};
+for (const a of titik) {
+  if (a < 10) alihkan(`laptop-${a}-jutaan`, a);
+  for (const b of titik) if (b > a) alihkan(`laptop-${a}-${b}-juta`, a);
+}
+const fileAlih = path.join(ROOT, "_redirects");
+const alihAsli = fs.existsSync(fileAlih) ? fs.readFileSync(fileAlih, "utf8").split(TANDA)[0].trimEnd() : "";
+fs.writeFileSync(fileAlih, `${alihAsli}\n\n${TANDA}\n${alih.join("\n")}\n`);
 
 console.log(`SEO: ${PRODUCTS.length} halaman laptop, ${ADA.size} halaman budget, ${urls.length} URL di sitemap.`);

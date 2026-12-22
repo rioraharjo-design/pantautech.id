@@ -233,19 +233,16 @@ function jendelaDetail() {
   document.addEventListener("keydown", e => {
     if (e.key === "Escape" && !document.querySelector("#tokoOverlay.open")) tutupDetail();
   });
-  // Tombol kembali di HP nutup Detail, bukan keluar dari web
-  window.addEventListener("popstate", () => tutupDetail(true));
   return ov;
 }
 
-function tutupDetail(dariKembali) {
+function tutupDetail() {
   const ov = document.getElementById("detailOverlay");
   if (!ov || !ov.classList.contains("open")) return;
   varianTutup?.();
   ov.classList.remove("open"); ov.setAttribute("aria-hidden", "true");
   document.body.classList.remove("dl-open");
   dlFokus?.focus?.({ preventScroll: true });
-  if (dariKembali !== true && history.state && history.state.detail) history.back();
 }
 window.tutupDetail = tutupDetail;
 
@@ -289,7 +286,6 @@ window.bukaDetail = function (id) {
   document.body.classList.add("dl-open");
   document.getElementById("detailIsi").scrollTop = 0;
   ov.querySelector(".dl-tutup").focus({ preventScroll: true });
-  try { history.pushState({ detail: String(p.id) }, ""); } catch (e) {}
   if (typeof gtag === "function") gtag("event", "buka_detail", { nama_laptop: p.name, kategori: p.category, harga: hargaKartu(p) });
 };
 }
