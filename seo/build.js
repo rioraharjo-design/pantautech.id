@@ -290,7 +290,7 @@ function ringkasan(p) {
   kal.push(`${i.name} ${kond} ${habis(p) ? "sempat dijual" : "sekarang dijual"} mulai ${rp(h)}${r ? `, masuk kelas laptop ${an(r)}` : ""}.`);
   if (p.tier) kal.push(`Di Pantau Tech laptop ini dapet Tier ${p.tier}. Tier dinilai dibanding laptop lain di harga mirip: performa per rupiah, RAM dan SSD, layar, bodi, dan bisa diupgrade atau enggak.`);
   let spek = `Prosesornya ${p.specs[0]}`;
-  if (typeof d.cpu === "number") spek += ` dengan skor PassMark ${typeof d.cpu1 === "number" ? `${angka(d.cpu1)} buat satu core dan ` : ""}${angka(d.cpu)} buat semua core`;
+  if (typeof d.cpu === "number") spek += ` dengan skor PassMark ${typeof d.cpu1 === "number" ? `${angka(d.cpu1)} (single core) dan ` : ""}${angka(d.cpu)} (multi core)`;
   spek += `, GPU-nya ${p.specs[1]}, ${p.specs[2]} dan ${p.specs[3]}.`;
   kal.push(spek);
   const fis = [];
@@ -360,7 +360,7 @@ function halamanLaptop(p) {
   const video = linkVideo
     ? `<a class="btn btn-video" href="${esc(linkVideo)}" target="_blank" rel="noopener" data-video data-nama="${esc(p.name)}" data-kategori="${esc(p.category)}" data-harga="${h}">${IKON_TIKTOK} Video</a>` : "";
   const LABEL = ["Prosesor", "GPU", "RAM", "Penyimpanan"];
-  const grafik = grafikSkor(p, banding, "cpu1", "Skor prosesor, satu core") + grafikSkor(p, banding, "cpu", "Skor prosesor, semua core") + grafikSkor(p, banding, "gpu", "Skor GPU");
+  const grafik = grafikSkor(p, banding, "cpu1", "Skor single core") + grafikSkor(p, banding, "cpu", "Skor multi core") + grafikSkor(p, banding, "gpu", "Skor GPU");
   const fisik = kotakData(p);
 
   const isi = `

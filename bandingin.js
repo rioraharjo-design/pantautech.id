@@ -53,8 +53,8 @@ function barisBanding(a, b) {
   const rows = [
     ["Harga", formatRupiah(A.harga), formatRupiah(B.harga), lebihKecil(A.harga, B.harga)],
     ["Prosesor", esc(a.specs[0]), esc(b.specs[0]), -1],
-    ["Skor satu core<small>Browsing, Office, coding</small>", A.cpu1 ? angka(A.cpu1) : null, B.cpu1 ? angka(B.cpu1) : null, skorMenang(A.cpu1, B.cpu1)],
-    ["Skor semua core<small>Export video, compile, multitasking berat</small>", A.cpu ? angka(A.cpu) : null, B.cpu ? angka(B.cpu) : null, skorMenang(A.cpu, B.cpu)],
+    ["Skor single core<small>Browsing, Office, coding</small>", A.cpu1 ? angka(A.cpu1) : null, B.cpu1 ? angka(B.cpu1) : null, skorMenang(A.cpu1, B.cpu1)],
+    ["Skor multi core<small>Export video, compile, multitasking berat</small>", A.cpu ? angka(A.cpu) : null, B.cpu ? angka(B.cpu) : null, skorMenang(A.cpu, B.cpu)],
     ["GPU", esc(a.specs[1]), esc(b.specs[1]), -1],
     ["Skor GPU<small>Game, render 3D, desain</small>", skorGpu(A.gpu), skorGpu(B.gpu), skorMenang(A.gpu, B.gpu)],
     ["RAM", esc(a.specs[2]), esc(b.specs[2]), lebihBesar(kapasitas(a.specs[2], "RAM"), kapasitas(b.specs[2], "RAM"))],
@@ -269,7 +269,7 @@ window.bukaDetail = function (id) {
   const foto = tmp.querySelector(".card-img-wrap"), label = tmp.querySelector(".card-highlight");
   foto.querySelectorAll("img").forEach(x => x.removeAttribute("loading"));
   const kotak = arr => `<dl class="dl-kotak">${arr.filter(x => x[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
-  const skor = grafik(p, lain, "cpu1", "Skor prosesor, satu core", "Browsing, Office, coding") + grafik(p, lain, "cpu", "Skor prosesor, semua core", "Export video, compile, multitasking berat") + grafik(p, lain, "gpu", "Skor GPU", "Game, render 3D, desain");
+  const skor = grafik(p, lain, "cpu1", "Skor single core", "Browsing, Office, coding") + grafik(p, lain, "cpu", "Skor multi core", "Export video, compile, multitasking berat") + grafik(p, lain, "gpu", "Skor GPU", "Game, render 3D, desain");
   const fisik = [["Upgrade RAM", ramTeks(d.ram)], ["Berat", d.berat ? d.berat.toFixed(2).replace(".", ",") + " kg" : null],
     ["Bahan bodi", d.bodi], ["MIL-STD", d.mil == null ? null : d.mil ? "Ada" : "Tidak diklaim"]];
   const video = typeof videoLaptop === "function" ? videoLaptop(p) : null;
