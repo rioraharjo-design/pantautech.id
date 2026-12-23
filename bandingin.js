@@ -13,6 +13,8 @@ const ramTeks = r => !r ? null : ({
   "4 slot": "Bisa, 4 slot", "2 slot": "Bisa, 2 slot", "1 slot": "Bisa, 1 slot",
   "1 slot + onboard": "Bisa, 1 slot", "Onboard": "Gak bisa"
 })[r] || r;
+// "Sedang" ditampilin "Agak susah", soalnya "Sedang dicari" kebaca kayak lagi dicari
+const PART_TEKS = { "Susah": "Susah", "Sedang": "Agak susah", "Gampang": "Gampang" };
 const NILAI_PART = { "Susah": 1, "Sedang": 2, "Gampang": 3 };
 const sparepart = p => {
   if (p.category !== "bekas" || typeof SPAREPART === "undefined") return null;
@@ -66,7 +68,7 @@ function barisBanding(a, b) {
     ["RAM", esc(a.specs[2]), esc(b.specs[2]), lebihBesar(kapasitas(a.specs[2], "RAM"), kapasitas(b.specs[2], "RAM"))],
     ["SSD", esc(a.specs[3]), esc(b.specs[3]), lebihBesar(kapasitas(a.specs[3], "SSD"), kapasitas(b.specs[3], "SSD"))],
     ["Upgrade RAM", ramTeks(A.ram), ramTeks(B.ram), A.ram && B.ram ? lebihBesar(ramNilai(A.ram), ramNilai(B.ram)) : -1],
-    A.part && B.part ? ["Sparepart", A.part, B.part, lebihBesar(NILAI_PART[A.part], NILAI_PART[B.part])] : [],
+    A.part && B.part ? ["Sparepart", PART_TEKS[A.part], PART_TEKS[B.part], lebihBesar(NILAI_PART[A.part], NILAI_PART[B.part])] : [],
     ["Berat", beratTeks(A.berat), beratTeks(B.berat), Math.abs((A.berat || 0) - (B.berat || 0)) >= 0.1 ? lebihKecil(A.berat, B.berat) : -1],
     ["Bahan bodi", A.bodi, B.bodi, -1],
     ["MIL-STD", mil(A.mil), mil(B.mil), A.mil != null && B.mil != null && A.mil !== B.mil ? (A.mil ? 0 : 1) : -1]
@@ -78,7 +80,7 @@ function barisBanding(a, b) {
   const adu = (kebutuhan, contoh, x, y) => {
     if (typeof x !== "number" || typeof y !== "number") return null;
     const m = skorMenang(x, y), k = Math.max(x, y) / Math.min(x, y);
-    return { m, kebutuhan, contoh, hasil: m === -1 ? "Hampir sama" : `<b>${nm(m)}</b> ${k >= 2 ? k.toFixed(1).replace(".", ",") + "x" : Math.round((k - 1) * 100) + "%"} lebih kenceng` };
+    return { m, kebutuhan, contoh, hasil: m === -1 ? "Hampir sama kencengnya" : `<b>${nm(m)}</b> ${k >= 2 ? k.toFixed(1).replace(".", ",") + "x" : Math.round((k - 1) * 100) + "%"} lebih kenceng` };
   };
   const harian = adu("Sehari-hari", "Browsing, Office, coding", A.cpu1, B.cpu1);
   const berat = adu("Kerja berat", "Export video, compile, multitasking", A.cpu, B.cpu);
@@ -97,7 +99,7 @@ function barisBanding(a, b) {
   // Sparepart cuma masuk kesimpulan kalau dua-duanya bekas dan udah dicek
   if (hasil.length && A.part && B.part) {
     const m = lebihBesar(NILAI_PART[A.part], NILAI_PART[B.part]);
-    hasil.push({ m, kebutuhan: "Sparepart", contoh: "Baterai, LCD, keyboard, engsel, kipas", hasil: m === -1 ? "Sama" : `<b>${nm(m)}</b> lebih gampang dicari` });
+    hasil.push({ m, kebutuhan: "Sparepart", contoh: "Baterai, LCD, keyboard, engsel, kipas", hasil: m === -1 ? "Sama sama " + PART_TEKS[A.part].toLowerCase() + " dicari" : `<b>${nm(m)}</b> lebih gampang dicari` });
     if (m !== -1) vonis += pemenang.length === 1 && pemenang[0] === m ? " Sparepartnya juga lebih gampang dicari."
       : ` ${pemenang.length ? "Tapi sparepart" : "Sparepart"} <b>${nm(m)}</b> lebih gampang dicari, jadi lebih aman dipakai lama.`;
   }
@@ -284,7 +286,7 @@ window.bukaDetail = function (id) {
   foto.querySelectorAll("img").forEach(x => x.removeAttribute("loading"));
   const kotak = arr => `<dl class="dl-kotak">${arr.filter(x => x[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
   const skor = grafik(p, lain, "cpu1", "Skor single core", "Browsing, Office, coding") + grafik(p, lain, "cpu", "Skor multi core", "Export video, compile, multitasking berat") + grafik(p, lain, "gpu", "Skor GPU", "Game, render 3D, desain");
-  const fisik = [["Upgrade RAM", ramTeks(d.ram)], ["Sparepart", d.part ? d.part + " dicari" : null], ["Berat", d.berat ? d.berat.toFixed(2).replace(".", ",") + " kg" : null],
+  const fisik = [["Upgrade RAM", ramTeks(d.ram)], ["Sparepart", d.part ? PART_TEKS[d.part] + " dicari" : null], ["Berat", d.berat ? d.berat.toFixed(2).replace(".", ",") + " kg" : null],
     ["Bahan bodi", d.bodi], ["MIL-STD", d.mil == null ? null : d.mil ? "Ada" : "Tidak diklaim"]];
   const video = typeof videoLaptop === "function" ? videoLaptop(p) : null;
 
