@@ -230,12 +230,12 @@ const PRODUCTS = [
     image:    "./LAPTOP 4 JUTA/HP ZBook Studio G4 4 Juta.webp"
   },
 
-  // Tier S: Cuma 12 ribu lebih mahal dari ThinkPad T495 (4,46jt, S), tapi prosesornya Ryzen 7 dan bodinya 13 inci yang lebih ringan
+  // Tier A+: 4,47jt, Ryzen 7 di bodi 13 inci. ThinkPad X13 Gen 1 (4,69jt, S) cuma 220 ribu lebih mahal dengan multi core 1,7x lebih kenceng
   {
     id: 2026111406,
     name: "ThinkPad X395 Ryzen 7",
     category: "bekas",
-    tier: "S",
+    tier: "A+",
     price: 4470000,
     specs: [
       "AMD Ryzen 7 Pro 3700U",
@@ -297,12 +297,12 @@ const PRODUCTS = [
     ],
     image:    "./LAPTOP 4 JUTA/ThinkPad T490 4 Juta.webp"
   },
-  // Tier A: Naik ke 4,7 juta. X13 Gen 1 Ryzen 5 4650U di harga sama jauh lebih kenceng, tapi L14 punya 2 slot RAM
+  // Tier B+: 4,66jt, hampir seharga ThinkPad X13 Gen 1 (4,69jt, S) yang multi core-nya 2x. Dell Latitude 5400 (3,76jt, S) juga 14 inci 2 slot RAM dan jauh lebih murah
   {
     id: 2026120401,
     name: "ThinkPad L14 Gen 1 Intel",
     category: "bekas",
-    tier: "A",
+    tier: "B+",
     price: 4657000,
     specs: [
       "Intel Core i5-10210U",
@@ -361,12 +361,12 @@ const PRODUCTS = [
     toko:     "AJ Komputer",
     image:    "./LAPTOP 4 JUTA/ThinkPad L14 Gen 1 Ryzen 5 4 Juta.webp"
   },
-  // Tier A+: Intel Gen 11 + RAM 16GB + 14 inci, 2 slot SODIMM. Harga hampir sama dengan ThinkPad T14 Gen 1 Ryzen 5 (4,85jt, S) yang prosesornya lebih kencang. Listing cuma nulis i5 Gen 11, diisi i5-1145G7 (paling umum di 5420)
+  // Tier A+: 5,77jt, 14 inci, SSD 512GB, dan 2 slot SODIMM. ThinkPad L14 Gen 2 Ryzen 5 (5,89jt, S) multi core-nya lebih kenceng tapi SSD 256GB | Listing cuma nulis i5 Gen 11, diisi i5-1145G7 (paling umum di 5420)
   {
     id: 2026120404,
     name: "Dell Latitude 5420",
     category: "bekas",
-    tier: "A",
+    tier: "A+",
     price: 5773000,
     specs: [
       "Intel Core i5-1145G7",
@@ -426,7 +426,7 @@ const PRODUCTS = [
     image:    "./LAPTOP 4 JUTA/ThinkPad P50 M2000M 4 Juta.webp"
   },
 
-  // Tier A: Bodi T14 dengan MX330 buat game ringan, tapi prosesor dan dGPU-nya kalah dari T14 Gen 1 Ryzen 5 (5,22jt, S) yang 186 ribu lebih murah
+  // Tier A: dGPU MX330 buat gaming ringan di 5,4jt, tapi skornya setara Iris Xe di Dell Latitude 7420 (5,23jt, A+), dan prosesornya kalah dari T14 Gen 1 Ryzen 5 (5,23jt, S)
   {
     id: 2026112003,
     name: "ThinkPad T14 Gen 1 MX330",
@@ -559,12 +559,12 @@ const PRODUCTS = [
     image:    "./LAPTOP 7 JUTA/HP ZBook Firefly 14 G8 7 Juta.webp"
   },
 
-  // Tier S: Quadro P2000 di bodi tipis sekitar 1,8 kg, SSD 512GB. Lebih ringkas dari P52 dengan GPU satu kelas di atas P1000
+  // Tier A+: 8,22jt, Quadro P2000 di bodi tipis 1,7 kg, SSD 512GB. ThinkPad P52 P3200 (8,41jt, S) GPU-nya 2x lebih kenceng, dan sparepart P1 susah dicari
   {
     id: 2026112009,
     name: "ThinkPad P1 Gen 1 (TEKNIK)",
     category: "bekas",
-    tier: "S",
+    tier: "A+",
     price: 8225000,
     specs: [
       "Intel Core i7-8850H",
@@ -664,12 +664,12 @@ const PRODUCTS = [
     image:    "./LAPTOP 8 JUTA/Dell Precision 3560 8 Juta.webp"
   },
 
-  // Tier A: Prosesor paling baru (gen 12) di riset workstation, tapi Nvidia T550 masih kelas bawah. ThinkPad P52 P3200 (8,42jt) 713 ribu lebih murah dengan GPU yang jauh lebih kuat
+  // Tier B+: 9,13jt, prosesor gen 12 tapi Nvidia T550 masih jauh di bawah ThinkPad P52 P3200 (8,41jt, S), dan sparepart paling susah dicari
   {
     id: 2026112014,
     name: "Dell Precision 3470 (TEKNIK)",
     category: "bekas",
-    tier: "A",
+    tier: "B+",
     price: 9128000,
     specs: [
       "Intel Core i7-1255U",
@@ -703,12 +703,12 @@ const PRODUCTS = [
     image:    "./LAPTOP 9 JUTA/Dell Precision 5540 9 Juta.webp"
   },
 
-  // Tier A+: Quadro T2000 dan SSD 512GB, tapi ThinkPad P1 Gen 2 (9,18jt, S) GPU-nya sama, bodinya jauh lebih tipis, dan 285 ribu lebih murah
+  // Tier A: 9,46jt. ThinkPad P52 P3200 (8,41jt, S) sekitar 1 juta lebih murah dengan GPU lebih kuat
   {
     id: 2026112016,
     name: "ThinkPad P53 T2000 (TEKNIK)",
     category: "bekas",
-    tier: "A+",
+    tier: "A",
     price: 9460000,
     specs: [
       "Intel Core i7-9750H",
@@ -723,12 +723,12 @@ const PRODUCTS = [
     image:    "./LAPTOP 9 JUTA/ThinkPad P53 T2000 9 Juta.webp"
   },
 
-  // Tier A+: Prosesor 8 core gen 11 paling kuat di riset workstation, Quadro T1200 (setara GTX 1650 Ti). Tapi udah di atas 10 juta
+  // Tier A: 10,59jt. ThinkPad P15v Gen 3 (10,69jt, A+) hampir seharga, prosesor lebih kenceng dan 600 gram lebih ringan. Kelebihannya 4 slot RAM
   {
     id: 2026112017,
     name: "ThinkPad P15 Gen 2 (TEKNIK)",
     category: "bekas",
-    tier: "A+",
+    tier: "A",
     price: 10591000,
     specs: [
       "Intel Core i7-11800H",
@@ -961,12 +961,12 @@ const PRODUCTS = [
     ],
     image:    "./LAPTOP 2 JUTA/ThinkPad X270 2 Juta.webp"
   },
-  // Tier B+: Harga naik dari 2,5 ke 3 juta, RAM 8GB SSD 128GB. Cuma 600 ribuan lebih murah dari X280 (RAM 16GB SSD 256GB)
+  // Tier A: 3,04jt, prosesor 4 core gen 8 (multi core sekitar 2x laptop 2 jutaan) dan didukung Windows 11. RAM masih 8GB, SSD 128GB
   {
     id: 2026112303,
     name: "Dell Latitude 5290",
     category: "bekas",
-    tier: "B+",
+    tier: "A",
     price: 3036000,
     specs: [
       "Intel Core i5-8350U",
@@ -980,12 +980,12 @@ const PRODUCTS = [
     pilihUtama: [["RAM & SSD", "RAM 8/128 GB SSD"]],
     image:    "./LAPTOP 2 JUTA/Dell Latitude 5290 2 Juta.webp"
   },
-  // Tier S: Prosesor Gen 8 empat core, 2 slot SODIMM, baterai dua. 475 ribu lebih murah dari Lenovo ThinkPad T480s (4,18jt, A+) yang RAM-nya sebagian onboard. Listing cuma nulis i5 Gen 8, diisi i5-8250U (paling umum di T480)
+  // Tier A+: 3,62jt, 4 core gen 8 dan 2 slot SODIMM. Nambah 145 ribu dapet Dell Latitude 5400 (3,76jt, S) yang RAM-nya udah 16GB | Listing cuma nulis i5 Gen 8, diisi i5-8250U (paling umum di T480)
   {
     id: 2026112801,
     name: "ThinkPad T480",
     category: "bekas",
-    tier: "S",
+    tier: "A+",
     price: 3701000,
     specs: [
       "Intel Core i5-8250U",
@@ -1076,12 +1076,12 @@ const PRODUCTS = [
     ],
     image:    "./LAPTOP 3 JUTA/ThinkPad X280 3 Juta.webp"
   },
-  // Tier S: i7 Gen 8 plus RAM 16GB siap pakai di 3,80jt, 437 ribu lebih murah dari Dell Latitude 5400 (4,23jt, S) yang masih i5. Bodi 13,3 inci Full HD sekitar 900 gram. Kekurangan: RAM onboard gak bisa ditambah. Listing cuma nulis i7 Gen 8, diisi i7-8665U (paling umum di U939)
+  // Tier A+: 3,80jt, i7 gen 8, RAM 16GB, cuma 0,92 kg. Dell Latitude 5400 (3,76jt, S) lebih murah, RAM bisa ditambah, dan sparepart lebih gampang | Listing cuma nulis i7 Gen 8, diisi i7-8665U (paling umum di U939)
   {
     id: 2026112805,
     name: "Fujitsu Lifebook U939",
     category: "bekas",
-    tier: "S",
+    tier: "A+",
     price: 3796000,
     specs: [
       "Intel Core i7-8665U",
@@ -1207,12 +1207,12 @@ const PRODUCTS = [
     image:    "./LAPTOP 3 JUTA/HP Elitebook 745 G6 3 Juta.webp"
   },
 
-  // Tier A+: Bodi premium seri 7 di 4 jutaan, tapi gen 10 cuma beda tipis sama gen 8, dan Latitude 5400 (4,23jt, S) harganya hampir sama
+  // Tier A: 4,29jt, bodi premium seri 7. Kencengnya hampir sama kayak Dell Latitude 5400 (3,76jt, S) yang 525 ribu lebih murah dan RAM-nya bisa ditambah
   {
     id: 2026102305,
     name: "Dell Latitude 7410",
     category: "bekas",
-    tier: "A+",
+    tier: "A",
     price: 4332000,
     specs: [
       "Intel Core i5-10210U",
@@ -1273,12 +1273,12 @@ const PRODUCTS = [
     image:    "./LAPTOP 3 JUTA/Macbook Pro Retina 15 (2015) 3 Juta.webp"
   },
 
-  // Tier B+: Naik ke 4,1 juta, lebih mahal dari T480 (3,7 juta) yang prosesornya 4 core
+  // Tier B: 4,09jt masih i5-7300U 2 core dan gak didukung Windows 11, malah lebih mahal dari Dell Latitude 5400 (3,76jt, S)
   {
     id: 2026102310,
     name: "ThinkPad T470",
     category: "bekas",
-    tier: "B+",
+    tier: "B",
     price: 4090000,
     specs: [
       "Intel Core i5-7300U",
@@ -1316,12 +1316,12 @@ const PRODUCTS = [
     image:    "./LAPTOP 3 JUTA/Dell Latitude 5490 i7 3 Juta.webp"
   },
 
-  // Tier A+: 6,1 juta dengan SSD 512GB, sedikit di bawah Latitude 7430 (6,2 juta, 256GB)
+  // Tier S: 6,13jt dengan i5-1245U dan SSD 512GB. Lebih murah dari HP Elitebook 845 G8 (6,28jt, S), single core dan iGPU lebih kenceng. Kekurangan: RAM onboard, 13,3 inci
   {
     id: 2026102312,
     name: "Dell Latitude 5330 (PILIHAN MIMIN)",
     category: "bekas",
-    tier: "A+",
+    tier: "S",
     price: 6133000,
     specs: [
       "Intel Core i5-1245U",
@@ -1678,11 +1678,12 @@ const PRODUCTS = [
   },
 
 
+  // Tier A+: 7,18jt. ThinkPad L14 Gen 2 Ryzen 7 (6,46jt, S) prosesornya sama dan 2 slot RAM, sekitar 700 ribu lebih murah
   {
     id: 18,
     name: "ThinkPad T14 Gen 2 Ryzen 7 (PILIHAN MIMIN)",
     category: "bekas",
-    tier: "S",
+    tier: "A+",
     price: 7180000,
     specs: [
       "AMD Ryzen 7 Pro 5850U",
@@ -2311,12 +2312,12 @@ const PRODUCTS = [
   image:    "./LAPTOP 8 JUTA/ThinkPad T14 G3 AMD.webp"
 },
 
-  // Tier B: Harga naik dari 7,7 ke 8,7 juta. T14 Gen 3 Ryzen 5 (8jt, S) lebih murah dan iGPU nya lebih kencang
+// Tier B+: 8,70jt, RAM 32GB, 14 inci, sparepart gampang. Prosesornya masih di bawah Ryzen 7 5850U
 {
   id: 2234231,
   name: "Dell Latitude 5430 i7",
   category: "bekas",
-  tier: "B",
+  tier: "B+",
   price: 8700000,
   specs: [
     "Intel Core i7-1255U",
@@ -2825,11 +2826,12 @@ const PRODUCTS = [
     image:    "./LAPTOP 15 JUTA/acernitrolite.webp"
   },
 
+  // Tier A+: 17,1jt. Asus Expertbook P3 (16,54jt, S) lebih murah dengan prosesor dan iGPU lebih kenceng
   {
     id: 2132422243434,
     name: "HP Omnibook 3 14-HV0036AU (PILIHAN MIMIN)",
     category: "global",
-    tier: "S",
+    tier: "A+",
     price: 17100000,
     specs: [
       "AMD Ryzen AI 7 445",
@@ -2893,11 +2895,12 @@ const PRODUCTS = [
     shopUrl:  "https://s.shopee.co.id/3VjoVi3OK1",
     image:    "./LAPTOP 10 JUTA/m16.webp"
   },
+  // Tier B+: 3,81jt tapi masih i5-7300U 2 core dan gak didukung Windows 11. Dell Latitude 5400 (3,76jt, S) lebih murah dengan 4 core
   {
     id: 210,
     name: "Dell Latitude 7290",
     category: "bekas",
-    tier: "A",
+    tier: "B+",
     price: 3805000,
     specs: [
       "Intel Core i5-7300U",
@@ -2914,11 +2917,12 @@ const PRODUCTS = [
     ],
     image:    "./LAPTOP 2 JUTA/Dell.webp"
   },
+  // Tier S: Terbaik di 3 jutaan (3,76jt): RAM 16GB, 2 slot SODIMM, 14 inci, sparepart gampang. ThinkPad T480 (3,62jt, A+) cuma 145 ribu lebih murah tapi RAM 8GB
   {
     id: 224,
     name: "Dell Latitude 5400",
     category: "bekas",
-    tier: "A+",
+    tier: "S",
     price: 3760000,
     specs: [
       "Intel Core i5-8265U",
@@ -2935,11 +2939,12 @@ const PRODUCTS = [
     ],
     image:    "./LAPTOP 3 JUTA/dell 5400.webp"
   },
+  // Tier A: 3,90jt, ringkas 13,3 inci. Dell Latitude 5400 (3,76jt, S) lebih murah, prosesor sama, dan RAM-nya bisa ditambah
   {
     id: 226,
     name: "ThinkPad X390",
     category: "bekas",
-    tier: "A+",
+    tier: "A",
     price: 3900000,
     specs: [
       "Intel Core i5-8265U",
@@ -2956,11 +2961,12 @@ const PRODUCTS = [
     ],
     image:    "./LAPTOP 3 JUTA/thinkpad x.webp"
   },
+  // Tier A: 4,47jt, bodi tipis 1,32 kg. Prosesor sama kayak ThinkPad T480 (3,62jt, A+) yang 855 ribu lebih murah
   {
     id: 1,
     name: "Lenovo ThinkPad T480s",
     category: "bekas",
-    tier: "A+",
+    tier: "A",
     price: 4470000,
     specs: [
       "Intel Core i5-8250U",
@@ -2979,11 +2985,12 @@ const PRODUCTS = [
     ],
     image:    "./LAPTOP 3 JUTA/ThinkPad T480s.webp"
   },
+  // Tier A+: 4,46jt, pilihan buat yang butuh 14 inci dan RAM bisa ditambah. ThinkPad X13 Gen 1 (4,69jt, S) multi core-nya 1,7x lebih kenceng tapi 13 inci dan RAM onboard
   {
     id: 224454,
     name: "ThinkPad T495",
     category: "bekas",
-    tier: "S",
+    tier: "A+",
     price: 4461000,
     specs: [
       "AMD Ryzen 5 3500U",
@@ -3022,12 +3029,12 @@ const PRODUCTS = [
     ],
     image:    "./LAPTOP 3 JUTA/Dell Latitude 7400.webp"
   },
-  // Tier A: 4,5 juta, hampir sama dengan Latitude 7410 i5-10210U (4,25 juta)
+  // Tier B+: 4,50jt, hampir sama persis kayak Latitude 7410 i5-10210U (4,29jt, A) tapi lebih mahal
   {
     id: 10,
     name: "Dell Latitude 7410",
     category: "bekas",
-    tier: "A",
+    tier: "B+",
     price: 4504000,
     specs: [
       "Intel Core i5-10310U",
@@ -3201,12 +3208,12 @@ const PRODUCTS = [
   },
 
 
-  // Tier B+: Naik ke 8,5 juta. T14 Gen 2 Ryzen 7 (prosesor sama) 7,2 juta, Latitude 7330 i7 RAM 32GB 7 juta
+  // Tier A: 8,50jt, RAM 32GB di bodi 1,27 kg dengan Ryzen 7 Pro 5850U. Kekurangan: SSD 256GB, dan yang RAM 16GB jauh lebih murah
   {
     id: 17,
     name: "HP Elitebook 835 G8",
     category: "bekas",
-    tier: "B+",
+    tier: "A",
     price: 8501000,
     specs: [
       "AMD Ryzen 7 Pro 5850U",
@@ -3496,11 +3503,12 @@ const PRODUCTS = [
     shopUrl:  "https://s.shopee.co.id/1LdODPWdOg",
     image:    "./LAPTOP 10 JUTA/Acer Swift Go 14 AI.webp"
   },
+  // Tier A+: 9,18jt, Quadro T2000 di bodi tipis 1,7 kg, SSD 512GB. Sparepart susah dicari
   {
     id: 170,
     name: "ThinkPad P1 Gen 2 (TEKNIK)",
     category: "bekas",
-    tier: "S",
+    tier: "A+",
     price: 9175000,
     specs: [
       "Intel Core i7-9850H",
