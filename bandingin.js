@@ -24,6 +24,7 @@ function dataLaptop(p) {
   const f = (typeof FISIK !== "undefined" && FISIK[p.id]) || {};
   return {
     harga: hargaKartu(p),
+    cpu1: cari(typeof SKOR_CPU1 !== "undefined" ? SKOR_CPU1 : [], p.specs[0]),
     cpu: cari(typeof SKOR_CPU !== "undefined" ? SKOR_CPU : [], p.specs[0]),
     // dGPU dicari dari nama GPU, iGPU dicari dari prosesornya (iGPU ikut chip prosesor)
     gpu: tanpaSkorGpu(p) ? "na"
@@ -47,35 +48,47 @@ const lebihKecil = (x, y) => typeof x === "number" && typeof y === "number" ? (x
 function barisBanding(a, b) {
   const A = dataLaptop(a), B = dataLaptop(b);
   const skorGpu = v => v === "na" ? '<span class="bd-kosong">Tidak tersedia</span>' : typeof v === "number" ? angka(v) : null;
-  const berat = v => v ? v.toFixed(2).replace(".", ",") + " kg" : null;
+  const beratTeks = v => v ? v.toFixed(2).replace(".", ",") + " kg" : null;
   const mil = v => v == null ? null : v ? "Ada" : "Tidak diklaim";
   const rows = [
     ["Harga", formatRupiah(A.harga), formatRupiah(B.harga), lebihKecil(A.harga, B.harga)],
     ["Prosesor", esc(a.specs[0]), esc(b.specs[0]), -1],
-    ["Skor prosesor<small>Kerjaan sehari-hari, aplikasi, coding</small>", A.cpu ? angka(A.cpu) : null, B.cpu ? angka(B.cpu) : null, skorMenang(A.cpu, B.cpu)],
+    ["Skor satu core<small>Browsing, Office, coding</small>", A.cpu1 ? angka(A.cpu1) : null, B.cpu1 ? angka(B.cpu1) : null, skorMenang(A.cpu1, B.cpu1)],
+    ["Skor semua core<small>Export video, compile, multitasking berat</small>", A.cpu ? angka(A.cpu) : null, B.cpu ? angka(B.cpu) : null, skorMenang(A.cpu, B.cpu)],
     ["GPU", esc(a.specs[1]), esc(b.specs[1]), -1],
-    ["Skor GPU<small>Game, edit video, render 3D</small>", skorGpu(A.gpu), skorGpu(B.gpu), skorMenang(A.gpu, B.gpu)],
+    ["Skor GPU<small>Game, render 3D, desain</small>", skorGpu(A.gpu), skorGpu(B.gpu), skorMenang(A.gpu, B.gpu)],
     ["RAM", esc(a.specs[2]), esc(b.specs[2]), lebihBesar(kapasitas(a.specs[2], "RAM"), kapasitas(b.specs[2], "RAM"))],
     ["SSD", esc(a.specs[3]), esc(b.specs[3]), lebihBesar(kapasitas(a.specs[3], "SSD"), kapasitas(b.specs[3], "SSD"))],
     ["Upgrade RAM<small>SODIMM bisa diupgrade, onboard gak</small>", ramTeks(A.ram), ramTeks(B.ram), A.ram && B.ram ? lebihBesar(ramNilai(A.ram), ramNilai(B.ram)) : -1],
-    ["Berat", berat(A.berat), berat(B.berat), Math.abs((A.berat || 0) - (B.berat || 0)) >= 0.1 ? lebihKecil(A.berat, B.berat) : -1],
+    ["Berat", beratTeks(A.berat), beratTeks(B.berat), Math.abs((A.berat || 0) - (B.berat || 0)) >= 0.1 ? lebihKecil(A.berat, B.berat) : -1],
     ["Bahan bodi", A.bodi, B.bodi, -1],
     ["MIL-STD", mil(A.mil), mil(B.mil), A.mil != null && B.mil != null && A.mil !== B.mil ? (A.mil ? 0 : 1) : -1]
   ].filter(r => r[1] || r[2]);   // baris yang dua-duanya kosong gak ditampilin
 
   const nA = esc(parseProduct(a).name), nB = esc(parseProduct(b).name);
-  // Selisih di bawah 10% dianggap hampir sama (gak kerasa di pemakaian)
-  const unggul = (x, y) => { if (typeof x !== "number" || typeof y !== "number") return null; const d = (x - y) / Math.min(x, y); return Math.abs(d) < 0.1 ? "sama" : d > 0 ? 0 : 1; };
-  const uC = unggul(A.cpu, B.cpu), uG = unggul(A.gpu, B.gpu), nm = i => i === 0 ? nA : nB;
+  // Kesimpulan per kebutuhan. Selisih di bawah 10% dianggap hampir sama (gak kerasa di pemakaian)
+  const nm = i => i === 0 ? nA : nB;
+  const adu = (kebutuhan, contoh, x, y) => {
+    if (typeof x !== "number" || typeof y !== "number") return null;
+    const m = skorMenang(x, y), k = Math.max(x, y) / Math.min(x, y);
+    return { m, kebutuhan, contoh, hasil: m === -1 ? "Hampir sama" : `<b>${nm(m)}</b> ${k >= 2 ? k.toFixed(1).replace(".", ",") + "x" : Math.round((k - 1) * 100) + "%"} lebih kenceng` };
+  };
+  const harian = adu("Sehari-hari", "Browsing, Office, coding", A.cpu1, B.cpu1);
+  const berat = adu("Kerja berat", "Export video, compile, multitasking", A.cpu, B.cpu);
+  const game = adu("Game dan grafis", "Game, render 3D, desain", A.gpu, B.gpu);
+  const hasil = [harian, berat, game].filter(Boolean);
+  const pemenang = [...new Set(hasil.map(h => h.m).filter(m => m !== -1))];
   let vonis = "";
-  if (uC !== null && uG !== null) {
-    if (uC === "sama" && uG === "sama") vonis = `Performa keduanya <b>hampir sama</b> (beda di bawah 10%, gak kerasa di pemakaian). Pilih dari harga dan kebutuhan lain.`;
-    else if (uC === uG) vonis = `<b>${nm(uC)}</b> lebih kenceng di prosesor dan GPU, jadi unggul buat kerjaan sehari-hari maupun game dan editing.`;
-    else if (uC === "sama") vonis = `Prosesor keduanya hampir sama. <b>${nm(uG)}</b> lebih kenceng buat game, edit video, dan render karena GPU-nya lebih tinggi.`;
-    else if (uG === "sama") vonis = `GPU keduanya hampir sama. <b>${nm(uC)}</b> lebih kenceng buat kerjaan sehari-hari karena prosesornya lebih tinggi.`;
-    else vonis = `<b>${nm(uC)}</b> lebih kenceng buat kerjaan sehari-hari (prosesor lebih tinggi). <b>${nm(uG)}</b> lebih kenceng buat game, edit video, dan render (GPU lebih tinggi). Kalau gak main game, gak ngedit, dan gak render, utamain skor prosesor.`;
+  if (hasil.length) {
+    if (!pemenang.length) vonis = "Sama kencengnya, bedanya gak kerasa. Pilih dari harga, RAM, dan SSD.";
+    else if (pemenang.length === 1) vonis = `<b>${nm(pemenang[0])}</b> lebih kenceng.`;
+    else if (harian && harian.m !== -1) {
+      const lain = hasil.filter(h => h.m === 1 - harian.m).map(h => h.kebutuhan.toLowerCase()).join(", ").replace("berat, game dan", "berat, game, dan");
+      vonis = `Buat kebanyakan orang, <b>${nm(harian.m)}</b> lebih kenceng. Pilih <b>${nm(1 - harian.m)}</b> kalau utamanya buat ${lain}.`;
+    } else vonis = `Buat sehari-hari sama aja. <b>${nm(berat.m)}</b> lebih kenceng buat kerja berat, <b>${nm(game.m)}</b> buat game dan grafis.`;
   }
-  return `${vonis ? `<div class="bd-vonis"><strong>Kencengan yang mana?</strong><span>${vonis}</span></div>` : ""}
+  return `${vonis ? `<div class="bd-vonis"><strong>Kencengan yang mana?</strong><p>${vonis}</p>
+      <dl>${hasil.map(h => `<div><dt>${h.kebutuhan}<small>${h.contoh}</small></dt><dd>${h.hasil}</dd></div>`).join("")}</dl></div>` : ""}
     <div class="bd-tabel">${rows.map(([l, x, y, w]) => `
       <div class="bd-row"><span class="bd-l">${l}</span>
         <span class="${w === 0 ? "bd-win" : ""}">${x || KOSONG}</span><span class="${w === 1 ? "bd-win" : ""}">${y || KOSONG}</span></div>`).join("")}</div>
@@ -256,7 +269,7 @@ window.bukaDetail = function (id) {
   const foto = tmp.querySelector(".card-img-wrap"), label = tmp.querySelector(".card-highlight");
   foto.querySelectorAll("img").forEach(x => x.removeAttribute("loading"));
   const kotak = arr => `<dl class="dl-kotak">${arr.filter(x => x[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
-  const skor = grafik(p, lain, "cpu", "Skor prosesor", "Kerjaan sehari-hari, aplikasi, coding") + grafik(p, lain, "gpu", "Skor GPU", "Game, edit video, render 3D");
+  const skor = grafik(p, lain, "cpu1", "Skor prosesor, satu core", "Browsing, Office, coding") + grafik(p, lain, "cpu", "Skor prosesor, semua core", "Export video, compile, multitasking berat") + grafik(p, lain, "gpu", "Skor GPU", "Game, render 3D, desain");
   const fisik = [["Upgrade RAM", ramTeks(d.ram)], ["Berat", d.berat ? d.berat.toFixed(2).replace(".", ",") + " kg" : null],
     ["Bahan bodi", d.bodi], ["MIL-STD", d.mil == null ? null : d.mil ? "Ada" : "Tidak diklaim"]];
   const video = typeof videoLaptop === "function" ? videoLaptop(p) : null;

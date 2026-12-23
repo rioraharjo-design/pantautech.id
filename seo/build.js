@@ -30,7 +30,7 @@ for (const f of ["toko-data.js", "products.js", "spek-banding.js", "video-data.j
 const PRODUCTS = ctx.PRODUCTS || [];
 const TOKO = ctx.TOKO_DATA || ctx.TOKO || [];
 const FISIK = ctx.FISIK || {};
-const SKOR_CPU = ctx.SKOR_CPU || [], SKOR_GPU = ctx.SKOR_GPU || [], SKOR_IGPU = ctx.SKOR_IGPU || [];
+const SKOR_CPU1 = ctx.SKOR_CPU1 || [], SKOR_CPU = ctx.SKOR_CPU || [], SKOR_GPU = ctx.SKOR_GPU || [], SKOR_IGPU = ctx.SKOR_IGPU || [];
 
 const index = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 const cekStok = (index.match(/stock-check[\s\S]*?<time datetime="([\d-]+)">([^<]+)<\/time>/) || []);
@@ -89,6 +89,7 @@ function data(p) {
   const f = FISIK[p.id] || {};
   const tanpaGpu = /apple|adreno|qualcomm|snapdragon/i.test(p.specs[1] || "");
   return {
+    cpu1: cari(SKOR_CPU1, p.specs[0]),
     cpu: cari(SKOR_CPU, p.specs[0]),
     gpu: tanpaGpu ? "na" : DGPU.test(p.specs[1]) ? cari(SKOR_GPU, p.specs[1]) : cari(SKOR_IGPU, p.specs[0]),
     berat: f.berat ?? null, bodi: f.bodi ?? null, mil: f.mil ?? null, ram: f.ram ?? null
@@ -289,7 +290,7 @@ function ringkasan(p) {
   kal.push(`${i.name} ${kond} ${habis(p) ? "sempat dijual" : "sekarang dijual"} mulai ${rp(h)}${r ? `, masuk kelas laptop ${an(r)}` : ""}.`);
   if (p.tier) kal.push(`Di Pantau Tech laptop ini dapet Tier ${p.tier}. Tier dinilai dibanding laptop lain di harga mirip: performa per rupiah, RAM dan SSD, layar, bodi, dan bisa diupgrade atau enggak.`);
   let spek = `Prosesornya ${p.specs[0]}`;
-  if (typeof d.cpu === "number") spek += ` dengan skor PassMark ${angka(d.cpu)}`;
+  if (typeof d.cpu === "number") spek += ` dengan skor PassMark ${typeof d.cpu1 === "number" ? `${angka(d.cpu1)} buat satu core dan ` : ""}${angka(d.cpu)} buat semua core`;
   spek += `, GPU-nya ${p.specs[1]}, ${p.specs[2]} dan ${p.specs[3]}.`;
   kal.push(spek);
   const fis = [];
@@ -359,7 +360,7 @@ function halamanLaptop(p) {
   const video = linkVideo
     ? `<a class="btn btn-video" href="${esc(linkVideo)}" target="_blank" rel="noopener" data-video data-nama="${esc(p.name)}" data-kategori="${esc(p.category)}" data-harga="${h}">${IKON_TIKTOK} Video</a>` : "";
   const LABEL = ["Prosesor", "GPU", "RAM", "Penyimpanan"];
-  const grafik = grafikSkor(p, banding, "cpu", "Skor prosesor") + grafikSkor(p, banding, "gpu", "Skor GPU");
+  const grafik = grafikSkor(p, banding, "cpu1", "Skor prosesor, satu core") + grafikSkor(p, banding, "cpu", "Skor prosesor, semua core") + grafikSkor(p, banding, "gpu", "Skor GPU");
   const fisik = kotakData(p);
 
   const isi = `

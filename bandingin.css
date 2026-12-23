@@ -24,6 +24,14 @@
 .bd-vonis{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--neon-soft);border:1px solid rgba(57,255,126,.4);font-size:13px;line-height:1.5}
 .bd-vonis strong{display:block;color:var(--neon);font-size:12px;margin-bottom:4px}
 .bd-vonis b{color:var(--white)}
+.bd-vonis p{font-size:15px;line-height:1.4;color:var(--white)}
+.bd-vonis p b{color:var(--neon)}
+.bd-vonis dl{margin:10px 0 0;display:grid}
+.bd-vonis dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px;align-items:center;padding:8px 0;border-top:1px solid rgba(57,255,126,.2)}
+.bd-vonis dt{font-weight:600;color:var(--white)}
+.bd-vonis dt small{display:block;font-size:11.5px;font-weight:400;line-height:1.3;color:var(--muted)}
+.bd-vonis dd{margin:0;color:var(--muted)}
+.bd-vonis dd b{display:block}
 .bd-card.penuh{opacity:.45;border-style:solid}
 .bd-card.on{font-weight:600}
 @keyframes bdGoyang{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
