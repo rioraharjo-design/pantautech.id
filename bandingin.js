@@ -8,11 +8,16 @@
 const cari = (tabel, teks) => { const t = (teks || "").toLowerCase(); const h = tabel.find(([k]) => t.includes(k)); return h ? h[1] : null; };
 const DGPU = /nvidia|rtx|gtx|mx\d|quadro|\bt\d{3,4}\b|rx \d|wx\s?\d|a2000/i;
 const tanpaSkorGpu = p => /apple|adreno|qualcomm|snapdragon/i.test(p.specs[1] || "");
-// Data tetap "2 slot" dst, yang tampil diubah biar gak ketuker sama hitungan "slot" di Task Manager
+// Data tetap "2 slot" dst, yang tampil bahasa gampangnya
 const ramTeks = r => !r ? null : ({
-  "4 slot": "4 SODIMM", "2 slot": "2 SODIMM", "1 slot": "1 SODIMM",
-  "1 slot + onboard": "Onboard + 1 SODIMM", "Onboard": "Onboard semua"
+  "4 slot": "Bisa, 4 slot", "2 slot": "Bisa, 2 slot", "1 slot": "Bisa, 1 slot",
+  "1 slot + onboard": "Bisa, 1 slot", "Onboard": "Gak bisa"
 })[r] || r;
+const NILAI_PART = { "Susah": 1, "Sedang": 2, "Gampang": 3 };
+const sparepart = p => {
+  if (p.category !== "bekas" || typeof SPAREPART === "undefined") return null;
+  const h = SPAREPART.find(([r]) => r.test(parseProduct(p).name)); return h ? h[1] : null;
+};
 const ramNilai = r => !r ? -1 : /4 slot/i.test(r) ? 4 : /2 slot/i.test(r) ? 3 : /slot/i.test(r) ? 2 : 1;
 const angka = n => n.toLocaleString("id-ID");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -30,7 +35,8 @@ function dataLaptop(p) {
     gpu: tanpaSkorGpu(p) ? "na"
       : DGPU.test(p.specs[1]) ? cari(typeof SKOR_GPU !== "undefined" ? SKOR_GPU : [], p.specs[1])
       : cari(typeof SKOR_IGPU !== "undefined" ? SKOR_IGPU : [], p.specs[0]),
-    berat: f.berat ?? null, bodi: f.bodi ?? null, mil: f.mil ?? null, ram: f.ram ?? null
+    berat: f.berat ?? null, bodi: f.bodi ?? null, mil: f.mil ?? null, ram: f.ram ?? null,
+    part: sparepart(p)
   };
 }
 
@@ -53,13 +59,14 @@ function barisBanding(a, b) {
   const rows = [
     ["Harga", formatRupiah(A.harga), formatRupiah(B.harga), lebihKecil(A.harga, B.harga)],
     ["Prosesor", esc(a.specs[0]), esc(b.specs[0]), -1],
-    ["Skor single core<small>Browsing, Office, coding</small>", A.cpu1 ? angka(A.cpu1) : null, B.cpu1 ? angka(B.cpu1) : null, skorMenang(A.cpu1, B.cpu1)],
-    ["Skor multi core<small>Export video, compile, multitasking berat</small>", A.cpu ? angka(A.cpu) : null, B.cpu ? angka(B.cpu) : null, skorMenang(A.cpu, B.cpu)],
+    ["Skor single core", A.cpu1 ? angka(A.cpu1) : null, B.cpu1 ? angka(B.cpu1) : null, skorMenang(A.cpu1, B.cpu1)],
+    ["Skor multi core", A.cpu ? angka(A.cpu) : null, B.cpu ? angka(B.cpu) : null, skorMenang(A.cpu, B.cpu)],
     ["GPU", esc(a.specs[1]), esc(b.specs[1]), -1],
-    ["Skor GPU<small>Game, render 3D, desain</small>", skorGpu(A.gpu), skorGpu(B.gpu), skorMenang(A.gpu, B.gpu)],
+    ["Skor GPU", skorGpu(A.gpu), skorGpu(B.gpu), skorMenang(A.gpu, B.gpu)],
     ["RAM", esc(a.specs[2]), esc(b.specs[2]), lebihBesar(kapasitas(a.specs[2], "RAM"), kapasitas(b.specs[2], "RAM"))],
     ["SSD", esc(a.specs[3]), esc(b.specs[3]), lebihBesar(kapasitas(a.specs[3], "SSD"), kapasitas(b.specs[3], "SSD"))],
-    ["Upgrade RAM<small>SODIMM bisa diupgrade, onboard gak</small>", ramTeks(A.ram), ramTeks(B.ram), A.ram && B.ram ? lebihBesar(ramNilai(A.ram), ramNilai(B.ram)) : -1],
+    ["Upgrade RAM", ramTeks(A.ram), ramTeks(B.ram), A.ram && B.ram ? lebihBesar(ramNilai(A.ram), ramNilai(B.ram)) : -1],
+    A.part && B.part ? ["Sparepart", A.part, B.part, lebihBesar(NILAI_PART[A.part], NILAI_PART[B.part])] : [],
     ["Berat", beratTeks(A.berat), beratTeks(B.berat), Math.abs((A.berat || 0) - (B.berat || 0)) >= 0.1 ? lebihKecil(A.berat, B.berat) : -1],
     ["Bahan bodi", A.bodi, B.bodi, -1],
     ["MIL-STD", mil(A.mil), mil(B.mil), A.mil != null && B.mil != null && A.mil !== B.mil ? (A.mil ? 0 : 1) : -1]
@@ -87,7 +94,14 @@ function barisBanding(a, b) {
       vonis = `Buat kebanyakan orang, <b>${nm(harian.m)}</b> lebih kenceng. Pilih <b>${nm(1 - harian.m)}</b> kalau utamanya buat ${lain}.`;
     } else vonis = `Buat sehari-hari sama aja. <b>${nm(berat.m)}</b> lebih kenceng buat kerja berat, <b>${nm(game.m)}</b> buat game dan grafis.`;
   }
-  return `${vonis ? `<div class="bd-vonis"><strong>Kencengan yang mana?</strong><p>${vonis}</p>
+  // Sparepart cuma masuk kesimpulan kalau dua-duanya bekas dan udah dicek
+  if (hasil.length && A.part && B.part) {
+    const m = lebihBesar(NILAI_PART[A.part], NILAI_PART[B.part]);
+    hasil.push({ m, kebutuhan: "Sparepart", contoh: "Baterai, LCD, keyboard, engsel, kipas", hasil: m === -1 ? "Sama" : `<b>${nm(m)}</b> lebih gampang dicari` });
+    if (m !== -1) vonis += pemenang.length === 1 && pemenang[0] === m ? " Sparepartnya juga lebih gampang dicari."
+      : ` ${pemenang.length ? "Tapi sparepart" : "Sparepart"} <b>${nm(m)}</b> lebih gampang dicari, jadi lebih aman dipakai lama.`;
+  }
+  return `${vonis ? `<div class="bd-vonis"><strong>Pilih yang mana?</strong><p>${vonis}</p>
       <dl>${hasil.map(h => `<div><dt>${h.kebutuhan}<small>${h.contoh}</small></dt><dd>${h.hasil}</dd></div>`).join("")}</dl></div>` : ""}
     <div class="bd-tabel">${rows.map(([l, x, y, w]) => `
       <div class="bd-row"><span class="bd-l">${l}</span>
@@ -270,7 +284,7 @@ window.bukaDetail = function (id) {
   foto.querySelectorAll("img").forEach(x => x.removeAttribute("loading"));
   const kotak = arr => `<dl class="dl-kotak">${arr.filter(x => x[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
   const skor = grafik(p, lain, "cpu1", "Skor single core", "Browsing, Office, coding") + grafik(p, lain, "cpu", "Skor multi core", "Export video, compile, multitasking berat") + grafik(p, lain, "gpu", "Skor GPU", "Game, render 3D, desain");
-  const fisik = [["Upgrade RAM", ramTeks(d.ram)], ["Berat", d.berat ? d.berat.toFixed(2).replace(".", ",") + " kg" : null],
+  const fisik = [["Upgrade RAM", ramTeks(d.ram)], ["Sparepart", d.part ? d.part + " dicari" : null], ["Berat", d.berat ? d.berat.toFixed(2).replace(".", ",") + " kg" : null],
     ["Bahan bodi", d.bodi], ["MIL-STD", d.mil == null ? null : d.mil ? "Ada" : "Tidak diklaim"]];
   const video = typeof videoLaptop === "function" ? videoLaptop(p) : null;
 

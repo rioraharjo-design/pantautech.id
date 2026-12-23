@@ -78,6 +78,52 @@ const SKOR_CPU1 = [
   ["ultra 5 325", 3771]
 ];
 
+// Sparepart laptop BEKAS: "Gampang", "Sedang", "Susah" dicari di Shopee.
+// Dicek 23 Des 2026: baterai, keyboard, LCD, engsel/casing, kipas (halaman pertama Shopee).
+//   Sparepart "aman" kalau dijual minimal 3 toko. 4-5 yang aman dan gak ada yang 0 = Gampang, 2-3 = Sedang, 0-1 = Susah.
+//   Ada 1 sparepart yang 0 toko = paling tinggi Sedang. Ada 2 atau lebih yang 0 toko = Susah.
+// Dicocokkan ke nama laptop, yang paling atas menang. Yang gak ada di sini barisnya gak ditampilin.
+const SPAREPART = [
+  // dicek langsung
+  [/dynabook g83/i, "Susah"],        // baterai 1 (kode PS0011UA1BRS; PA5331U itu punya G83 lama), keyboard 1, LCD 3, casing 2, kipas 2
+  [/lifebook u939/i, "Sedang"],      // baterai 5+, keyboard 0, LCD 4, casing 4, kipas 4
+  [/thinkpad p1 gen 2/i, "Susah"],   // baterai 5+, keyboard 2, LCD 0, casing 1, kipas 0
+  [/thinkpad x13 gen 1/i, "Gampang"],
+  [/thinkpad t480$|thinkpad t480 /i, "Gampang"],
+  [/thinkpad t14 gen 2/i, "Gampang"],
+  [/latitude (5400|7420)/i, "Gampang"],
+  [/elitebook 845 g8/i, "Gampang"],
+  [/zbook firefly 14 g8/i, "Gampang"],
+  [/thinkpad t14 gen 3/i, "Gampang"],
+  [/thinkpad t14 gen 4/i, "Sedang"],           // keyboard 2, kipas 2
+  [/thinkpad x1 carbon gen 10/i, "Gampang"],   // casing 2
+  [/thinkpad p15 gen 2/i, "Susah"],            // baterai 4, keyboard 0, LCD 0, casing 1, kipas 0
+  [/thinkpad p52/i, "Sedang"],                 // LCD 2, casing 1, kipas 2
+  [/thinkpad p53/i, "Gampang"],                // casing 1 (mahal)
+  [/latitude (5430|7430)/i, "Gampang"],
+  [/latitude 9420/i, "Susah"],                 // baterai 3, keyboard 0, LCD 0, casing 0, kipas 5+
+  [/zbook 15 g5/i, "Gampang"],                 // LCD 1
+  [/zbook 15u g6/i, "Gampang"],                // LCD 1
+  [/zbook fury g8/i, "Sedang"],                // LCD 0, kipas 2
+  [/thinkpad x13 gen 2/i, "Gampang"],          // kipas 2, casing mahal
+  [/thinkpad t14s gen 3/i, "Gampang"],         // casing 1
+  [/thinkpad p1 gen 1/i, "Susah"],             // baterai 5+, keyboard 5+, LCD 0, casing 2, kipas 0
+  [/thinkpad p15v gen 3/i, "Susah"],           // baterai 3, keyboard 4, LCD 0, casing 1, kipas 0
+  [/thinkpad p51/i, "Sedang"],                 // casing 0, kipas mahal
+  [/thinkpad p71/i, "Susah"],                  // baterai 5+, keyboard 5+, LCD 0, casing 1, kipas 0
+  [/thinkpad x240/i, "Gampang"],
+  [/precision 3470/i, "Susah"],                // baterai 5+ (sekitar 1 juta), keyboard 0, LCD 0, casing 0, kipas 1
+  [/precision 3560/i, "Gampang"],              // LCD 1
+  [/latitude e6430/i, "Gampang"],
+  [/probook 640 g2/i, "Gampang"],
+  [/ideapad gaming 3/i, "Gampang"],            // dicek buat tipe 15ACH6
+  [/macbook pro retina 15/i, "Gampang"],       // tipe 2015, casing 2, LCD mahal
+  // ngikut seri yang udah dicek. Yang gak ada di daftar ini belum dicek.
+  [/thinkpad (t470|t480s|t490|t495|t14 gen 1|p14s gen 1|l490|l14 gen [12]|x270|x280|x390|x395)/i, "Gampang"],
+  [/latitude (5290|5490|7290|7400|7410|5420|5330|7330)/i, "Gampang"],
+  [/elitebook (845 g7|835 g8)|zbook 15u g5/i, "Gampang"]
+];
+
 // GPU terpisah. Taruh yang spesifik di atas ("3050 ti" sebelum "3050").
 // P4000 sengaja "na": notebookcheck cuma punya 1 data dan angkanya lebih rendah dari P3200.
 const SKOR_GPU = [

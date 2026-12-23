@@ -56,7 +56,7 @@ const linkAktif = p => (p.linkLain || []).filter(l => l && l.url && l.harga);
 const hargaKartu = p => Math.min(p.price, ...linkAktif(p).filter(l => !l.bawah).map(l => l.harga));
 const TIER_CLS = { "S": "tier-s", "A+": "tier-aplus", "A": "tier-a", "B+": "tier-bplus", "B": "tier-b", "C": "tier-c" };
 const TIER_URUT = { "S": 0, "A+": 1, "A": 2, "B+": 3, "B": 4, "C": 5 };
-const RAM_TEKS = { "4 slot": "4 SODIMM", "2 slot": "2 SODIMM", "1 slot": "1 SODIMM", "1 slot + onboard": "Onboard + 1 SODIMM", "Onboard": "Onboard semua" };
+const RAM_TEKS = { "4 slot": "Bisa, 4 slot", "2 slot": "Bisa, 2 slot", "1 slot": "Bisa, 1 slot", "1 slot + onboard": "Bisa, 1 slot", "Onboard": "Gak bisa" };
 
 function namaTampil(p) { const i = info(p); return BEDA.has(p) ? `${i.name} ${kodeCpu(p)}` : i.name; }
 function info(p) {
@@ -294,7 +294,7 @@ function ringkasan(p) {
   spek += `, GPU-nya ${p.specs[1]}, ${p.specs[2]} dan ${p.specs[3]}.`;
   kal.push(spek);
   const fis = [];
-  if (d.ram) fis.push(d.ram === "Onboard" ? "RAM-nya onboard (nempel di board, gak bisa ditambah)" : `RAM-nya ${(RAM_TEKS[d.ram] || d.ram).replace("Onboard", "onboard")}, jadi masih bisa diupgrade`);
+  if (d.ram) fis.push(d.ram === "Onboard" ? "RAM-nya onboard (nempel di board, gak bisa ditambah)" : `RAM-nya masih bisa diupgrade, ada ${d.ram.replace("1 slot + onboard", "1 slot (sebagian RAM-nya onboard)")}`);
   if (d.berat) fis.push(`beratnya sekitar ${String(d.berat).replace(".", ",")} kg`);
   if (d.bodi) fis.push(`bahan bodinya ${d.bodi.toLowerCase()}`);
   if (d.mil === true) fis.push("lolos uji ketahanan MIL-STD-810");
