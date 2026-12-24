@@ -11,7 +11,7 @@ const tanpaSkorGpu = p => /apple|adreno|qualcomm|snapdragon/i.test(p.specs[1] ||
 // Data tetap "2 slot" dst, yang tampil bahasa gampangnya
 const ramTeks = r => !r ? null : ({
   "4 slot": "Bisa, 4 slot", "2 slot": "Bisa, 2 slot", "1 slot": "Bisa, 1 slot",
-  "1 slot + onboard": "Bisa, 1 slot", "Onboard": "Gak bisa"
+  "1 slot + onboard": "Bisa, 1 slot", "Onboard": "Gak bisa", "Mentok 8GB": "Gak bisa"
 })[r] || r;
 // "Sedang" ditampilin "Agak susah", soalnya "Sedang dicari" kebaca kayak lagi dicari
 const PART_TEKS = { "Susah": "Susah", "Sedang": "Agak susah", "Gampang": "Gampang" };
@@ -117,6 +117,9 @@ function sisi(p) {
   const tmp = document.createElement("div");
   tmp.innerHTML = renderCard(p, !!p.sold_out);
   const foto = tmp.querySelector(".card-img-wrap");
+  // Di jendela banding, badge tier cuma label (gak bisa dipencet)
+  const bt = foto.querySelector("button.tier-badge");
+  if (bt) { const sp = document.createElement("span"); sp.className = bt.className; sp.textContent = bt.textContent; bt.replaceWith(sp); }
   const label = tmp.querySelector(".card-highlight");
   if (foto) foto.querySelectorAll("img").forEach(img => img.removeAttribute("loading"));
   const info = parseProduct(p);
@@ -246,6 +249,20 @@ function grafik(p, lain, kunci, judul, info) {
     <div class="dl-bar${o.ini ? " ini" : ""}"><span>${esc(parseProduct(o.x).name)}</span><b>${angka(o.v)}</b><i><u style="width:${Math.max(4, Math.round(o.v / max * 100))}%"></u></i></div>`).join("")}</div>`;
 }
 
+// Kotak "Kenapa Tier ..." (teksnya dari alasan-tier.js)
+function alasanTier(p) {
+  const a = typeof ALASAN_TIER !== "undefined" && ALASAN_TIER[p.id];
+  if (!a || !p.tier) return "";
+  let minus = a.minus || "";
+  if (a.banding) {
+    const x = byId(a.banding[0]), beda = x ? hargaKartu(x) - hargaKartu(p) : 0;
+    const cocok = x && !x.sold_out && (a.banding[1] === "murah" ? beda < 0 : beda > 0);
+    const n = Math.abs(beda);
+    minus = cocok ? minus.replace("{selisih}", n >= 1e6 ? (n / 1e6).toFixed(1).replace(".0", "").replace(".", ",") + " juta" : Math.max(5, Math.round(n / 5000) * 5) + " ribu") : (a.cadangan || a.minus.split(/(?<=\.) /).filter(k => !k.includes("{selisih}")).join(" "));
+  }
+  return `<div class="dl-alasan"><h3>Kenapa Tier ${esc(p.tier)}</h3><h4>Kelebihan</h4><p>${esc(a.plus)}</p>${minus ? `<h4>Kekurangan</h4><p>${esc(minus)}</p>` : ""}</div>`;
+}
+
 let dlFokus = null;
 function jendelaDetail() {
   let ov = document.getElementById("detailOverlay");
@@ -276,6 +293,16 @@ function tutupDetail() {
 }
 window.tutupDetail = tutupDetail;
 
+// Badge tier dipencet: buka Detail langsung di kotak "Kenapa Tier ..."
+window.lihatTier = function (e, id) {
+  e?.stopPropagation?.();
+  if (!document.body.classList.contains("dl-open")) window.bukaDetail(id);
+  const isi = document.getElementById("detailIsi"), kotak = isi?.querySelector(".dl-alasan");
+  if (kotak) isi.scrollTop += kotak.getBoundingClientRect().top - isi.getBoundingClientRect().top - 14;
+  const p = byId(id);
+  if (p && typeof gtag === "function") gtag("event", "klik_tier", { nama_laptop: p.name, kategori: p.category, tier: p.tier });
+};
+
 window.bukaDetail = function (id) {
   const p = byId(id); if (!p) return;
   const ov = jendelaDetail(), info = parseProduct(p), d = dataLaptop(p), lain = hargaMirip(p);
@@ -300,6 +327,7 @@ window.bukaDetail = function (id) {
         ${video ? `<a class="btn btn-video dl-video" href="${esc(video)}" target="_blank" rel="noopener" onclick="trackClick('video', '${nama}', '${p.category}', ${p.price})"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.79 1.53V6.77a4.85 4.85 0 01-1.02-.08z"/></svg> Lihat Video</a>` : ""}
       </div>
     </div>
+    ${alasanTier(p)}
     ${skor ? `<h3 class="dl-judul">Performa</h3><p class="dl-sub">Dibanding laptop ${isBaru(p) ? "baru" : "bekas"} lain di harga mirip</p><div class="dl-grafik">${skor}</div>` : ""}
     ${fisik.some(x => x[1]) ? `<h3 class="dl-judul">Bodi dan upgrade</h3>${kotak(fisik).replace("dl-kotak", "dl-kotak dl-fisik")}` : ""}
     ${skor ? `<p class="dl-catatan">Skor prosesor dari PassMark. Skor GPU rata-rata chip, performa asli tergantung watt dan RAM.</p>` : ""}`;

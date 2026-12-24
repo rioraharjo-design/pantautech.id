@@ -37,6 +37,9 @@ const PRODUCTS = [
     shopUrl:  "https://s.shopee.co.id/AKc8Wy3Nzv",
     toko: "WDComputer.id",
     pilihUtama: [["Type Laptop", "X13 G1 Ryzen 5 16 Gb"], ["STORAGE", "SSD 256GB"]],
+    linkLain: [
+      { url: "https://s.shopee.co.id/1gLCMOcDJb", harga: 5230000, toko: "M6 Store", varian: "SSD 512GB", pilih: [["SERI&PROCESSOR", "X13 G1 R5/4650U PRO"], ["RAM&SSD", "16GB+512GB"]] }
+    ],
     image:    "./LAPTOP 4 JUTA/thinkpad x13.webp"
   },
 
@@ -1696,6 +1699,9 @@ const PRODUCTS = [
     toko:     "Gugel Laptop",
     varianUtama: "T14",
     pilihUtama: [["Seri/Processor", "T14 G2/ R7-5850U"], ["RAM / SSD", "16GB / 256GB"]],
+    linkLain: [
+      { url: "https://s.shopee.co.id/W9EyHbirI", harga: 7361000, toko: "GudangLaptopBTM", pilih: [["Konfigurasi", "AMD RYZEN 7"], ["Penyimpanan", "RAM 16/256 GB SSD"]] }
+    ],
     image:    "./LAPTOP 6 JUTA/ThinkPad T14 G2 AMD.webp"
   },
 

@@ -21,7 +21,7 @@ const JT = 1_000_000;
 // ── Muat data website ───────────────────────────────────────
 const ctx = { window: {}, console };
 vm.createContext(ctx);
-for (const f of ["toko-data.js", "products.js", "spek-banding.js", "video-data.js", "urutan.js"]) {
+for (const f of ["toko-data.js", "products.js", "spek-banding.js", "video-data.js", "urutan.js", "alasan-tier.js"]) {
   const p = path.join(ROOT, f);
   if (!fs.existsSync(p)) continue;
   // const/let di level atas gak nempel ke context, jadi diganti var
@@ -56,7 +56,7 @@ const linkAktif = p => (p.linkLain || []).filter(l => l && l.url && l.harga);
 const hargaKartu = p => Math.min(p.price, ...linkAktif(p).filter(l => !l.bawah).map(l => l.harga));
 const TIER_CLS = { "S": "tier-s", "A+": "tier-aplus", "A": "tier-a", "B+": "tier-bplus", "B": "tier-b", "C": "tier-c" };
 const TIER_URUT = { "S": 0, "A+": 1, "A": 2, "B+": 3, "B": 4, "C": 5 };
-const RAM_TEKS = { "4 slot": "Bisa, 4 slot", "2 slot": "Bisa, 2 slot", "1 slot": "Bisa, 1 slot", "1 slot + onboard": "Bisa, 1 slot", "Onboard": "Gak bisa" };
+const RAM_TEKS = { "4 slot": "Bisa, 4 slot", "2 slot": "Bisa, 2 slot", "1 slot": "Bisa, 1 slot", "1 slot + onboard": "Bisa, 1 slot", "Onboard": "Gak bisa", "Mentok 8GB": "Gak bisa" };
 
 function namaTampil(p) { const i = info(p); return BEDA.has(p) ? `${i.name} ${kodeCpu(p)}` : i.name; }
 function info(p) {
@@ -294,7 +294,7 @@ function ringkasan(p) {
   spek += `, GPU-nya ${p.specs[1]}, ${p.specs[2]} dan ${p.specs[3]}.`;
   kal.push(spek);
   const fis = [];
-  if (d.ram) fis.push(d.ram === "Onboard" ? "RAM-nya onboard (nempel di board, gak bisa ditambah)" : `RAM-nya masih bisa diupgrade, ada ${d.ram.replace("1 slot + onboard", "1 slot (sebagian RAM-nya onboard)")}`);
+  if (d.ram) fis.push(d.ram === "Onboard" ? "RAM-nya onboard (nempel di board, gak bisa ditambah)" : d.ram === "Mentok 8GB" ? "RAM-nya mentok di 8GB, gak bisa ditambah lagi" : `RAM-nya masih bisa diupgrade, ada ${d.ram.replace("1 slot + onboard", "1 slot (sebagian RAM-nya onboard)")}`);
   if (d.berat) fis.push(`beratnya sekitar ${String(d.berat).replace(".", ",")} kg`);
   if (d.bodi) fis.push(`bahan bodinya ${d.bodi.toLowerCase()}`);
   if (d.mil === true) fis.push("lolos uji ketahanan MIL-STD-810");
@@ -302,6 +302,25 @@ function ringkasan(p) {
   if (i.teknik) kal.push("Laptop ini masuk kategori workstation, cocok buat aplikasi desain, CAD, dan render.");
   else if (i.gaming) kal.push("Ada GPU terpisah (dGPU), jadi lebih kuat buat game dan render dibanding laptop yang cuma pakai iGPU.");
   return kal;
+}
+
+// Kotak "Kenapa Tier ..." (teks dari alasan-tier.js, aturannya sama kayak alasanTier di bandingin.js)
+function alasanTier(p) {
+  const a = (ctx.ALASAN_TIER || {})[p.id];
+  if (!a || !p.tier || habis(p)) return "";
+  let minus = a.minus || "";
+  if (a.banding) {
+    const x = byId(a.banding[0]), beda = x ? hargaKartu(x) - hargaKartu(p) : 0;
+    const cocok = x && !habis(x) && (a.banding[1] === "murah" ? beda < 0 : beda > 0);
+    const n = Math.abs(beda);
+    minus = cocok
+      ? minus.replace("{selisih}", n >= 1e6 ? (n / 1e6).toFixed(1).replace(".0", "").replace(".", ",") + " juta" : Math.max(5, Math.round(n / 5000) * 5) + " ribu")
+      : (a.cadangan || minus.split(/(?<=\.) /).filter(k => !k.includes("{selisih}")).join(" "));
+  }
+  return `<section class="seo-blok" id="kenapa-tier">
+      <h2>Kenapa Tier <span>${esc(p.tier)}</span></h2>
+      <div class="dl-alasan dt-alasan"><h3>Kelebihan</h3><p>${esc(a.plus)}</p>${minus ? `<h3>Kekurangan</h3><p>${esc(minus)}</p>` : ""}</div>
+    </section>`;
 }
 
 // Data fisik dan skor: kotak-kotak, yang datanya kosong gak ditampilkan
@@ -361,14 +380,14 @@ function halamanLaptop(p) {
     ? `<a class="btn btn-video" href="${esc(linkVideo)}" target="_blank" rel="noopener" data-video data-nama="${esc(p.name)}" data-kategori="${esc(p.category)}" data-harga="${h}">${IKON_TIKTOK} Video</a>` : "";
   const LABEL = ["Prosesor", "GPU", "RAM", "Penyimpanan"];
   const grafik = grafikSkor(p, banding, "cpu1", "Skor single core") + grafikSkor(p, banding, "cpu", "Skor multi core") + grafikSkor(p, banding, "gpu", "Skor GPU");
-  const fisik = kotakData(p);
+  const fisik = kotakData(p), alasan = alasanTier(p);
 
   const isi = `
     <nav class="seo-crumb" aria-label="Lokasi halaman"><a href="/">Katalog</a><i>/</i>${r ? `<a href="/${r.slug}/">Laptop ${r.judul}</a><i>/</i>` : ""}<span>${esc(i.name)}</span></nav>
     <article class="dt${habis(p) ? " dt-habis" : ""}">
       <div class="dt-foto">
         <img src="${gambar(p)}" alt="${esc(i.name)} ${kond.toLowerCase()}" width="640" height="400">
-        ${badgeTier(p)}${badgeKondisi(p)}${badgePakai(i)}${habis(p) ? "" : tandaToko(p)}
+        ${alasan ? `<a class="tier-badge ${TIER_CLS[p.tier] || ""}" href="#kenapa-tier" aria-label="Tier ${esc(p.tier)}, lihat alasannya">Tier ${esc(p.tier)}</a>` : badgeTier(p)}${badgeKondisi(p)}${badgePakai(i)}${habis(p) ? "" : tandaToko(p)}
       </div>
       <div class="dt-info">
         ${i.tags.length ? `<p class="card-highlight">${esc(i.tags.join(" / "))}</p>` : ""}
@@ -383,6 +402,7 @@ function halamanLaptop(p) {
         <p class="stock-check dt-cek">${TGL_STOK ? `Stok terakhir dicek: ${esc(TGL_STOK)}` : ""}</p>`}
       </div>
     </article>
+    ${alasan}
     ${alt ? `<section class="seo-blok">
       <h2 id="alternatif">Alternatif yang masih ada</h2>
       ${p.alternatif_alasan ? `<p class="seo-sub">${esc(p.alternatif_alasan)}</p>` : ""}

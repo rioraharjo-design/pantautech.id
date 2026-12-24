@@ -189,7 +189,9 @@ function renderCard(p, isSoldOut = false) {
     <article class="card${isSoldOut ? " card-sold-out" : ""}" id="produk-${p.id}">
       <div class="card-img-wrap">
         <img src="${p.image}" alt="${info.name}" class="card-img" loading="lazy" />
-        ${tier ? `<span class="tier-badge ${tier.cls}">${tier.label}</span>` : ""}
+        ${!tier ? "" : typeof ALASAN_TIER !== "undefined" && ALASAN_TIER[p.id]
+          ? `<button type="button" class="tier-badge ${tier.cls}" onclick="lihatTier(event, '${p.id}')" aria-label="${tier.label}, lihat alasannya">${tier.label}</button>`
+          : `<span class="tier-badge ${tier.cls}">${tier.label}</span>`}
         <span class="badge ${meta.cls}">${meta.label}</span>
         ${usecaseBadges ? `<div class="badge-use-row">${usecaseBadges}</div>` : ""}
         ${isSoldOut ? `<span class="badge-habis">Habis</span>` : logoStack(p)}
