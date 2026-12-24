@@ -98,28 +98,28 @@ const ALASAN_TIER = {
     minus: "Prosesornya lebih lemot dari ThinkPad T14 Gen 1 Ryzen 5 yang {selisih} lebih murah.", banding: [4, "murah"] },
   // ThinkPad T14 Gen 2 (INTEL)
   13: { plus: "Single core kenceng, layar 14 inci, dan RAM masih bisa diupgrade.",
-    minus: "Multi corenya kalah, nambah {selisih} dapet ThinkPad L14 Gen 2 Ryzen 5 yang hampir 1,5x lebih kenceng.", banding: [2026111001, "mahal"] },
+    minus: "Multi corenya kalah, nambah {selisih} dapet ThinkPad T14 Gen 2 Ryzen 5 yang hampir 1,5x lebih kenceng.", banding: [225, "mahal"] },
   // HP Elitebook 845 G7
   233213333: { plus: "Layar 14 inci di bodi 1,33 kg, dan 2 slot RAM jadi gampang diupgrade.",
     minus: "Lebih mahal {selisih} dari ThinkPad T14 Gen 1 Ryzen 5, padahal prosesornya sama.", banding: [4, "murah"] },
   // ThinkPad T14 Gen 1 Ryzen 7
   2223235: { plus: "Prosesor 8 core, layar 14 inci, dan RAM 16GB yang masih bisa diupgrade.",
-    minus: "Single corenya kalah dari ThinkPad L14 Gen 2 Ryzen 5 di harga mirip." },
+    minus: "Single corenya kalah dari ThinkPad T14 Gen 2 Ryzen 5 di harga mirip." },
   // Dell Latitude 5420
   2026120404: { plus: "SSD udah 512GB, 2 slot RAM jadi gampang diupgrade, dan beratnya 1,37 kg.",
-    minus: "Multi corenya kalah, nambah {selisih} dapet ThinkPad L14 Gen 2 Ryzen 5 yang sekitar 1,5x lebih kenceng.", banding: [2026111001, "mahal"] },
+    minus: "Multi corenya kalah, nambah {selisih} dapet ThinkPad T14 Gen 2 Ryzen 5 yang sekitar 1,5x lebih kenceng.", banding: [225, "mahal"] },
   // HP Zbook 15U G5 (TEKNIK)
   23564: { plus: "Ada dGPU Radeon Pro 2GB buat desain dan 3D ringan, plus 2 slot RAM.",
     minus: "Nambah {selisih} dapet HP ZBook 15U G6 dengan VRAM 4GB dan SSD 512GB.", banding: [2026102313, "mahal"] },
   // ThinkPad L14 Gen 2 Ryzen 5
-  2026111001: { plus: "Prosesor kenceng di 5 jutaan, layar 14 inci, dan 2 slot RAM jadi gampang diupgrade.",
-    minus: "Beratnya 1,59 kg, lebih berat dari Dell Latitude 5420 yang 1,37 kg." },
+  2026111001: { plus: "SSD udah 512GB, layar 14 inci, dan 2 slot RAM jadi gampang diupgrade.",
+    minus: "Lebih mahal {selisih} dari ThinkPad L14 Gen 2 Ryzen 7 yang lebih kenceng.", banding: [224245, "murah"] },
   // ThinkPad L14 Gen 1 Ryzen 7
   2026102307: { plus: "Prosesor 8 core, RAM udah 16GB, dan 2 slot jadi gampang diupgrade.",
-    minus: "Single corenya kalah dari ThinkPad L14 Gen 2 Ryzen 5 di harga mirip." },
+    minus: "Single corenya kalah dari ThinkPad T14 Gen 2 Ryzen 5 di harga mirip." },
   // ThinkPad T14 Gen 2 Ryzen 5
   225: { plus: "Prosesor kenceng di 5 jutaan, layar 14 inci, RAM bisa diupgrade, dan sparepart gampang dicari.",
-    minus: "Cuma ada 1 slot RAM, sementara ThinkPad L14 Gen 2 Ryzen 5 punya 2 slot." },
+    minus: "Cuma ada 1 slot RAM, sementara ThinkPad L14 Gen 1 Ryzen 7 di harga mirip punya 2 slot." },
   // HP Zbook 15U G6 (TEKNIK)
   2026102313: { plus: "Ada dGPU Radeon Pro 4GB buat desain dan 3D ringan, SSD 512GB, dan 2 slot RAM.",
     minus: "Prosesornya 4 core, kalah kenceng buat render dibanding laptop Ryzen 5 di harga mirip." },

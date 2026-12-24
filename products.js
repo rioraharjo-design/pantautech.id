@@ -1,23 +1,23 @@
 const PRODUCTS = [
 
 
-  // Tier S: Prosesor sama kayak ThinkPad T14 Gen 2 Ryzen 5 (5,96jt, S) tapi 291 ribu lebih murah, RAM 2 slot SODIMM jadi gampang diupgrade. Bodinya 130 gram lebih berat dari T14 Gen 2
+  // Tier S: 6,56jt, prosesor sama kayak ThinkPad T14 Gen 2 Ryzen 5, SSD 512GB, RAM 2 slot SODIMM. Varian 256GB (5,89jt) habis di Gugel 24 Des 2026, sementara pakai 512GB. ThinkPad L14 Gen 2 Ryzen 7 256GB (6,46jt, S) lebih murah dan lebih kenceng, tapi keputusan Rio 24 Des 2026: tetap S dan tetap Pilihan Mimin karena SSD 512GB itu nilai plus
   {
     id: 2026111001,
     name: "ThinkPad L14 Gen 2 Ryzen 5 (PILIHAN MIMIN)",
     category: "bekas",
     tier: "S",
-    price: 5895000,
+    price: 6560000,
     specs: [
       "AMD Ryzen 5 Pro 5650U",
       "Radeon Vega 7",
       "RAM 16GB",
-      "SSD 256GB"
+      "SSD 512GB"
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/1qdTPZ18IV",
     toko:     "Gugel Laptop",
-    pilihUtama: [["Seri/Processor", "L14 G2/ R5-5650U"], ["RAM / SSD", "16GB / 256GB"]],
+    pilihUtama: [["Seri/Processor", "L14 G2/ R5-5650U"], ["RAM / SSD", "16GB / 512GB"]],
     image:    "./LAPTOP 5 JUTA/ThinkPad L14 Gen 2 Ryzen 5 5 Juta.webp"
   },
 
@@ -364,7 +364,7 @@ const PRODUCTS = [
     toko:     "AJ Komputer",
     image:    "./LAPTOP 4 JUTA/ThinkPad L14 Gen 1 Ryzen 5 4 Juta.webp"
   },
-  // Tier A+: 5,77jt, 14 inci, SSD 512GB, dan 2 slot SODIMM. ThinkPad L14 Gen 2 Ryzen 5 (5,89jt, S) multi core-nya lebih kenceng tapi SSD 256GB | Listing cuma nulis i5 Gen 11, diisi i5-1145G7 (paling umum di 5420)
+  // Tier A+: 5,77jt, 14 inci, SSD 512GB, dan 2 slot SODIMM. ThinkPad T14 Gen 2 Ryzen 5 (5,96jt, S) multi core-nya lebih kenceng tapi SSD 256GB | Listing cuma nulis i5 Gen 11, diisi i5-1145G7 (paling umum di 5420)
   {
     id: 2026120404,
     name: "Dell Latitude 5420",
@@ -1233,7 +1233,7 @@ const PRODUCTS = [
     image:    "./LAPTOP 3 JUTA/Dell Latitude 7410 3 Juta.webp"
   },
 
-  // Tier A+: 5,9 juta, Ryzen 7 4750U setara Ryzen 5 5650U dan ada 2 slot RAM. Tapi L14 Gen 2 Ryzen 5 lebih murah (5,7 juta) dan lebih baru
+  // Tier A+: 5,9 juta, Ryzen 7 4750U setara Ryzen 5 5650U dan ada 2 slot RAM. Tapi T14 Gen 2 Ryzen 5 (5,96 juta, S) harganya mirip dan lebih baru
   {
     id: 2026102307,
     name: "ThinkPad L14 Gen 1 Ryzen 7",
