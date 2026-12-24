@@ -91,7 +91,7 @@ function data(p) {
   return {
     cpu1: cari(SKOR_CPU1, p.specs[0]),
     cpu: cari(SKOR_CPU, p.specs[0]),
-    gpu: tanpaGpu ? "na" : DGPU.test(p.specs[1]) ? cari(SKOR_GPU, p.specs[1]) : cari(SKOR_IGPU, p.specs[0]),
+    gpu: f.gpu != null ? f.gpu : tanpaGpu ? "na" : DGPU.test(p.specs[1]) ? cari(SKOR_GPU, p.specs[1]) : cari(SKOR_IGPU, p.specs[0]),
     berat: f.berat ?? null, bodi: f.bodi ?? null, mil: f.mil ?? null, ram: f.ram ?? null
   };
 }

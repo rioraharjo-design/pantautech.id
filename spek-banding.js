@@ -45,7 +45,7 @@ const SKOR_CPU = [
   ["i5-12450h", 15821], ["226v", 17944], ["ultra 7 255h", 30754], ["258v", 18893],
   ["ryzen 5 240", 22554], ["ryzen 7 170", 20465], ["a18 pro", 11806], ["ai 7 445", 18214],
   ["i5-10310u", 5955], ["3200u", 3696], ["i3-1115g4", 5793], ["n4020", 1532],
-  ["i7-8565u", 5931], ["7535hs", 17520], ["i7-1270p", 16071], ["5 115u", 11735],
+  ["i7-8565u", 5931], ["i7-8550u", 5795], ["7535hs", 17520], ["i7-1270p", 16071], ["5 115u", 11735],
   ["i3-1315u", 10946], ["i5-1335u", 13709], ["3 100u", 12207], ["10850h", 11452],
   ["ai 5 340", 19686], ["5 225h", 27844], ["7840u", 24323], ["8840hs", 24460],
   ["ultra 5 325", 18994]
@@ -72,7 +72,7 @@ const SKOR_CPU1 = [
   ["x1-26-100", 2863], ["5 135h", 3458], ["i7-1260p", 3188], ["i7-12700h", 3478], ["i7-11850h", 3030],
   ["5600h", 2868], ["i5-12450h", 3265], ["226v", 3753], ["ultra 7 255h", 4309], ["258v", 4010],
   ["ryzen 5 240", 3669], ["ryzen 7 170", 3154], ["a18 pro", 4076], ["ai 7 445", 3610], ["i5-10310u", 2102],
-  ["3200u", 1761], ["i3-1115g4", 2532], ["n4020", 1122], ["i7-8565u", 2087], ["7535hs", 3093],
+  ["3200u", 1761], ["i3-1115g4", 2532], ["n4020", 1122], ["i7-8565u", 2087], ["i7-8550u", 2001], ["7535hs", 3093],
   ["i7-1270p", 3226], ["5 115u", 3166], ["i3-1315u", 3255], ["i5-1335u", 3238], ["3 100u", 3459],
   ["10850h", 2658], ["ai 5 340", 3705], ["5 225h", 4251], ["7840u", 3535], ["8840hs", 3568],
   ["ultra 5 325", 3771]
@@ -133,6 +133,7 @@ const SKOR_GPU = [
   ["t1200", 3492], ["t1000", 3123], ["t2000", "na"], ["t550", 2021], ["t500", 1814],
   ["p520", 999], ["p1000", 1395], ["p2000", 2046], ["p3200", 4155], ["p4000", "na"],
   ["m2200", 1724], ["m1200", "na"], ["m2000m", "na"], ["5500m", 4209], ["wx3200", 956],
+  ["wx3100", 820], ["wx 3100", 820],
   ["wx 3200", 956]
 ];
 
@@ -158,6 +159,7 @@ const SKOR_IGPU = [
 
 // Data fisik bagian 1-3 + susulan (Claude Chrome, 17 sampai 18-12-2026). Sumber utama PSREF Lenovo, spek resmi Dell/HP/Asus/Axioo, sisanya notebookcheck.
 // Berat = konfigurasi yang paling umum dijual (FHD biasa, X240/X270 dua baterai). Data yang gak ketemu dikosongin.
+// gpu = skor GPU khusus laptop itu, dipakai kalau skornya beda dari rata-rata chip (contoh: Arc yang RAM bawaannya cuma 1 keping).
 const FISIK = {
   2026111001: { berat: 1.59, bodi: "Plastik + rangka magnesium", mil: true, ram: "2 slot" },
   10123232: { berat: 1.29, bodi: "Tutup plastik serat kaca, bodi magnesium-aluminium", mil: true, ram: "Onboard" },
@@ -280,10 +282,10 @@ const FISIK = {
   212322: { berat: 1.4, bodi: "Plastik", mil: true, ram: "2 slot" },
   140: { berat: 1.23, bodi: "Aluminium", mil: false, ram: "Onboard" },
   25364: { berat: 2.11, bodi: "Plastik", ram: "2 slot" },
-  180000002: { berat: 1.29, bodi: "Aluminium", mil: true, ram: "2 slot" },
-  22211: { berat: 1.43, bodi: "Tutup aluminium, bodi plastik", mil: true, ram: "2 slot" },
+  180000002: { berat: 1.29, bodi: "Aluminium", mil: true, ram: "2 slot", gpu: 2466 },
+  22211: { berat: 1.43, bodi: "Tutup aluminium, bodi plastik", mil: true, ram: "2 slot", gpu: 2466 },
   213242434343: { berat: 1.95, bodi: "Plastik", ram: "1 slot + onboard" },
-  2132422243434: { mil: false },
+  2132422243434: { mil: false, ram: "2 slot" },
   21235235324234: { berat: 1.99, bodi: "Plastik", mil: false, ram: "2 slot" },
   2132423235234: { berat: 2.5, bodi: "Plastik", ram: "2 slot" },
   213242323435234: { berat: 1.9, bodi: "Plastik", ram: "1 slot + onboard" },
@@ -303,16 +305,16 @@ const FISIK = {
   23564: { berat: 1.91, bodi: "Aluminium + magnesium", mil: true, ram: "2 slot" },
   17: { berat: 1.27, mil: true, ram: "2 slot" },
   83: { berat: 2.5, bodi: "Tutup plastik serat kaca, bawah magnesium-aluminium", mil: true, ram: "4 slot" },
-  20: { berat: 1.18, bodi: "Tutup aluminium", mil: true, ram: "Onboard" },
+  20: { berat: 1.18, bodi: "Aluminium", mil: true, ram: "Onboard" },
   25: { berat: 1.24, bodi: "Tutup serat karbon, bawah magnesium", ram: "Onboard" },
   22: { berat: 1.4, bodi: "Plastik", mil: true, ram: "1 slot + onboard" },
   28: { berat: 1.46, bodi: "Tutup logam, bodi plastik", ram: "2 slot" },
   29: { berat: 1.4, bodi: "Plastik", mil: true, ram: "2 slot" },
-  8: { berat: 1.25, bodi: "Plastik", mil: false, ram: "2 slot" },
+  8: { berat: 1.25, bodi: "Plastik", mil: false, ram: "2 slot", gpu: "na" },
   100: { berat: 2.74, bodi: "Plastik serat kaca", mil: true, ram: "4 slot" },
   32: { berat: 1.37, bodi: "Plastik", mil: true, ram: "Onboard" },
   36: { berat: 3.4, bodi: "Tutup plastik serat kaca, bawah magnesium-aluminium", mil: true, ram: "4 slot" },
-  31: { bodi: "Logam", mil: false },
+  31: { berat: 1.55, bodi: "Logam", mil: false, ram: "2 slot" },
   160: { berat: 1.34, bodi: "Tutup dan bawah aluminium", mil: false, ram: "2 slot" },
   120: { berat: 1.34, bodi: "Aluminium", ram: "Onboard" },
   170: { berat: 1.7, bodi: "Tutup serat karbon/kaca, bawah aluminium", mil: true, ram: "2 slot" },
@@ -328,10 +330,12 @@ const FISIK = {
   2026112013: { berat: 1.59, bodi: "Plastik + serat karbon", ram: "2 slot" },
   2026110501: { berat: 2.38, bodi: "Plastik", ram: "2 slot" },
   2026102403: { berat: 1.95, bodi: "Plastik", mil: true, ram: "2 slot" },
-  2026111101: { berat: 1.33 },
+  2026111101: { berat: 1.33, ram: "1 slot" },
+  223223123411: { berat: 1.5, bodi: "Plastik", ram: "2 slot" },
+  92: { berat: 1.5 },
   912312311: { berat: 1.38, bodi: "Plastik", mil: false, ram: "2 slot" },
   26: { mil: false },
-  7: { mil: false },
+  7: { berat: 1.55, mil: false, ram: "2 slot" },
   110: { berat: 1.4 },
   201: { ram: "Onboard" }
 };

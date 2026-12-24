@@ -1342,7 +1342,7 @@ const PRODUCTS = [
     image:    "./LAPTOP 5 JUTA/Dell Latitude 5330 5 Juta.webp"
   },
 
-  // Tier A+: Upgrade dari ZBook 15U G5 (5,77jt, A+): SSD 512GB, nambah 208 ribu. Tetap A+ karena ThinkPad P51 M2200 (6,08jt, A+) cuma 95 ribu lebih mahal dengan prosesor seri H dan Quadro yang lebih kuat
+  // Tier A+: Upgrade dari ZBook 15U G5 (5,77jt, A): VRAM 4GB dan SSD 512GB, nambah 208 ribu. Tetap A+ karena ThinkPad P51 M2200 (6,08jt, A+) cuma 95 ribu lebih mahal dengan prosesor seri H dan Quadro yang lebih kuat
   {
     id: 2026102313,
     name: "HP Zbook 15U G6 (TEKNIK)",
@@ -3013,7 +3013,7 @@ const PRODUCTS = [
     ],
     image:    "./LAPTOP 3 JUTA/ThinkPad T495.webp"
   },
-  // Tier A: Tetap A. 4,4 juta, setara T480s dan Latitude 5400 di harga mirip
+  // Tier A: Tetap A. 4,4 juta, setara T480s dan Latitude 5400 di harga mirip. Latitude 7400 gak pernah pakai i5-8250U, i5 gen 8-nya 8265U atau 8365U (spec sheet Dell)
   {
     id: 2,
     name: "Dell Latitude 7400",
@@ -3021,7 +3021,7 @@ const PRODUCTS = [
     tier: "A",
     price: 4375000,
     specs: [
-      "Intel Core i5-8250U",
+      "Intel Core i5-8265U",
       "Intel UHD Graphics 620",
       "RAM 16GB",
       "SSD 256GB"
@@ -3194,15 +3194,16 @@ const PRODUCTS = [
     pilihUtama: [["Color", "4GB WIN"], ["PAKET", "TANPA ANTIGORES"]],
     image:    "./LAPTOP 3 JUTA/Axioo Hype 1.webp"
   },
-      {
+  // Tier A: turun dari A+ (24 Des 2026). G5 aslinya WX3100 2GB dan i7-8550U/8650U (HP QuickSpecs), bukan spek G6. Nambah 208rb udah dapet G6 VRAM 4GB dan SSD 512GB. Tipe i7 gak ketulis di listing, diisi 8550U
+  {
     id: 23564,
     name: "HP Zbook 15U G5 (TEKNIK)",
     category: "bekas",
-    tier: "A+",
+    tier: "A",
     price: 5773000,
     specs: [
-      "Intel Core i7-8565U",
-      "Radeon Pro WX3200",
+      "Intel Core i7-8550U",
+      "Radeon Pro WX3100 2GB",
       "RAM 16GB",
       "SSD 256GB"
     ],
@@ -3378,12 +3379,13 @@ const PRODUCTS = [
     pilihUtama: [["Variasi", "Standard"]],
     image:    "./LAPTOP 8 JUTA/Asus Expertbook.webp"
   },
-  // 15 des saya ubah ini tier a+ karena mirip sama advan workplus ai Tier A: Restok 14 Des. Core Ultra 5 125H kencang dan RAM DDR5 SODIMM bisa ditambah, tapi baru 8GB/256GB. Axioo Hype 7 AMD X8-1 (9,88jt, S) cuma beda dikit udah dapet 16GB/512GB dan prosesor lebih kencang
+  // Tier A: turun dari A+ (24 Des 2026). RAM bawaan 8GB, padahal iGPU Arc butuh 16GB dual channel. Axioo Hype 5 AMD X6-11 (8,58jt, S) lebih murah dan udah 16GB dual channel
+  // Catatan lama: restok 14 Des. Core Ultra 5 125H kencang dan RAM DDR5 SODIMM bisa ditambah, tapi baru 8GB/256GB. Axioo Hype 7 AMD X8-1 (9,88jt, S) cuma beda dikit udah dapet 16GB/512GB dan prosesor lebih kencang
   {
     id: 8,
     name: "Axioo Hype Ai 5",
     category: "odm",
-    tier: "A+",
+    tier: "A",
     price: 9240000,
     specs: [
       "Intel Ultra 5 125H",
@@ -3442,7 +3444,7 @@ const PRODUCTS = [
     tier: "S",
     price: 8035000,
     specs: [
-      "Intel Xeon E3-1535M",
+      "Intel Xeon E3-1535M v6",
       "Nvidia Quadro P4000 8GB",
       "RAM 16GB",
       "SSD 256GB"
@@ -3651,7 +3653,7 @@ const PRODUCTS = [
     image:    "./LAPTOP 5 JUTA/ThinkPad P52.webp"
   },
 
-  // Tier B+: Laptop baru termurah yang masih layak buat kerja ringan. Intel N100 4 core jauh di atas Celeron N4020 punya Axioo Hype 1 (4,38jt, C) dan 475 ribu lebih murah. Tapi SSD cuma 128GB dan RAM onboard
+  // Tier B+: Laptop baru termurah yang masih layak buat kerja ringan. Intel N100 4 core jauh di atas Celeron N4020 punya Axioo Hype 1 (4,38jt, C) dan 475 ribu lebih murah. Tapi penyimpanannya eMMC 128GB (bukan SSD) dan layar HD. RAM 1 slot, maks 16GB, ada slot SSD kosong
   {
     id: 2026111101,
     name: "Advan T-Book",
@@ -3662,7 +3664,7 @@ const PRODUCTS = [
       "Intel N100",
       "Intel UHD Graphics",
       "RAM 8GB",
-      "SSD 128GB"
+      "eMMC 128GB"
     ],
     videoUrl: "https://www.tiktok.com/@pantautech.id/",
     shopUrl:  "https://s.shopee.co.id/BVHBvcACt",

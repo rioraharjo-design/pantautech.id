@@ -34,7 +34,7 @@ function dataLaptop(p) {
     cpu1: cari(typeof SKOR_CPU1 !== "undefined" ? SKOR_CPU1 : [], p.specs[0]),
     cpu: cari(typeof SKOR_CPU !== "undefined" ? SKOR_CPU : [], p.specs[0]),
     // dGPU dicari dari nama GPU, iGPU dicari dari prosesornya (iGPU ikut chip prosesor)
-    gpu: tanpaSkorGpu(p) ? "na"
+    gpu: f.gpu != null ? f.gpu : tanpaSkorGpu(p) ? "na"
       : DGPU.test(p.specs[1]) ? cari(typeof SKOR_GPU !== "undefined" ? SKOR_GPU : [], p.specs[1])
       : cari(typeof SKOR_IGPU !== "undefined" ? SKOR_IGPU : [], p.specs[0]),
     berat: f.berat ?? null, bodi: f.bodi ?? null, mil: f.mil ?? null, ram: f.ram ?? null,

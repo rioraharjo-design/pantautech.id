@@ -65,7 +65,7 @@ const ALASAN_TIER = {
     minus: "RAM onboard, gak bisa diupgrade, dan sparepart susah dicari." },
   // Dell Latitude 7400
   2: { plus: "Layar 14 inci di bodi 1,35 kg, RAM udah 16GB, dan masih bisa diupgrade.",
-    minus: "Lebih mahal {selisih} dari Dell Latitude 5400, padahal kencengnya hampir sama.", banding: [224, "murah"] },
+    minus: "Lebih mahal {selisih} dari Dell Latitude 5400, padahal prosesornya sama.", banding: [224, "murah"] },
   // ThinkPad T495
   224454: { plus: "Layar 14 inci, RAM bisa diupgrade, dan iGPUnya lebih kenceng dari ThinkPad T490.",
     minus: "Prosesornya kalah, nambah {selisih} dapet ThinkPad X13 Gen 1 yang multi corenya sekitar 1,7x lebih kenceng.", banding: [10123232, "mahal"] },
@@ -109,8 +109,8 @@ const ALASAN_TIER = {
   2026120404: { plus: "SSD udah 512GB, 2 slot RAM jadi gampang diupgrade, dan beratnya 1,37 kg.",
     minus: "Multi corenya kalah, nambah {selisih} dapet ThinkPad L14 Gen 2 Ryzen 5 yang sekitar 1,5x lebih kenceng.", banding: [2026111001, "mahal"] },
   // HP Zbook 15U G5 (TEKNIK)
-  23564: { plus: "Ada dGPU Radeon Pro buat desain dan 3D ringan, plus 2 slot RAM.",
-    minus: "Nambah {selisih} dapet HP ZBook 15U G6 yang SSDnya udah 512GB.", banding: [2026102313, "mahal"] },
+  23564: { plus: "Ada dGPU Radeon Pro 2GB buat desain dan 3D ringan, plus 2 slot RAM.",
+    minus: "Nambah {selisih} dapet HP ZBook 15U G6 dengan VRAM 4GB dan SSD 512GB.", banding: [2026102313, "mahal"] },
   // ThinkPad L14 Gen 2 Ryzen 5
   2026111001: { plus: "Prosesor kenceng di 5 jutaan, layar 14 inci, dan 2 slot RAM jadi gampang diupgrade.",
     minus: "Beratnya 1,59 kg, lebih berat dari Dell Latitude 5420 yang 1,37 kg." },
@@ -232,8 +232,8 @@ const ALASAN_TIER = {
   2026110415: { plus: "Beratnya cuma 1,12 kg, layar 14 inci, dan SSD 512GB.",
     minus: "RAM onboard, gak bisa diupgrade. ThinkPad T14s Gen 3 Ryzen 7 {selisih} lebih murah dengan multi core dan iGPU yang lebih kenceng.", banding: [34322420, "murah"] },
   // Advan T-Book
-  2026111101: { plus: "Baru dan garansi resmi di 3 jutaan, prosesornya lebih kenceng dari Celeron.",
-    minus: "SSD cuma 128GB dan RAM onboard, gak bisa diupgrade." },
+  2026111101: { plus: "Baru dan garansi resmi di 3 jutaan, prosesornya lebih kenceng dari Celeron, dan RAM masih bisa diupgrade.",
+    minus: "Penyimpanannya eMMC 128GB yang lebih lemot dari SSD, dan layarnya masih HD." },
   // Axioo Hype 1 (WAJIB NONTON VIDEO)
   234: { plus: "Baru dan garansi resmi, dan RAM masih bisa diupgrade.",
     minus: "Prosesor Celeron dan RAM cuma 4GB. Advan T-Book {selisih} lebih murah dengan multi core 3x lebih kenceng dan RAM 8GB.", banding: [2026111101, "murah"] },
@@ -253,7 +253,7 @@ const ALASAN_TIER = {
   2232411: { plus: "SSD 512GB, 2 slot RAM jadi gampang diupgrade, dan beratnya cuma 1,3 kg.",
     minus: "Prosesornya lebih lemot dari Axioo Hype 5 AMD X5-2 yang {selisih} lebih murah.", banding: [6, "murah"] },
   // Advan Workplus Heritage
-  7: { plus: "Baru dan garansi resmi, prosesor kenceng, dan iGPU Radeon 660M.",
+  7: { plus: "Baru dan garansi resmi, prosesor kenceng, dan 2 slot RAM jadi gampang diupgrade.",
     minus: "RAM cuma 8GB. Nambah {selisih} dapet Axioo Hype 5 AMD X6-11 dengan RAM 16GB.", banding: [2234320, "mahal"],
     cadangan: "RAM cuma 8GB, perlu nambah ke 16GB supaya performa lebih maksimal." },
   // Axioo Hype 5 AMD X5-2 RAM 16GB
@@ -269,10 +269,10 @@ const ALASAN_TIER = {
   22: { plus: "Single core kenceng, SSD 512GB, dan RAM masih bisa diupgrade.",
     minus: "RAM cuma 8GB, perlu nambah ke 16GB supaya performa lebih maksimal." },
   // Axioo Hype Ai 5
-  8: { plus: "iGPU Intel Arc yang kenceng, 2 slot RAM jadi gampang diupgrade, dan beratnya cuma 1,25 kg.",
-    minus: "RAM cuma 8GB, perlu nambah ke 16GB supaya performa lebih maksimal." },
+  8: { plus: "2 slot RAM jadi gampang diupgrade, dan beratnya cuma 1,25 kg.",
+    minus: "RAM cuma 8GB, jadi iGPU Arcnya belum jalan penuh sebelum RAMnya 16GB dual channel. Axioo Hype 5 AMD X6-11 {selisih} lebih murah dengan RAM udah 16GB.", banding: [2234320, "murah"] },
   // Advan Workplus Ai
-  31: { plus: "Prosesor 8 core paling kenceng di laptop baru 9 jutaan, dan SSD 512GB.",
+  31: { plus: "Prosesor 8 core paling kenceng di laptop baru 9 jutaan, SSD 512GB, dan 2 slot RAM jadi gampang diupgrade.",
     minus: "RAM cuma 8GB, sementara Axioo Hype 7 AMD X8-1 di harga mirip udah 16GB." },
   // Asus Expertbook P1 P1403CVA
   29: { plus: "Single core kenceng, SSD 512GB, dan 2 slot RAM jadi gampang diupgrade.",
@@ -296,14 +296,14 @@ const ALASAN_TIER = {
   170000002: { plus: "Single core dan iGPU Arc 130V yang kenceng, beratnya cuma 1,27 kg.",
     minus: "RAM onboard, gak bisa diupgrade." },
   // Asus Expertbook P3 G1
-  22211: { plus: "Prosesor paling kenceng di laptop baru 16 jutaan, iGPU Arc 140T, dan 2 slot RAM jadi gampang diupgrade.",
-    minus: "Beratnya 1,43 kg, lebih berat dari Asus Expertbook P5405CSA yang 1,27 kg." },
+  22211: { plus: "Prosesor paling kenceng di laptop baru 16 jutaan, dan 2 slot RAM jadi gampang diupgrade.",
+    minus: "RAM bawaannya umumnya cuma 1 keping, jadi iGPU Arcnya baru jalan penuh kalau ditambah 1 keping lagi. Beratnya 1,43 kg, lebih berat dari Asus Expertbook P5405CSA yang 1,27 kg." },
   // HP Omnibook 3 14-HV0036AU
   2132422243434: { plus: "Single core kenceng, RAM 16GB, dan SSD 512GB.",
     minus: "Asus Expertbook P3 G1 {selisih} lebih murah dengan prosesor dan iGPU yang lebih kenceng.", banding: [22211, "murah"] },
   // Asus Expertbook P5406CCA
   180000002: { plus: "Layar OLED dengan warna 100% DCI-P3, bodi full aluminium, beratnya 1,29 kg, dan 2 slot RAM jadi gampang diupgrade.",
-    minus: "Lebih mahal {selisih} dari Asus Expertbook P3 G1, padahal prosesor, RAM, dan SSDnya sama.", banding: [22211, "murah"] },
+    minus: "RAM bawaannya umumnya cuma 1 keping, jadi iGPU Arcnya baru jalan penuh kalau ditambah 1 keping lagi. Lebih mahal {selisih} dari Asus Expertbook P3 G1, padahal prosesor, RAM, dan SSDnya sama.", banding: [22211, "murah"] },
   // Asus TUF A16 FA607NUG
   170000001: { plus: "RTX 4050 6GB, SSD 512GB, dan 2 slot RAM jadi gampang diupgrade.",
     minus: "Beratnya 2,2 kg. Nambah {selisih} dapet Acer Nitro V15 dengan RTX 5050 8GB.", banding: [190000001, "mahal"] },
