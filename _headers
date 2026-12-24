@@ -10,3 +10,11 @@
   Cache-Control: no-cache
 /laptop/*
   Cache-Control: no-cache
+
+# Gambar disimpan 1 hari di browser, biar kunjungan berikutnya tetap cepat
+/*.webp
+  Cache-Control: public, max-age=86400
+/*.png
+  Cache-Control: public, max-age=86400
+/*.jpg
+  Cache-Control: public, max-age=86400
