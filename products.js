@@ -1522,7 +1522,7 @@ const PRODUCTS = [
     alternatif_alasan: "RTX 4050 6GB, masih ada stok",
     price: 18725000, // PERKIRAAN (Windows Rp19.999.000 - selisih + 200rb). Cek harga varian RTX 5050 "Normal" di HP lalu +200rb
     specs: [
-      "Intel Core 5-210H",
+      "Intel Core 5 210H",
       "Nvidia GeForce RTX 5050 8GB",
       "RAM 16GB",
       "SSD 512GB"
@@ -1987,7 +1987,7 @@ const PRODUCTS = [
   sold_out: true,
   price: 15789000,
   specs: [
-    "Intel Core i5-210H",
+    "Intel Core 5 210H",
     "Nvidia GeForce RTX 3050 6GB",
     "RAM 16GB",
     "SSD 512GB"
@@ -2027,7 +2027,7 @@ const PRODUCTS = [
     alternatif_alasan: "RTX 3050 yang masih ada stok",
   price: 14800000,
   specs: [
-    "Intel Core i5-210H",
+    "Intel Core 5 210H",
     "Nvidia GeForce RTX 3050 4GB",
     "RAM 16GB",
     "SSD 512GB"
@@ -2577,7 +2577,7 @@ const PRODUCTS = [
     alternatif_alasan: "RTX 4050 6GB, masih ada stok",
   price: 16806000,
   specs: [
-    "Intel Core 5-210H",
+    "Intel Core 5 210H",
     "Nvidia RTX 4050 6GB",
     "RAM 16GB",
     "SSD 512GB"
@@ -2634,7 +2634,7 @@ const PRODUCTS = [
   alternatif_alasan: "RTX 4050 6GB, masih ada stok",
   price: 18619000,
   specs: [
-    "Intel Core 5-210H",
+    "Intel Core 5 210H",
     "Nvidia RTX 5050 8GB",
     "RAM 16GB",
     "SSD 512GB"
@@ -2786,7 +2786,7 @@ const PRODUCTS = [
     sold_out: true,
     price: 14800000,
     specs: [
-      "Intel Core 5-210H",
+      "Intel Core 5 210H",
       "Nvidia RTX 3050 6GB",
       "RAM 16GB",
       "SSD 512GB"
@@ -2822,7 +2822,7 @@ const PRODUCTS = [
     tier: "S",
     price: 16678999,
     specs: [
-      "Intel Core 5-210H",
+      "Intel Core 5 210H",
       "Nvidia RTX 4050 6GB",
       "RAM 16GB",
       "SSD 512GB"
