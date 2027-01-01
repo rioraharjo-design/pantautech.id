@@ -118,14 +118,14 @@ const ALASAN_TIER = {
   2026102307: { plus: "Prosesor 8 core, RAM udah 16GB, dan 2 slot jadi gampang diupgrade.",
     minus: "Single corenya kalah dari ThinkPad T14 Gen 2 Ryzen 5 di harga mirip." },
   // ThinkPad T14 Gen 2 Ryzen 5
-  225: { plus: "Prosesor kenceng di 5 jutaan, layar 14 inci, RAM bisa diupgrade, dan sparepart gampang dicari.",
+  225: { plus: "Prosesor kenceng di 6 jutaan, layar 14 inci, RAM bisa diupgrade, dan sparepart gampang dicari.",
     minus: "Cuma ada 1 slot RAM, sementara ThinkPad L14 Gen 1 Ryzen 7 di harga mirip punya 2 slot." },
   // HP Zbook 15U G6 (TEKNIK)
   2026102313: { plus: "Ada dGPU Radeon Pro 4GB buat desain dan 3D ringan, SSD 512GB, dan 2 slot RAM.",
     minus: "Prosesornya 4 core, kalah kenceng buat render dibanding laptop Ryzen 5 di harga mirip." },
   // ThinkPad X13 Gen 2
   2026102303: { plus: "SSD udah 512GB, single core kenceng, dan beratnya cuma 1,19 kg.",
-    minus: "RAM onboard, gak bisa diupgrade. Nambah {selisih} dapet Dell Latitude 5330 yang prosesornya lebih kenceng.", banding: [2026102312, "mahal"] },
+    minus: "RAM onboard, gak bisa diupgrade. Nambah {selisih} dapet Dell Latitude 7430 yang prosesornya lebih kenceng.", banding: [2026102302, "mahal"] },
   // Dell Latitude 9420 2 in 1
   2026111403: { plus: "Layar bisa dilipat 360 derajat, bodi aluminium, dan RAM udah 16GB.",
     minus: "RAM onboard, gak bisa diupgrade, dan sparepart susah dicari." },
@@ -134,7 +134,7 @@ const ALASAN_TIER = {
     minus: "RAM onboard, gak bisa diupgrade, dan layarnya 13,3 inci." },
   // Dell Latitude 7430
   2026102302: { plus: "Prosesor i5-1245U yang kenceng, layar 14 inci, dan beratnya cuma 1,22 kg.",
-    minus: "RAM onboard, gak bisa diupgrade. Dell Latitude 5330 {selisih} lebih murah dengan prosesor yang sama dan SSD 512GB.", banding: [2026102312, "murah"] },
+    minus: "RAM onboard, gak bisa diupgrade." },
   // HP Elitebook 845 G8
   11: { plus: "Prosesor kenceng, layar 14 inci, 2 slot RAM jadi gampang diupgrade, dan beratnya cuma 1,37 kg.",
     minus: "Nambah {selisih} dapet ThinkPad L14 Gen 2 yang multi corenya lebih kenceng.", banding: [224245, "mahal"] },
@@ -170,7 +170,7 @@ const ALASAN_TIER = {
     minus: "RAM onboard, gak bisa diupgrade." },
   // HP ZBook Firefly 14 G8 (TEKNIK)
   2026112008: { plus: "Workstation ringan 1,35 kg dengan dGPU T500 4GB.",
-    minus: "RAM onboard, gak bisa diupgrade. Nambah {selisih} dapet ThinkPad P52 P3200 yang GPUnya lebih dari 2x lebih kenceng.", banding: [2026112011, "mahal"] },
+    minus: "RAM onboard, gak bisa diupgrade." },
   // ThinkPad P71 (TEKNIK)
   36: { plus: "Quadro P4000 8GB, VRAM paling gede di laptop bekas 8 jutaan, dan 4 slot RAM.",
     minus: "Beratnya 3,4 kg dan sparepart susah dicari." },
@@ -182,7 +182,7 @@ const ALASAN_TIER = {
     minus: "Beratnya 2,45 kg dan sparepart agak susah dicari." },
   // HP ZBook 15 G5 (TEKNIK)
   2026112012: { plus: "SSD lega 1TB, 4 slot RAM, dan sparepart gampang dicari.",
-    minus: "Beratnya 2,6 kg. ThinkPad P52 P3200 {selisih} lebih murah dengan GPU hampir 3x lebih kenceng.", banding: [2026112011, "murah"] },
+    minus: "Beratnya 2,6 kg. ThinkPad P71 {selisih} lebih murah dengan VRAM 8GB.", banding: [36, "murah"] },
   // HP Elitebook 835 G8
   17: { plus: "RAM udah 32GB, Ryzen 7 8 core, dan beratnya cuma 1,27 kg.",
     minus: "Layarnya 13,3 inci. ThinkPad L14 Gen 2 {selisih} lebih murah dengan prosesor yang sama, walau RAMnya 16GB.", banding: [224245, "murah"] },
@@ -194,13 +194,13 @@ const ALASAN_TIER = {
     minus: "Multi corenya kalah dari HP EliteBook 835 G8 yang {selisih} lebih murah dengan RAM yang sama.", banding: [17, "murah"] },
   // Dell Precision 3560 (TEKNIK)
   2026112013: { plus: "SSD 512GB, 2 slot RAM jadi gampang diupgrade, dan beratnya 1,59 kg.",
-    minus: "dGPUnya cuma T500 2GB. ThinkPad P52 P3200 {selisih} lebih murah dengan GPU 2x lebih kenceng.", banding: [2026112011, "murah"] },
+    minus: "dGPUnya cuma T500 2GB. ThinkPad P71 {selisih} lebih murah dengan VRAM 8GB.", banding: [36, "murah"] },
   // Dell Precision 3470 (TEKNIK)
   2026112014: { plus: "Single core kenceng, dGPU T550 4GB, dan beratnya cuma 1,49 kg.",
-    minus: "Sparepart susah dicari. ThinkPad P52 P3200 {selisih} lebih murah dengan GPU 2x lebih kenceng.", banding: [2026112011, "murah"] },
+    minus: "Sparepart susah dicari. ThinkPad P71 {selisih} lebih murah dengan VRAM 8GB.", banding: [36, "murah"] },
   // ThinkPad P53 (TEKNIK)
   83: { plus: "dGPU Quadro T1000 4GB, 4 slot RAM, dan sparepart gampang dicari.",
-    minus: "Beratnya 2,5 kg. ThinkPad P52 P3200 {selisih} lebih murah dengan GPU yang lebih kenceng.", banding: [2026112011, "murah"] },
+    minus: "Beratnya 2,5 kg. ThinkPad P71 {selisih} lebih murah dengan VRAM 8GB.", banding: [36, "murah"] },
   // ThinkPad P1 Gen 2 (TEKNIK)
   170: { plus: "Quadro T2000 di bodi tipis 1,7 kg, SSD 512GB, dan 2 slot RAM.",
     minus: "Sparepart susah dicari." },
@@ -309,7 +309,7 @@ const ALASAN_TIER = {
     minus: "Beratnya 2,2 kg. Nambah {selisih} dapet Acer Nitro V15 dengan RTX 5050 8GB.", banding: [190000001, "mahal"] },
   // Acer Nitro V15 52-777R
   190000001: { plus: "RTX 5050 8GB, SSD 512GB, dan 2 slot RAM jadi gampang diupgrade.",
-    minus: "Beratnya 2,11 kg, lebih berat dari Asus Gaming V16 yang 1,95 kg." },
+    minus: "Beratnya 2,11 kg. Nambah {selisih} dapet Asus Gaming V16 dengan RTX 5060 yang sekitar 1,3x lebih kenceng.", banding: [2026102107, "mahal"] },
   // Asus Gaming V16 V3607VM
   2026102107: { plus: "RTX 5060 8GB yang sekitar 1,3x lebih kenceng dari RTX 5050, dan beratnya 1,95 kg.",
     minus: "Lebih mahal {selisih} dari Acer Nitro V15, padahal prosesor, RAM, dan SSDnya sama.", banding: [190000001, "murah"] },
